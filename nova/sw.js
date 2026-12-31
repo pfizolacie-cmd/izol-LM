@@ -11,7 +11,7 @@
 //   - Firebase/Firestore a AI: NIKDY neukladať - dáta si Firestore rieši sám
 //     vlastným offline režimom a odpovede AI nemá zmysel cachovať
 
-const VERZIA = 'izol-v2';
+const VERZIA = 'izol-v11';
 const CACHE_APPKA = 'appka-' + VERZIA;
 const CACHE_KNIZNICE = 'kniznice-' + VERZIA;
 
@@ -19,6 +19,8 @@ const CACHE_KNIZNICE = 'kniznice-' + VERZIA;
 const ZAKLAD = [
   './',
   './index.html',
+  './planovac.html',
+  './velin.html',
   './manifest.json',
   './ikony/icon-192.png',
   './ikony/icon-512.png',

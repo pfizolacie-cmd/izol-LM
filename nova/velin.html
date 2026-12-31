@@ -1,0 +1,1522 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velín Izol</title>
+<style>
+:root { --bg:#eef1f3; --plocha:#fff; --text:#1b2833; --tlmeny:#586774; --ciara:#d3dae0; --ocel:#2f5d7c; --ocel-j:#e3edf4; --signal:#d9822b; --signal-j:#fbeedf; --ok:#2e7d4f; --zle:#b23a2e; --poz:#9a7400;
+  --f:"Segoe UI", system-ui, sans-serif; --mono: Consolas, ui-monospace, monospace; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 var(--f); }
+header { background:#1c2f3e; color:#fff; padding:8px 14px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+header h1 { margin:0; font-size:17px; } header .sub { color:#a9bccb; font-size:12px; } header .sp { flex:1; }
+.izolnav { display:flex; gap:4px; } .izolnav a { color:#a9bccb; text-decoration:none; font-size:13px; padding:5px 9px; border-radius:6px; } .izolnav a:hover { color:#fff; background:#2f4a5e; } .izolnav a.on { color:#fff; background:#2f4a5e; box-shadow:inset 0 -2px 0 #d9822b; }
+header .rezim { font:600 11px var(--mono); padding:2px 7px; border-radius:4px; background:#2f4a5e; }
+button, .btn { font:inherit; border:1px solid var(--ciara); background:var(--plocha); color:var(--text); border-radius:6px; padding:6px 11px; cursor:pointer; }
+button.pri { background:var(--ocel); color:#fff; border-color:var(--ocel); }
+button.mal { padding:3px 8px; font-size:12px; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline:2px solid var(--signal); outline-offset:1px; }
+header button, header .btn { background:#2f4a5e; color:#fff; border-color:#45627a; }
+main { display:grid; grid-template-columns:270px 1fr; gap:12px; padding:12px; align-items:start; }
+@media (max-width:900px) { main { grid-template-columns:1fr; } }
+main > section { min-width:0; }
+.card { background:var(--plocha); border:1px solid var(--ciara); border-radius:10px; padding:12px; }
+.card h2 { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--tlmeny); margin:0 0 8px; }
+.zak { padding:8px 9px; border:1px solid var(--ciara); border-radius:7px; margin-bottom:6px; cursor:pointer; display:grid; gap:2px; }
+.zak.on { border-color:var(--ocel); background:var(--ocel-j); }
+.zak small { color:var(--tlmeny); }
+.stav { display:inline-block; font:600 11px var(--mono); padding:1px 6px; border-radius:4px; background:var(--ocel-j); color:var(--ocel); }
+.tabs { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:10px; }
+.tabs button.on { background:var(--ocel); color:#fff; border-color:var(--ocel); }
+label.f { display:flex; gap:8px; align-items:center; margin:5px 0; }
+label.f > span { flex:1; }
+label.f input, label.f select { width:180px; font:inherit; padding:5px 6px; border:1px solid var(--ciara); border-radius:5px; background:var(--plocha); color:var(--text); }
+.note { font-size:12px; color:var(--tlmeny); margin-top:6px; }
+.tag { display:inline-block; font-size:10px; font-weight:700; padding:1px 5px; border-radius:4px; }
+.tag.nv { background:var(--signal-j); color:#9a5a12; } .tag.ok { background:#e2f2e8; color:var(--ok); } .tag.zle { background:#f8e1de; color:var(--zle); }
+.tab { overflow-x:auto; border:1px solid var(--ciara); border-radius:8px; }
+table { border-collapse:collapse; width:100%; font-size:13px; }
+th, td { text-align:left; padding:5px 7px; border-bottom:1px solid #edf0f2; vertical-align:middle; }
+th { background:var(--ocel-j); color:var(--tlmeny); font-weight:600; font-size:12px; position:sticky; top:0; }
+td.c, th.c { text-align:right; font-variant-numeric:tabular-nums; }
+td input, td select { font:inherit; padding:3px 4px; border:1px solid var(--ciara); border-radius:4px; width:100%; min-width:50px; background:var(--plocha); color:var(--text); }
+td input.n { width:76px; text-align:right; }
+tr.vp td { background:#fff7e8; }
+tr.rozdiel td.skut input { border-color:var(--signal); background:var(--signal-j); }
+.row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.drop { border:2px dashed var(--ciara); border-radius:10px; padding:18px; text-align:center; color:var(--tlmeny); }
+.drop.nad { border-color:var(--ocel); background:var(--ocel-j); }
+.suhrn { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:8px; margin-bottom:10px; }
+.suhrn div { border:1px solid var(--ciara); border-radius:8px; padding:8px 10px; display:grid; gap:2px; }
+.suhrn b { font:600 20px var(--mono); font-variant-numeric:tabular-nums; }
+.suhrn span { font-size:12px; color:var(--tlmeny); }
+.prazdne { text-align:center; padding:30px 10px; color:var(--tlmeny); }
+.meranie { display:grid; gap:8px; }
+.mkus { border:1px solid var(--ciara); border-radius:8px; padding:8px 10px; display:grid; grid-template-columns:1fr auto; gap:6px; align-items:center; }
+.mkus .pop { font-weight:600; } .mkus small { color:var(--tlmeny); }
+.mkus input { width:90px; font-size:18px; padding:6px; text-align:right; border:1px solid var(--ciara); border-radius:6px; }
+.mkus.hotovo { border-color:var(--ok); }
+.banner { background:#fdecea; color:var(--zle); border:1px solid #f1b8b0; border-radius:8px; padding:8px 10px; font-weight:600; margin-bottom:8px; }
+tr.chyba td { background:#fdf3f1; }
+.dnes-grid { display:grid; grid-template-columns:1.4fr 1fr; gap:12px; align-items:start; margin-top:12px; }
+@media (max-width:1000px) { .dnes-grid { grid-template-columns:1fr; } }
+.uloha { display:grid; gap:1px; padding:7px 9px; border:1px solid var(--ciara); border-left:4px solid var(--ocel); border-radius:7px; margin-bottom:6px; cursor:pointer; background:var(--plocha); }
+.uloha:hover { background:var(--ocel-j); }
+.uloha.zle { border-left-color:var(--zle); } .uloha.nv { border-left-color:var(--signal); } .uloha.ok { border-left-color:var(--ok); }
+.uloha small { color:var(--tlmeny); }
+.tok { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(160px,1fr); gap:8px; overflow-x:auto; padding-bottom:4px; }
+.tok .st { background:var(--bg); border-radius:8px; padding:6px; min-height:60px; }
+.tok .st h3 { margin:0 0 6px; font-size:12px; color:var(--tlmeny); display:flex; justify-content:space-between; }
+.tok .kar { background:var(--plocha); border:1px solid var(--ciara); border-radius:6px; padding:5px 7px; margin-bottom:5px; cursor:pointer; font-size:12px; display:grid; }
+.tok .kar.zle { border-color:var(--zle); }
+.suhrn div.zle b { color:var(--zle); } .suhrn div.nv b { color:var(--signal); }
+.ludia { display:flex; flex-wrap:wrap; gap:4px; margin-top:3px; } .ludia span { background:var(--ocel-j); border-radius:10px; padding:1px 8px; font-size:12px; }
+label.f textarea { width:280px; font:inherit; padding:5px 6px; border:1px solid var(--ciara); border-radius:5px; background:var(--plocha); color:var(--text); }
+#toast { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); background:#1c2f3e; color:#fff; padding:8px 14px; border-radius:8px; display:none; z-index:20; }
+.overlay { position:fixed; inset:0; background:rgba(20,30,40,.45); display:flex; align-items:center; justify-content:center; z-index:15; padding:16px; }
+.overlay .okno { background:var(--plocha); border-radius:10px; padding:14px; max-width:960px; width:100%; max-height:90vh; overflow:auto; display:grid; gap:10px; }
+.izol-logo{display:inline-flex;align-items:center;justify-content:center;background:#2f5d7c;color:#fff !important;font-weight:800;font-size:14px;letter-spacing:.5px;padding:9px 12px;border-radius:10px;text-decoration:none;cursor:pointer;border:0;font-family:inherit;flex-shrink:0}.izol-logo:hover{background:#3a6f93}
+/* ===== Vzhľad Apple – smer B (Peter 29.11.): mliečne karty na jemnom pozadí, písmo Apple ===== */
+:root{ --ap-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Inter,"Segoe UI",Arial,sans-serif;
+  --ap-bg:linear-gradient(160deg,#dfe7ee 0%,#eef1f4 45%,#f6efe7 100%); --ap-card:rgba(255,255,255,.78); --ap-line:rgba(60,60,67,.14);
+  --ap-ink:#1d1d1f; --ap-mut:#6e6e73; --ap-steel:#2f5d7c; --ap-acc:#d9822b; --ap-sh:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(28,47,62,.07); }
+html,body{ background:var(--ap-bg) fixed !important; background-color:#eef1f4 !important; font-family:var(--ap-font) !important; -webkit-font-smoothing:antialiased; color:var(--ap-ink); }
+.izol-logo{ background:var(--ap-steel) !important; border-radius:12px !important; }
+input,select,textarea{ border-radius:10px !important; border:1px solid rgba(60,60,67,.18) !important; background:#fff !important; font-family:var(--ap-font) !important; }
+
+header{ background:rgba(255,255,255,.72) !important; backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px); color:var(--ap-ink) !important; border-bottom:1px solid var(--ap-line); position:sticky; top:0; z-index:20; padding:10px 16px !important; }
+header h1{ font-size:20px !important; letter-spacing:-.01em; } header .sub{ color:var(--ap-mut) !important; }
+header button, header .btn{ background:rgba(118,118,128,.12) !important; color:var(--ap-ink) !important; border:0 !important; border-radius:10px !important; padding:7px 12px !important; }
+header .rezim{ background:rgba(118,118,128,.12) !important; color:var(--ap-mut) !important; }
+.izolnav a{ color:var(--ap-steel) !important; }
+.card{ background:var(--ap-card) !important; backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:0 !important; border-radius:20px !important; box-shadow:var(--ap-sh); padding:16px !important; }
+button, .btn{ border-radius:12px !important; }
+button.pri{ background:var(--ap-ink) !important; border-color:var(--ap-ink) !important; }
+.zak{ border-radius:14px !important; background:#fff; border:1px solid var(--ap-line) !important; }
+main{ padding:16px !important; gap:16px !important; }
+
+/* ===== Nové rozloženie (Peter 29.11.): Zákazky = jeden zoznam, zákazka = 4 kroky, Firma = prehľad + cenník + odberatelia + záloha ===== */
+main{ grid-template-columns:1fr !important; max-width:1180px; margin:0 auto; }
+main > section.skryte{ display:none !important; }
+header .sp{ flex:1; }
+.vh{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:4px 2px 14px; }
+.vh h1{ margin:0; font-size:30px; letter-spacing:-.02em; }
+.vh .akcie{ display:flex; gap:8px; flex-wrap:wrap; }
+.seg2{ display:inline-flex; background:rgba(118,118,128,.14); border-radius:11px; padding:2px; gap:2px; max-width:100%; overflow-x:auto; }
+.seg2 button{ border:0 !important; background:transparent !important; color:var(--ap-ink) !important; padding:7px 14px !important; border-radius:9px !important; font-weight:500; white-space:nowrap; font-size:14px; }
+.seg2 button.on{ background:#fff !important; font-weight:600; box-shadow:0 1px 3px rgba(0,0,0,.12); }
+.seg2 button small{ color:var(--ap-mut); font-weight:500; margin-left:4px; }
+.hladaj{ width:100%; max-width:420px; padding:9px 12px !important; background:rgba(118,118,128,.12) !important; border:0 !important; font-size:15px; }
+.zl{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; margin-top:14px; }
+.zr{ background:var(--ap-card); border-radius:18px; box-shadow:var(--ap-sh); padding:14px 16px; cursor:pointer; display:flex; flex-direction:column; gap:8px; min-width:0; border:1px solid transparent; }
+.zr:hover{ border-color:rgba(47,93,124,.35); }
+.zr .t{ display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+.zr b{ font-size:16px; line-height:1.25; overflow-wrap:anywhere; }
+.zr small{ color:var(--ap-mut); font-size:13px; display:block; margin-top:2px; }
+.pil{ font-size:12px; font-weight:600; padding:3px 9px; border-radius:99px; white-space:nowrap; background:rgba(47,93,124,.12); color:var(--ap-steel); }
+.pil.zle{ background:#f9e1de; color:#c0392b; } .pil.ok{ background:#e3f3ea; color:#2e8b57; }
+.fz{ display:flex; gap:3px; } .fz i{ flex:1; height:5px; border-radius:3px; background:rgba(118,118,128,.2); } .fz i.d{ background:#2e8b57; } .fz i.n{ background:var(--ap-steel); }
+.fzpop{ display:flex; justify-content:space-between; font-size:11.5px; color:var(--ap-mut); }
+.prazdna{ color:var(--ap-mut); padding:28px 4px; }
+.zhl{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px; }
+.zhl .sp{ flex:1; }
+.spat{ background:transparent !important; border:0 !important; color:var(--ap-steel) !important; font-weight:600; padding:6px 2px !important; font-size:15px; }
+.znaz{ font-size:28px; font-weight:700; letter-spacing:-.02em; margin:2px 0 2px; overflow-wrap:anywhere; }
+.kroky{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:14px 0 12px; }
+.krok{ background:#fff !important; border:1px solid var(--ap-line) !important; border-radius:14px !important; padding:10px 8px !important; text-align:center; color:var(--ap-mut) !important; font-weight:600; font-size:15px; display:flex; flex-direction:column; gap:2px; }
+.krok small{ font-size:11.5px; font-weight:500; }
+.krok.d{ color:#2e8b57 !important; } .krok.n{ border-color:var(--ap-steel) !important; color:var(--ap-steel) !important; }
+.krok.on{ background:var(--ap-steel) !important; border-color:var(--ap-steel) !important; color:#fff !important; }
+.krok.on small{ color:rgba(255,255,255,.8); }
+.podkr{ margin-bottom:12px; }
+@media (max-width:600px){ .kroky{ gap:5px; } .krok{ font-size:13px; padding:8px 2px !important; } .krok small{ display:none; } .znaz{ font-size:23px; } .vh h1{ font-size:26px; } .zl{ grid-template-columns:1fr; } }
+</style>
+<!-- IZOL tmavý vzhľad (Peter 29.11.: „v tom čiernom sa mi to viac páči“). Prepína sa v profile, pamätá sa v zariadení. -->
+<script>(function(){var v='tmavy';try{v=localStorage.getItem('izolVzhlad')||'tmavy';}catch(e){}if(v==='tmavy')document.documentElement.classList.add('tma');
+window.IZOL_VZHLAD=function(n){try{localStorage.setItem('izolVzhlad',n);}catch(e){}document.documentElement.classList.toggle('tma',n==='tmavy');};})();</script>
+<style id="izoltma-css">
+html.tma{ color-scheme:dark;
+  --bg:#000; --bg-2:#0b0b0d; --panel:#1c1c1e; --panel-2:#1c1c1e; --panel-solid:#1c1c1e; --line:#2c2c30; --line-2:#3a3a3f;
+  --ink:#f2f2f7; --muted:#9a9aa3; --steel:#6fa3c7; --steel-dk:#8fb9d8; --ok:#4cc38a; --warn:#f0b23a; --danger:#ff6b5e;
+  --paper:#000; --card:#1c1c1e; --primary-blue:#6fa3c7;
+  --plocha:#1c1c1e; --text:#f2f2f7; --tlmeny:#9a9aa3; --ciara:#2c2c30; --ocel:#6fa3c7; --ocel-j:#1d2c38; --signal:#f0a43a; --signal-j:#33260f; --zle:#ff6b5e; --poz:#f0b23a; --hlava:#1c1c1e; --hlava2:#2c2c30;
+  --ap-bg:#000; --ap-card:#1c1c1e; --ap-line:rgba(255,255,255,.10); --ap-ink:#f2f2f7; --ap-mut:#9a9aa3; --ap-steel:#6fa3c7; --ap-sh:none; }
+html.tma, html.tma body{ background:#000 !important; background-color:#000 !important; color:#f2f2f7 !important; }
+html.tma .izol-logo{ background:#2f5d7c !important; color:#fff !important; }
+/* hlavičky a lišty */
+html.tma header, html.tma #app header, html.tma .top{ background:rgba(18,18,20,.82) !important; border-color:rgba(255,255,255,.08) !important; color:#f2f2f7 !important; }
+html.tma .inav a{ color:#f2f2f7 !important; }
+html.tma .inav a.on{ background:rgba(255,255,255,.12) !important; }
+html.tma .inav-bar{ background:rgba(18,18,20,.88) !important; border-top-color:rgba(255,255,255,.10) !important; }
+html.tma .inav-bar a{ color:#8e8e93 !important; } html.tma .inav-bar a.on{ color:#8fc1e3 !important; }
+html.tma header button, html.tma header .btn, html.tma header .logout, html.tma .top .btn{ background:rgba(255,255,255,.10) !important; color:#f2f2f7 !important; }
+/* plochy */
+html.tma .card, html.tma .zak, html.tma .zr, html.tma .hw, html.tma .sheet, html.tma .modal, html.tma .panel, html.tma .box, html.tma details.card,
+html.tma .home-tile, html.tma .tile, html.tma .proj-card, html.tma .list-item, html.tma .krok, html.tma .uloha, html.tma .suhrn > div, html.tma .kar, html.tma .st,
+html.tma [style*="background:#fff"], html.tma [style*="background: #fff"], html.tma [style*="background:#ffffff"], html.tma [style*="background:white"], html.tma [style*="background: white"], html.tma [style*="background-color:#fff"]
+  { background:#1c1c1e !important; color:#f2f2f7 !important; border-color:rgba(255,255,255,.08) !important; box-shadow:none !important; }
+html.tma .hw.acc{ background:#2f5d7c !important; }
+html.tma .krok.on{ background:#2f5d7c !important; color:#fff !important; }
+html.tma .krok.d{ color:#4cc38a !important; } html.tma .krok.n{ color:#8fc1e3 !important; border-color:#6fa3c7 !important; }
+/* tlačidlá a prepínače */
+html.tma button, html.tma .btn{ background:rgba(255,255,255,.10); color:#f2f2f7; border-color:rgba(255,255,255,.12); }
+html.tma button.pri, html.tma .btn.pri, html.tma .pri{ background:#f2f2f7 !important; color:#000 !important; border-color:#f2f2f7 !important; }
+html.tma .seg2, html.tma .tabs{ background:rgba(255,255,255,.08) !important; }
+html.tma .seg2 button, html.tma .tabs button, html.tma .tab{ color:#f2f2f7 !important; background:transparent !important; }
+html.tma .seg2 button.on, html.tma .tabs button.on, html.tma .tab.on{ background:#3a3a3f !important; color:#fff !important; box-shadow:none !important; }
+/* formuláre */
+html.tma input, html.tma select, html.tma textarea{ background:#2c2c2e !important; color:#f2f2f7 !important; border-color:rgba(255,255,255,.12) !important; }
+html.tma input::placeholder, html.tma textarea::placeholder{ color:#8e8e93 !important; }
+html.tma .hladaj{ background:#1c1c1e !important; }
+/* tabuľky */
+html.tma table{ color:#f2f2f7; } html.tma th{ background:#2c2c2e !important; color:#c7c7cc !important; } html.tma td{ border-color:rgba(255,255,255,.08) !important; }
+html.tma tr:hover td{ background:rgba(255,255,255,.04) !important; }
+/* texty */
+html.tma .note, html.tma .muted, html.tma small, html.tma .sub{ color:#9a9aa3; }
+html.tma a{ color:#8fc1e3; }
+html.tma .pil{ background:rgba(111,163,199,.18) !important; color:#8fc1e3 !important; } html.tma .pil.zle{ background:#3a1a17 !important; color:#ff8a7e !important; } html.tma .pil.ok{ background:#17291f !important; color:#5cc58a !important; }
+html.tma .fz i{ background:rgba(255,255,255,.14); } html.tma .fz i.d{ background:#4cc38a; } html.tma .fz i.n{ background:#6fa3c7; }
+html.tma ::-webkit-scrollbar{ background:#000; } html.tma ::-webkit-scrollbar-thumb{ background:#3a3a3f; border-radius:6px; }
+/* doplnky po kontrole obrazoviek */
+html.tma .worker-row, html.tma .where-box, html.tma .car-card, html.tma .zakazka-karta, html.tma .alert, html.tma .pc-table-wrap, html.tma .banner{ background:#1c1c1e !important; color:#f2f2f7 !important; border-color:rgba(255,255,255,.08) !important; box-shadow:none !important; }
+html.tma .worker-row *, html.tma .car-card b, html.tma .zakazka-karta b{ border-color:rgba(255,255,255,.08); }
+html.tma .worker-row .name, html.tma .worker-row b, html.tma .worker-row strong{ color:#f2f2f7 !important; }
+html.tma .new-car-btn, html.tma .new-proj-btn, html.tma .trasa-new, html.tma .add-shift-btn, html.tma .wc.off, html.tma .btn.sm, html.tma button.active{ background:#2c2c2e !important; color:#f2f2f7 !important; border-color:rgba(255,255,255,.12) !important; }
+html.tma .hw .s, html.tma .hw b{ color:#e5e5ea !important; } html.tma .hw .k{ color:#9a9aa3 !important; }
+html.tma .hw .pill{ background:#33260f !important; color:#f0b23a !important; }
+html.tma .hw.acc .s{ color:#dbe8f2 !important; } html.tma .hw.acc .k{ color:#bcd3e4 !important; }
+html.tma .pill{ background:#2c2c2e; color:#f2f2f7; }
+</style>
+
+<!-- IZOL spoločné menu: 5 miest (Dnes, Zákazky, Ľudia, Sklad, Firma). Na PC v hlavičke, na mobile dole. -->
+<style id="izolnav-css">
+.inav{display:flex;gap:2px;align-items:center;flex-wrap:nowrap;min-width:0}
+.inav a{color:#1c1c1e;text-decoration:none;font-weight:600;font-size:15px;padding:7px 12px;border-radius:10px;opacity:.62;white-space:nowrap;font-family:inherit}
+.inav a:hover{opacity:1;background:rgba(118,118,128,.10)}
+.inav a.on{opacity:1;background:rgba(118,118,128,.16)}
+.inav-bar{display:none}
+@media (max-width:760px){
+  .inav{display:none !important}
+  .inav-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:1200;align-items:stretch;
+    background:rgba(250,250,252,.92);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+    border-top:1px solid rgba(60,60,67,.18);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+  .inav-bar a{flex:1 1 0;display:flex;align-items:center;justify-content:center;height:46px;font-size:13.5px;font-weight:600;color:#8e8e93;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;line-height:1}
+  .inav-bar a.on{color:#2f5d7c}
+  body{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px)) !important}
+  .toast,#toast{bottom:calc(62px + env(safe-area-inset-bottom,0px)) !important}
+  /* menšia horná časť: viac miesta na prácu */
+  .izol-logo{padding:5px 9px !important;font-size:12.5px !important;border-radius:9px !important;min-height:0 !important;height:auto !important;line-height:1.2 !important}
+  #app header, header, .top .top-in:first-child{min-height:0 !important;padding-top:6px !important;padding-bottom:6px !important}
+  #app header .who, #app header .logout, .top .btn, header button{font-size:12px !important}
+  .hw{padding:12px 14px !important;gap:2px !important} .hw.acc .n,.hw .n{font-size:26px !important} .home-hello{font-size:24px !important;margin:2px 0 10px !important}
+}
+@media print{.inav,.inav-bar{display:none !important}}
+</style>
+<script>
+/* aktivne: 'dnes'|'zakazky'|'ludia'|'sklad'|'firma'; host: prvok, za ktorý sa menu vloží (logo IZOL); go(kluc): true = vybavené na tejto stránke */
+window.IZOLNAV = function (aktivne, host, go) {
+  var ved = false; try { ved = localStorage.getItem('izolVedenie') === '1'; } catch (e) {}
+  var M = [['dnes', 'Dnes', 'index.html'], ['zakazky', 'Zákazky', ved ? 'velin.html#zakazky' : 'index.html#zakazky'], ['ludia', 'Ľudia', 'planovac.html'], ['sklad', 'Sklad', 'index.html#sklad'], ['firma', 'Firma', 'velin.html#firma']]
+    .filter(function (x) { return x[0] !== 'firma' || ved; });
+  var html = M.map(function (x) { return '<a href="' + x[2] + '" data-inav="' + x[0] + '"' + (x[0] === aktivne ? ' class="on" aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('');
+  var n = document.querySelector('nav.inav');
+  if (!n && host) { n = document.createElement('nav'); n.className = 'inav'; host.insertAdjacentElement('afterend', n); }
+  if (n) n.innerHTML = html;
+  var b = document.querySelector('nav.inav-bar');
+  if (!b) { b = document.createElement('nav'); b.className = 'inav-bar'; document.body.appendChild(b); }
+  b.style.setProperty('--n', M.length); b.innerHTML = html;
+  window.__izolNavGo = go || null;
+  if (!window.__izolNavKlik) {
+    window.__izolNavKlik = true;
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[data-inav]'); if (!a) return;
+      if (window.__izolNavGo && window.__izolNavGo(a.dataset.inav)) { e.preventDefault(); window.scrollTo(0, 0); }
+    });
+  }
+};
+window.IZOLNAV_VEDENIE = function (v) { try { localStorage.setItem('izolVedenie', v ? '1' : '0'); } catch (e) {} };
+</script>
+
+</head>
+<body>
+<header>
+  <a class="izol-logo" href="index.html" title="Domov">IZOL</a>
+  <span class="sp"></span>
+  <span class="rezim" id="rezim" style="display:none"></span>
+  <button id="bDnes" style="display:none">Prehľad</button>
+  <button id="bCennik" style="display:none">Cenník</button>
+  <button id="bOdb" style="display:none">Odberatelia</button>
+  <button id="bExport" style="display:none">Stiahnuť zálohu</button>
+  <label class="btn" style="display:none">Obnoviť zo zálohy<input type="file" id="fImport" accept=".json" hidden></label>
+</header>
+<main>
+  <section class="skryte">
+    <div class="card">
+      <h2>Zákazky</h2>
+      <div id="zoznam"></div>
+      <div class="row" style="margin-top:6px"><button class="pri" id="bNova">+ Nová zákazka</button><button id="bUkazka">Ukážková zákazka</button></div>
+    </div>
+  </section>
+  <section><div id="podmenu"></div><div id="detail"></div></section>
+</main>
+<div id="toast"></div>
+
+<!-- Firebase izol-lm: rovnaká databáza a prihlásenie ako tímová appka a plánovač -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+window.IZOL_FB = {
+  apiKey: "AIzaSyDEyYP-vvTMxjI6V_h2kCWYkqIv_BelZdI",
+  authDomain: "izol-lm.firebaseapp.com",
+  projectId: "izol-lm",
+  storageBucket: "izol-lm.firebasestorage.app",
+  messagingSenderId: "1071187272981",
+  appId: "1:1071187272981:web:a4a3b443a79f196745751c"
+};
+</script>
+<!-- knižnice: Excel (SheetJS) a PDF (pdf.js) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<script>
+(function () {
+'use strict';
+const $ = id => document.getElementById(id);
+const fmt = (v, d = 0) => Number(v || 0).toLocaleString('sk-SK', { minimumFractionDigits: d, maximumFractionDigits: d });
+const cislo = v => { const x = parseFloat(String(v == null ? '' : v).replace(/\s/g, '').replace(',', '.')); return isFinite(x) ? x : 0; };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const toast = t => { const e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = 'none', 2600); };
+const AI_URL = 'https://matus.pf-izolacie.workers.dev', AI_MODEL = 'claude-sonnet-4-6';   // ten istý AI prostredník ako tímová appka
+
+/* =====================================================================
+   ÚLOŽISKO: v cloude (Firebase izol-lm, rovnaké ako tímová appka) alebo v tomto prehliadači
+   ===================================================================== */
+const DB = (function () {
+  if (window.firebase && window.IZOL_FB) {
+    firebase.initializeApp(window.IZOL_FB);
+    const db = firebase.firestore(), ref = k => db.collection('shared').doc(k);
+    return {
+      cloud: true, auth: firebase.auth(), fs: db,
+      async get(k) { const s = await ref(k).get(); return s.exists ? JSON.parse(s.data().value) : null; },
+      async set(k, v) { const r = ref(k); await db.runTransaction(async tx => { const s = await tx.get(r), ver = s.exists ? (s.data().verzia || 0) : 0; tx.set(r, { value: JSON.stringify(v), verzia: ver + 1, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); }); }
+    };
+  }
+  return {
+    cloud: false,
+    async get(k) { try { const s = localStorage.getItem('velin:' + k); return s ? JSON.parse(s) : null; } catch (e) { return null; } },
+    async set(k, v) { try { localStorage.setItem('velin:' + k, JSON.stringify(v)); } catch (e) { toast('Neuložené – prehliadač nepovolil ukladanie'); } }
+  };
+})();
+
+/* =====================================================================
+   ODBORNÉ ÚDAJE
+   ===================================================================== */
+// vonkajší priemer oceľových rúr podľa DN (mm)
+const DN_D = { 10: 17.2, 15: 21.3, 20: 26.9, 25: 33.7, 32: 42.4, 40: 48.3, 50: 60.3, 65: 76.1, 80: 88.9, 100: 114.3, 125: 139.7, 150: 168.3, 200: 219.1, 250: 273, 300: 323.9, 350: 355.6, 400: 406.4, 450: 457, 500: 508, 600: 610 };
+const TYPY = ['Potrubie', 'Koleno', 'T-kus', 'Redukcia', 'Príruba', 'Armatúra', 'VZT kanál', 'VZT tvarovka', 'Iné'];
+const KUSOVE = ['Koleno', 'T-kus', 'Redukcia', 'Príruba', 'VZT tvarovka'];
+const KOEF0 = { Ventil: 1.2, 'Regulačný ventil': 1.5, Filter: 1.5, Klapka: 1.0, Kompenzátor: 1.0, 'Čerpadlo': 2.0, 'Merač': 1.0, 'Armatúra': 1.2 };
+const NASTAVENIA0 = () => ({ armatury: 'ks', koef: Object.assign({}, KOEF0), izolacia: 'MV púzdro', odpadIzol: 5, plech: 'Hliník', hrubkaPlechu: 1.0, odpadPlech: 10, nityNaM2: 12,
+  dodavatelia: { plech: 'M1 Partners', mv: 'Marmus', kaucuk: 'Azet Flex' } });
+const HUSTOTA = { 'Hliník': 2.7, 'Pozinkovaný': 7.85, 'Nerezový': 7.9 };
+const STAVY = ['Dopyt', 'Ponuka', 'Objednané', 'Zameranie', 'Príprava výroby', 'Výroba', 'Montáž', 'Fakturácia', 'Uhradené'];
+
+/* rozpoznanie položky z textu (riadok výkazu, popis z výkresu) */
+function rozpoznaj(text) {
+  const t = String(text || ''), l = t.toLowerCase(), o = { popis: t.trim() };
+  if (/kolen|oblúk|oblouk|\bko\b/.test(l)) o.typ = 'Koleno';
+  else if (/t-kus|t kus|tkus|odbo[čc]k|odbočn|\btvarovka t/.test(l)) o.typ = 'T-kus';
+  else if (/redukc|prechod|konus|kónus/.test(l)) o.typ = 'Redukcia';
+  else if (/prírub|priruba/.test(l)) o.typ = 'Príruba';
+  else if (/ventil|klapk|filter|filtr|kohút|kohout|šúpat|supat|kompenz|čerpad|cerpad|merač|merac|vodomer|armat/.test(l)) o.typ = 'Armatúra';
+  else if (/vzt|vzduchotech|\d{3,4}\s*[x×]\s*\d{3,4}/.test(l) && !/dn/.test(l)) o.typ = 'VZT kanál';
+  else if (/potrub|rúra|rura|trubk|\bdn\s?\d|ø|⌀/.test(l)) o.typ = 'Potrubie';
+  const dn = l.match(/dn\s*(\d{2,3})/); if (dn) { o.dn = +dn[1]; o.d = DN_D[o.dn] || 0; }
+  const fi = t.match(/[ØøΦ⌀]\s*(\d{2,4}(?:[.,]\d)?)/) || t.match(/\b(\d{2,3}(?:[.,]\d)?)\s*[x×]\s*\d(?:[.,]\d)?\b/);
+  if (fi && !o.d) o.d = cislo(fi[1]);
+  const fi2 = !o.d && t.match(/\b(\d{2,4})\s*[ØøΦ⌀]/); if (fi2) o.d = +fi2[1];   // zápis „160ø“ (VZT výkresy)
+  const izo = l.match(/(?:izol\w*|tl\.?|hr\.?|hrúbk\w*|ti|tepeln\w* izol\w*)\s*(\d{2,3})\s*(?:mm)?/); if (izo) o.t = +izo[1];
+  const vzt = t.match(/(\d{3,4})\s*[x×]\s*(\d{3,4})/); if (vzt && o.typ && o.typ.indexOf('VZT') === 0) { o.b = +vzt[1]; o.a = +vzt[2]; }
+  if (o.typ === 'Armatúra') { const m = Object.keys(KOEF0).find(k => l.indexOf(k.toLowerCase().slice(0, 5)) >= 0); o.druh = m || 'Armatúra'; }
+  return o;
+}
+const novaPolozka = (z, p) => Object.assign({ id: uid(), typ: 'Potrubie', popis: '', dn: '', d: '', t: '', mj: 'm', proj: 0, skut: null, trasa: '', vicepraca: false, zdroj: '', poznamka: '' }, p);
+
+/* =====================================================================
+   STAV PROGRAMU
+   ===================================================================== */
+let ZOZ = [], Z = null, tab = 'prehlad', appkaZakazky = [], appkaProjekty = [];
+async function nacitajZoznam() { ZOZ = (await DB.get('velin-zakazky')) || []; }
+async function ulozZoznam() { await DB.set('velin-zakazky', ZOZ); }
+async function otvor(id) { await ulozTeraz(); Z = await DB.get('velin-zakazka:' + id); if (!Z) return; Z.nastavenia = Object.assign(NASTAVENIA0(), Z.nastavenia || {}); Z.ponuka = Object.assign(PONUKA0(), Z.ponuka || {}); pohlad = 'zakazka'; kresli(); }
+let ulozT = null, ulozCaka = null;
+function uloz() {   // ukladá s krátkym oneskorením (písanie do tabuľky); zákazka sa zachytí hneď, aby sa pri prepnutí neuložila iná
+  const z = Z; if (!z) return;
+  if (ulozCaka && ulozCaka !== z) ulozTeraz();
+  clearTimeout(ulozT); ulozCaka = z;
+  ulozT = setTimeout(ulozTeraz, 400);
+}
+async function ulozTeraz() {
+  clearTimeout(ulozT); const z = ulozCaka; ulozCaka = null; if (!z) return;
+  z.upravene = Date.now(); await DB.set('velin-zakazka:' + z.id, z);
+  const m = ZOZ.find(x => x.id === z.id); if (m) { m.nazov = z.nazov; m.stav = z.stav; m.odberatel = z.odberatel; m.pocet = z.polozky.length; m.upravene = z.upravene; m.termin = z.termin || ''; await ulozZoznam(); kresliZoznam(); }
+}
+/* Jedny zákazky pre celú firmu: zákazka z Velína sa založí aj v appke (shared/zakazky),
+   aby ju hneď bolo vidieť v plánovači a v Zameraní. Zápis cez transakciu – nič iné v zozname sa nezmení. */
+async function zalozVAppke(z) {
+  if (!DB.cloud || !DB.fs) return '';
+  const r = DB.fs.collection('shared').doc('zakazky'); let nid = '';
+  await DB.fs.runTransaction(async tx => {
+    const s = await tx.get(r), arr = s.exists ? JSON.parse(s.data().value || '[]') : [], ver = s.exists ? (s.data().verzia || 0) : 0;
+    const uz = arr.find(a => a.velinId === z.id); if (uz) { nid = uz.id; return; }
+    nid = 'z-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+    arr.push({ id: nid, nazov: z.nazov, mesto: z.miesto || '', adresa: '', stav: 'aktivna', ludia: [], poznamka: '', zalozena: dnesISO(), dokoncena: '', velinId: z.id });
+    tx.set(r, { value: JSON.stringify(arr), verzia: ver + 1, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+  });
+  try { appkaZakazky = (await DB.get('zakazky')) || []; } catch (e) {}
+  return nid;
+}
+async function novaZakazka(nazov, data) {
+  const id = 'vz-' + uid();
+  const z = Object.assign({ id, nazov: nazov || 'Nová zákazka', odberatel: '', miesto: '', stav: 'Zameranie', termin: '', zodpovedny: '', appkaId: '', polozky: [], podklady: [], nastavenia: NASTAVENIA0(), ponuka: PONUKA0(), vytvorena: Date.now() }, data || {});
+  pohlad = 'zakazka';
+  await DB.set('velin-zakazka:' + id, z);
+  ZOZ.push({ id, nazov: z.nazov, stav: z.stav, odberatel: z.odberatel, termin: z.termin || '', pocet: z.polozky.length, upravene: Date.now() }); await ulozZoznam();
+  Z = z; tab = 'prehlad'; kresliZoznam(); kresli();
+}
+
+/* =====================================================================
+   VÝPOČTY: výkaz, materiál, fakturácia
+   ===================================================================== */
+const mnoz = (p, kde) => kde === 'skut' ? (p.skut != null && p.skut !== '' ? cislo(p.skut) : cislo(p.proj)) : cislo(p.proj);
+function D(p) { return cislo(p.d) || DN_D[cislo(p.dn)] || 0; }
+/* výkaz: skupiny podľa typu, rozmeru a hrúbky; kde = 'proj' | 'skut' */
+function vykaz(kde) {
+  const N = Z.nastavenia, sk = {};
+  Z.polozky.forEach(p => {
+    if (kde === 'proj' && p.vicepraca) return;   // víceprace nie sú v projekte
+    let typ = p.typ, mj = p.mj || (KUSOVE.includes(typ) || typ === 'Armatúra' ? 'ks' : 'm'), q = mnoz(p, kde), d = D(p), t = cislo(p.t);
+    if (typ === 'Armatúra' && N.armatury === 'm') { q = q * (N.koef[p.druh || 'Armatúra'] || N.koef['Armatúra'] || 1); typ = 'Potrubie'; mj = 'm'; }
+    const rozmer = typ.indexOf('VZT') === 0 && cislo(p.b) && cislo(p.a) ? cislo(p.b) + '×' + cislo(p.a) : (p.dn ? 'DN' + p.dn : d ? 'Ø' + fmt(d, 1) : '');
+    const sDruhom = typ === 'Armatúra' || typ === 'VZT tvarovka', druh = sDruhom ? (p.druh || (typ === 'Armatúra' ? 'Armatúra' : '')) : '';
+    const kl = [typ, rozmer, t, mj, druh].join('|');
+    const g = sk[kl] || (sk[kl] = { typ, rozmer, t, mj, d, druh, q: 0, m2: 0, a: cislo(p.a), b: cislo(p.b), dn: cislo(p.dn) });
+    g.q += q;
+    if (typ === 'Potrubie' && mj === 'm' && d) g.m2 += Math.PI * (d + 2 * t) / 1000 * q;              // plocha oplechovania
+    if (typ === 'VZT kanál' && mj === 'm') g.m2 += 2 * ((cislo(p.a) || 0) + (cislo(p.b) || 0) + 4 * t) / 1000 * q;
+  });
+  const poradie = t => ['Potrubie', 'VZT kanál', 'Koleno', 'T-kus', 'Redukcia', 'Príruba', 'VZT tvarovka', 'Armatúra', 'Iné'].indexOf(t);
+  return Object.values(sk).sort((a, b) => poradie(a.typ) - poradie(b.typ) || a.d - b.d || a.t - b.t);
+}
+/* materiál na objednávku podľa dodávateľa (z výkazu skutočnosti alebo projektu) */
+function material(kde) {
+  const N = Z.nastavenia, V = vykaz(kde), riadky = [];
+  const izKau = /kaučuk/i.test(N.izolacia), dodIz = izKau ? N.dodavatelia.kaucuk : N.dodavatelia.mv;
+  let m2Plech = 0, kusyTvar = 0;
+  V.forEach(g => {
+    if (g.typ === 'Potrubie' && g.mj === 'm') {
+      const bm = g.q * (1 + N.odpadIzol / 100);
+      if (/púzdro|trubic/i.test(N.izolacia)) riadky.push({ dod: dodIz, pol: N.izolacia + ' ' + g.rozmer + (g.t ? ' / ' + g.t + ' mm' : ''), q: bm, mj: 'bm' });
+      else riadky.push({ dod: dodIz, pol: N.izolacia + (g.t ? ' ' + g.t + ' mm' : ''), q: Math.PI * (g.d + g.t) / 1000 * bm, mj: 'm²' });
+      m2Plech += g.m2;
+    } else if (g.typ === 'VZT kanál') { riadky.push({ dod: dodIz, pol: N.izolacia + ' (VZT)' + (g.t ? ' ' + g.t + ' mm' : ''), q: g.m2 * (1 + N.odpadIzol / 100), mj: 'm²' }); m2Plech += g.m2; }
+    else if (KUSOVE.includes(g.typ)) { kusyTvar += g.q; m2Plech += g.q * Math.PI * (g.d + 2 * g.t) / 1000 * Math.max(0.3, 1.5 * (g.d + 2 * g.t) / 1000 * Math.PI / 2); }   // tvarovka ~ štvrť oblúka 1,5 D
+  });
+  const m2 = m2Plech * (1 + N.odpadPlech / 100), kg = m2 * N.hrubkaPlechu * (HUSTOTA[N.plech] || 2.7);
+  if (m2 > 0) riadky.push({ dod: N.dodavatelia.plech, pol: 'Plech ' + N.plech.toLowerCase() + ' ' + fmt(N.hrubkaPlechu, 1) + ' mm (zvitok 1000)', q: m2, mj: 'm²', kg });
+  if (m2 > 0) riadky.push({ dod: 'spojovací materiál', pol: 'Nity ' + (N.plech === 'Hliník' ? 'Al' : 'nerez') + ' 4,0 × 12', q: Math.ceil(m2 * N.nityNaM2 / 100) * 100, mj: 'ks' });
+  return riadky;
+}
+
+/* =====================================================================
+   CENNÍK A PONUKA (potrubie a VZT podľa m² oplechovania a hrúbky izolácie, kusy podľa DN)
+   ===================================================================== */
+const DN_CEN = [15, 20, 25, 32, 40, 50, 65, 80, 100, 125, 150, 200, 250, 300, 350, 400, 450, 500];
+const KS_STL = ['Koleno', 'T-kus', 'Redukcia', 'Príruba', 'Ventil', 'Regulačný ventil', 'Filter', 'Klapka', 'Kompenzátor', 'Čerpadlo', 'Merač'];
+function ukazkovyCennik() {   // VYMYSLENÉ ceny – len na skúšanie, označené ukazka:true
+  const ks = {}, n = { 'Koleno': 1, 'T-kus': 1.4, 'Redukcia': 1.2, 'Príruba': 1.5, 'Ventil': 2.5, 'Regulačný ventil': 3, 'Filter': 3, 'Klapka': 2.2, 'Kompenzátor': 2.5, 'Čerpadlo': 5, 'Merač': 2.5 };
+  DN_CEN.forEach(dn => { const z = 6 + dn * 0.15; ks[dn] = {}; KS_STL.forEach(s => { ks[dn][s] = Math.round(z * n[s]); }); });
+  return { ukazka: true, firma: '', dph: 23, presun: 3, doprava: 0, platnost: 30, splatnost: 30, uctovnicka: '',
+    podmienky: 'Ceny sú bez DPH. Platnosť ponuky {platnost} dní.\nFakturuje sa podľa skutočne zameraného množstva.\nPonuka nezahŕňa: lešenie a plošiny (ak nie sú uvedené), demontáž starej izolácie, likvidáciu odpadu.',
+    m2: [[20, 22], [30, 24], [40, 26], [50, 28], [60, 30], [80, 34], [100, 38], [120, 42]].map(([t, c]) => ({ t, c })), ks };
+}
+const PONUKA0 = () => ({ zlava: 0, presun: null, doprava: null, lesenie: { popis: 'Lešenie / plošina', dni: 0, cenaDen: 0 }, ceny: {}, poznamka: '' });
+let CEN = null, pohlad = 'zakazka', ulozCT = null;
+function ulozCennik() { clearTimeout(ulozCT); ulozCT = setTimeout(() => DB.set('velin-cennik', CEN), 400); }
+const najblizsiVyssi = (zoz, v) => { const s = zoz.filter(x => x >= v - 0.01).sort((a, b) => a - b); return s.length ? s[0] : Math.max.apply(null, zoz); };
+function dnSkupiny(g) { if (g.dn) return najblizsiVyssi(DN_CEN, g.dn); if (g.d) return DN_CEN.find(dn => (DN_D[dn] || 0) >= g.d - 0.5) || DN_CEN[DN_CEN.length - 1]; return 0; }
+function stlpecKs(g) { if (g.typ === 'Armatúra') return KS_STL.includes(g.druh) ? g.druh : 'Ventil'; return KS_STL.includes(g.typ) ? g.typ : null; }
+const klSk = g => [g.typ, g.rozmer, g.t, g.mj, g.druh].join('|');
+/* rozpočet: kde = 'proj' (ponuka z projektu) | 'skut' (faktúra zo zamerania) */
+function rozpocet(kde) {
+  const P = Z.ponuka;
+  const riadky = vykaz(kde).map(g => {
+    let mj = g.mj, q = g.q, jcCen = null, pozn = '';
+    if ((g.typ === 'Potrubie' || g.typ === 'VZT kanál') && g.mj === 'm') {
+      mj = 'm²'; q = g.m2;
+      if (!g.m2) pozn = 'chýba priemer – m² sa nedá vypočítať';
+      const ts = CEN.m2.map(r => r.t);
+      if (ts.length) { const t = najblizsiVyssi(ts, g.t || 0), r = CEN.m2.find(x => x.t === t); jcCen = r ? r.c : null; if ((g.t || 0) > t) pozn = 'hrúbka je nad cenníkom'; else if (t !== g.t) pozn = 'cena pre izoláciu ' + t + ' mm'; }
+    } else if (g.mj === 'ks') {
+      const s = stlpecKs(g), dn = dnSkupiny(g);
+      if (s && dn && CEN.ks[dn] && CEN.ks[dn][s] != null && CEN.ks[dn][s] !== '') { jcCen = cislo(CEN.ks[dn][s]); if (dn !== g.dn) pozn = 'cena pre DN' + dn; }
+    }
+    const k = klSk(g), vl = P.ceny[k], vlastna = vl != null && vl !== '', jc = vlastna ? cislo(vl) : jcCen;
+    return { g, k, mj, q, jcCen, vlastna, jc, spolu: jc != null ? Math.round(q * jc * 100) / 100 : 0, chyba: jc == null, pozn };
+  });
+  const polozky = Math.round(riadky.reduce((a, r) => a + r.spolu, 0) * 100) / 100;
+  const presunPct = P.presun != null && P.presun !== '' ? cislo(P.presun) : CEN.presun;
+  const doprava = P.doprava != null && P.doprava !== '' ? cislo(P.doprava) : cislo(CEN.doprava);
+  const presun = Math.round(polozky * presunPct) / 100, lesenie = Math.round(cislo(P.lesenie.dni) * cislo(P.lesenie.cenaDen) * 100) / 100;
+  const pred = polozky + presun + doprava + lesenie, zlava = Math.round(pred * cislo(P.zlava)) / 100;
+  const bez = Math.round((pred - zlava) * 100) / 100, dph = Math.round(bez * CEN.dph) / 100;
+  return { riadky, polozky, presunPct, presun, doprava, lesenie, zlava, bez, dph, s: Math.round((bez + dph) * 100) / 100 };
+}
+function tabulkaRozpoctu(R, edit) {
+  let h = '<div class="tab"><table><tr><th>Položka</th><th>Rozmer</th><th class="c">Izol. mm</th><th class="c">Množstvo</th><th class="c">Na cenu</th><th>MJ</th><th class="c">Jedn. cena €</th><th class="c">Spolu €</th></tr>';
+  R.riadky.forEach((r, i) => {
+    h += '<tr' + (r.chyba ? ' class="chyba"' : '') + '><td>' + esc(nazovSk(r.g)) + (r.pozn ? '<br><small style="color:var(--tlmeny)">' + esc(r.pozn) + '</small>' : '') + '</td><td>' + esc(r.g.rozmer) + '</td><td class="c">' + (r.g.t || '') + '</td><td class="c">' + fmt(r.g.q, 2) + ' ' + r.g.mj + '</td><td class="c">' + fmt(r.q, 2) + '</td><td>' + r.mj + '</td><td class="c">' +
+      (edit ? '<input class="n" data-cena="' + i + '" value="' + (r.vlastna ? esc(Z.ponuka.ceny[r.k]) : '') + '" placeholder="' + (r.jcCen != null ? fmt(r.jcCen, 2) : 'chýba') + '" title="Prázdne = cena z cenníka">' : (r.jc != null ? fmt(r.jc, 2) : '')) +
+      '</td><td class="c">' + (r.chyba ? '<span class="tag zle">chýba cena</span>' : fmt(r.spolu, 2)) + '</td></tr>';
+  });
+  const P = Z.ponuka, s = (l, v, b) => '<tr><td colspan="7" style="text-align:right">' + (b ? '<b>' + l + '</b>' : l) + '</td><td class="c">' + (b ? '<b>' + fmt(v, 2) + '</b>' : fmt(v, 2)) + '</td></tr>';
+  h += s('Položky spolu', R.polozky) + (R.presun ? s('Presun hmôt ' + fmt(R.presunPct, 1) + ' %', R.presun) : '') + (R.doprava ? s('Doprava', R.doprava) : '') +
+    (R.lesenie ? s(esc(P.lesenie.popis || 'Lešenie') + ' (' + fmt(cislo(P.lesenie.dni)) + ' dní × ' + fmt(cislo(P.lesenie.cenaDen), 2) + ' €)', R.lesenie) : '') +
+    (R.zlava ? s('Zľava ' + fmt(cislo(P.zlava), 1) + ' %', -R.zlava) : '') + s('Spolu bez DPH', R.bez, 1) + s('DPH ' + CEN.dph + ' %', R.dph) + s('Spolu s DPH', R.s, 1);
+  return h + '</table></div>';
+}
+function csvRozpoctu(meno, R) {
+  const P = Z.ponuka;
+  csv(meno, [['Položka', 'Rozmer', 'Izolácia mm', 'Množstvo', 'MJ množstva', 'Na cenu', 'MJ ceny', 'Jedn. cena €', 'Spolu €']].concat(R.riadky.map(r => [nazovSk(r.g), r.g.rozmer, r.g.t || '', r.g.q, r.g.mj, r.q, r.mj, r.jc != null ? r.jc : 'chýba', r.spolu]))
+    .concat([[], ['Položky spolu', '', '', '', '', '', '', '', R.polozky], ['Presun hmôt ' + R.presunPct + ' %', '', '', '', '', '', '', '', R.presun], ['Doprava', '', '', '', '', '', '', '', R.doprava], [P.lesenie.popis || 'Lešenie', '', '', '', '', '', '', '', R.lesenie], ['Zľava ' + cislo(P.zlava) + ' %', '', '', '', '', '', '', '', -R.zlava], ['Spolu bez DPH', '', '', '', '', '', '', '', R.bez], ['DPH ' + CEN.dph + ' %', '', '', '', '', '', '', '', R.dph], ['Spolu s DPH', '', '', '', '', '', '', '', R.s]]));
+}
+/* doklad na tlač (z neho PDF cez „Uložiť ako PDF“) */
+function tlacDoklad(druh, R) {
+  const P = Z.ponuka, dnes = new Date(), platDo = new Date(dnes.getTime() + CEN.platnost * 864e5);
+  const nadpis = druh === 'ponuka' ? 'Cenová ponuka' : 'Podklad k faktúre – skutočné množstvá';
+  const riad = R.riadky.map((r, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(nazovSk(r.g)) + ' ' + esc(r.g.rozmer) + (r.g.t ? ', izolácia ' + r.g.t + ' mm' : '') + (r.mj === 'm²' ? '<br><small>' + fmt(r.g.q, 2) + ' bm, oplechovanie</small>' : '') + '</td><td class="c">' + fmt(r.q, 2) + '</td><td>' + r.mj + '</td><td class="c">' + (r.jc != null ? fmt(r.jc, 2) : '—') + '</td><td class="c">' + (r.jc != null ? fmt(r.spolu, 2) : '—') + '</td></tr>').join('');
+  const s = (l, v, b) => '<tr' + (b ? ' class="b"' : '') + '><td colspan="5" class="c">' + l + '</td><td class="c">' + fmt(v, 2) + ' €</td></tr>';
+  const html = '<!doctype html><html lang="sk"><head><meta charset="utf-8"><title>' + esc(nadpis + ' – ' + Z.nazov) + '</title><style>body{font:12px/1.4 "Segoe UI",Arial,sans-serif;color:#111;margin:15mm}h1{font-size:19px;margin:0 0 4px}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}th{background:#eee}.c{text-align:right}tr.b td{font-weight:700;font-size:13px}.hl{display:flex;justify-content:space-between;gap:20px}.uk{border:2px solid #c00;color:#c00;padding:6px;font-weight:700;margin-bottom:10px}.pre{white-space:pre-wrap}@page{size:A4;margin:0}</style></head><body>' +
+    (CEN.ukazka ? '<div class="uk">UKÁŽKOVÉ CENY – NEPOSIELAŤ ZÁKAZNÍKOVI</div>' : '') +
+    '<div class="hl"><div class="pre">' + esc(CEN.firma || '(hlavička firmy – doplň v Cenníku)') + '</div><div style="text-align:right"><h1>' + nadpis + '</h1>Dátum: ' + dnes.toLocaleDateString('sk-SK') + (druh === 'ponuka' ? '<br>Platná do: ' + platDo.toLocaleDateString('sk-SK') : '') + '</div></div>' +
+    '<p><b>Odberateľ:</b> ' + esc(Z.odberatel || '') + '<br><b>Stavba:</b> ' + esc(Z.nazov) + (Z.miesto ? ', ' + esc(Z.miesto) : '') + '</p>' +
+    '<table><tr><th>#</th><th>Položka</th><th class="c">Množstvo</th><th>MJ</th><th class="c">Jedn. cena €</th><th class="c">Spolu €</th></tr>' + riad +
+    s('Položky spolu', R.polozky) + (R.presun ? s('Presun hmôt ' + fmt(R.presunPct, 1) + ' %', R.presun) : '') + (R.doprava ? s('Doprava', R.doprava) : '') +
+    (R.lesenie ? s(esc(P.lesenie.popis || 'Lešenie') + ' (' + fmt(cislo(P.lesenie.dni)) + ' dní × ' + fmt(cislo(P.lesenie.cenaDen), 2) + ' €)', R.lesenie) : '') +
+    (R.zlava ? s('Zľava ' + fmt(cislo(P.zlava), 1) + ' %', -R.zlava) : '') + s('Spolu bez DPH', R.bez, 1) + s('DPH ' + CEN.dph + ' %', R.dph) + s('Spolu s DPH', R.s, 1) + '</table>' +
+    (P.poznamka ? '<p class="pre">' + esc(P.poznamka) + '</p>' : '') + (druh === 'ponuka' ? '<p class="pre">' + esc(String(CEN.podmienky || '').replace('{platnost}', CEN.platnost)) + '</p>' : '') +
+    '<script>onload=function(){print()}<\/script></body></html>';
+  const w = window.open('', '_blank'); if (!w) return toast('Prehliadač zablokoval nové okno – povoľ ho'); w.document.write(html); w.document.close();
+}
+function kPonuka() {
+  const R = rozpocet('proj'), P = Z.ponuka, ch = R.riadky.filter(r => r.chyba).length;
+  let h = CEN.ukazka ? '<div class="banner">UKÁŽKOVÉ CENY – nie sú vaše. Prepíš ich v Cenníku (tlačidlo hore).</div>' : '';
+  h += '<div class="note" style="margin-top:0">Ponuka z projektu (bez vícepráce). Potrubie a VZT kanály podľa m² oplechovania – cena podľa hrúbky izolácie. Kolená, T-kusy, redukcie a armatúry za kus podľa DN. Jednotkovú cenu môžeš pre túto zákazku prepísať – prázdne = z cenníka.' + (ch ? ' <span class="tag zle">' + ch + ' bez ceny</span>' : '') + '</div>';
+  h += tabulkaRozpoctu(R, true);
+  const pp = (k, l, v) => '<label class="f"><span>' + l + '</span><input data-p="' + k + '" value="' + esc(v == null ? '' : v) + '"></label>', ll = (k, l) => '<label class="f"><span>' + l + '</span><input data-l="' + k + '" value="' + esc(P.lesenie[k]) + '"></label>';
+  h += '<h2 style="margin-top:12px">Doplnky ponuky</h2><div style="max-width:560px">' + pp('presun', 'Presun hmôt % (prázdne = ' + fmt(CEN.presun, 1) + ' z cenníka)', P.presun) + pp('doprava', 'Doprava € (prázdne = ' + fmt(CEN.doprava, 2) + ' z cenníka)', P.doprava) +
+    ll('popis', 'Lešenie / plošina – popis') + ll('dni', 'Lešenie – počet dní') + ll('cenaDen', 'Lešenie – € za deň') + pp('zlava', 'Zľava pre odberateľa %', P.zlava) + pp('poznamka', 'Poznámka do ponuky', P.poznamka) + '</div>';
+  h += '<div class="row" style="margin-top:8px"><button class="pri" id="pTlac">Ponuka na tlač / PDF</button><button id="pCsv">Ponuka do Excelu (CSV)</button></div>';
+  $('obsah').innerHTML = h;
+  $('obsah').querySelectorAll('[data-cena]').forEach(e => e.onchange = () => { const r = R.riadky[+e.dataset.cena]; if (e.value.trim() === '') delete P.ceny[r.k]; else P.ceny[r.k] = cislo(e.value); uloz(); kPonuka(); });
+  $('obsah').querySelectorAll('[data-p]').forEach(e => e.onchange = () => { const k = e.dataset.p; P[k] = k === 'poznamka' ? e.value : k === 'zlava' ? cislo(e.value) : (e.value.trim() === '' ? null : cislo(e.value)); uloz(); kPonuka(); });
+  $('obsah').querySelectorAll('[data-l]').forEach(e => e.onchange = () => { const k = e.dataset.l; P.lesenie[k] = k === 'popis' ? e.value : cislo(e.value); uloz(); kPonuka(); });
+  $('pTlac').onclick = () => tlacDoklad('ponuka', R);
+  $('pCsv').onclick = () => csvRozpoctu('ponuka', R);
+}
+function kCennik() {
+  let h = '<div class="card"><div class="row" style="justify-content:space-between"><div style="font-size:19px;font-weight:600">Cenník firmy</div>' + (Z ? '<button id="cSpat">← Späť na zákazku</button>' : '') + '</div>';
+  h += CEN.ukazka ? '<div class="banner" style="margin-top:8px">UKÁŽKOVÉ CENY – vymyslené, len na skúšanie. Prepíš ich na vaše a potom klikni <button class="mal" id="cNase">Ceny sú už naše</button></div>' : '<div class="note">Ceny bez DPH. Platia pre všetky zákazky; v ponuke sa dá jednotlivá cena prepísať.</div>';
+  h += '<h2 style="margin-top:12px">Potrubie a VZT – € za m² oplechovania podľa hrúbky izolácie</h2><div class="tab" style="max-width:360px"><table><tr><th class="c">Izolácia mm</th><th class="c">€ / m²</th><th></th></tr>' +
+    CEN.m2.map((r, i) => '<tr><td class="c"><input class="n" data-m2="' + i + '|t" value="' + r.t + '"></td><td class="c"><input class="n" data-m2="' + i + '|c" value="' + r.c + '"></td><td><button class="mal" data-m2x="' + i + '">✕</button></td></tr>').join('') +
+    '</table></div><div class="row" style="margin-top:6px"><button class="mal" id="cM2">+ hrúbka</button><span class="note" style="margin:0">Hrúbka, ktorá tu nie je, dostane cenu najbližšej vyššej.</span></div>';
+  h += '<h2 style="margin-top:12px">Kusy – € za kus podľa DN</h2><div class="tab" style="max-height:60vh"><table><tr><th>DN</th>' + KS_STL.map(s => '<th class="c">' + s + '</th>').join('') + '</tr>' +
+    DN_CEN.map(dn => '<tr><td>DN' + dn + '<br><small style="color:var(--tlmeny)">Ø' + fmt(DN_D[dn], 1) + '</small></td>' + KS_STL.map(s => '<td><input class="n" style="width:62px" data-ks="' + dn + '|' + s + '" value="' + esc(CEN.ks[dn] && CEN.ks[dn][s] != null ? CEN.ks[dn][s] : '') + '"></td>').join('') + '</tr>').join('') + '</table></div><div class="note">Položka s iným DN dostane cenu najbližšieho vyššieho DN.</div>';
+  h += '<h2 style="margin-top:12px">Ponuka a podmienky</h2><div style="max-width:640px">' +
+    '<label class="f"><span>Hlavička firmy (názov, adresa, IČO, DIČ, kontakt)</span><textarea data-c="firma" rows="5">' + esc(CEN.firma) + '</textarea></label>' +
+    [['dph', 'DPH %'], ['presun', 'Presun hmôt % (predvolený)'], ['doprava', 'Doprava € (predvolená)'], ['platnost', 'Platnosť ponuky (dní)'], ['splatnost', 'Predvolená splatnosť faktúry (dní)'], ['uctovnicka', 'E-mail účtovníčky (podklady k faktúram)']].map(([k, l]) => '<label class="f"><span>' + l + '</span><input data-c="' + k + '" value="' + esc(CEN[k]) + '"></label>').join('') +
+    '<label class="f"><span>Podmienky na konci ponuky ({platnost} = počet dní)</span><textarea data-c="podmienky" rows="5">' + esc(CEN.podmienky) + '</textarea></label></div>';
+  const DP = [['nazov', 'Dodávateľ', 130], ['co', 'Čo od neho', 130], ['email', 'E-mail na objednávky', 190], ['tel', 'Telefón', 120], ['osoba', 'Kontaktná osoba', 140]];
+  h += '<h2 style="margin-top:12px">Dodávatelia materiálu a objednávky</h2>' +
+    '<label class="f" style="max-width:640px"><span>Objednávku schvaľuje Matúš od sumy (€ bez DPH)</span><input data-c="limitSchvalenia" value="' + esc(CEN.limitSchvalenia == null ? '' : CEN.limitSchvalenia) + '" placeholder="1000"></label>' +
+    '<label class="f" style="max-width:640px"><span>Odvody zamestnávateľa k mzdám (%) – pre výpočet, či zákazka zarába</span><input data-c="odvody" value="' + esc(CEN.odvody == null ? '' : CEN.odvody) + '" placeholder="36,2"></label>' +
+    '<div class="note" style="margin-top:0">Prázdne = 1000 € (predpoklad – zadaj vašu sumu). Objednávka bez ceny ide na schválenie vždy.</div>' +
+    '<div class="tab" style="margin-top:6px"><table><tr>' + DP.map(p => '<th>' + p[1] + '</th>').join('') + '<th></th></tr>' + CEN.dodavatelia.map((x, i) => '<tr>' + DP.map(p => '<td><input data-dd="' + i + '|' + p[0] + '" value="' + esc(x[p[0]] || '') + '" style="min-width:' + p[2] + 'px"></td>').join('') + '<td><button class="mal" data-ddx="' + i + '">✕</button></td></tr>').join('') + '</table></div>' +
+    '<button class="mal" id="cDod" style="margin-top:6px">+ dodávateľ</button></div>';
+  $('detail').innerHTML = h;
+  const d = $('detail');
+  d.querySelectorAll('[data-dd]').forEach(e => e.onchange = () => { const [i, k] = e.dataset.dd.split('|'); CEN.dodavatelia[+i][k] = e.value.trim(); ulozCennik(); });
+  d.querySelectorAll('[data-ddx]').forEach(b => b.onclick = () => { CEN.dodavatelia.splice(+b.dataset.ddx, 1); ulozCennik(); kCennik(); });
+  $('cDod').onclick = () => { CEN.dodavatelia.push({ nazov: '' }); ulozCennik(); kCennik(); };
+  if ($('cSpat')) $('cSpat').onclick = () => { pohlad = 'zakazka'; kresli(); };
+  if ($('cNase')) $('cNase').onclick = () => { if (confirm('Potvrdzuješ, že ceny v cenníku sú už vaše skutočné ceny?')) { CEN.ukazka = false; ulozCennik(); kCennik(); } };
+  d.querySelectorAll('[data-m2]').forEach(e => e.onchange = () => { const [i, k] = e.dataset.m2.split('|'); CEN.m2[+i][k] = cislo(e.value); CEN.m2.sort((a, b) => a.t - b.t); ulozCennik(); kCennik(); });
+  d.querySelectorAll('[data-m2x]').forEach(b => b.onclick = () => { CEN.m2.splice(+b.dataset.m2x, 1); ulozCennik(); kCennik(); });
+  $('cM2').onclick = () => { const p = CEN.m2[CEN.m2.length - 1]; CEN.m2.push({ t: p ? p.t + 20 : 20, c: p ? p.c : 0 }); ulozCennik(); kCennik(); };
+  d.querySelectorAll('[data-ks]').forEach(e => e.onchange = () => { const [dn, s] = e.dataset.ks.split('|'); CEN.ks[dn] = CEN.ks[dn] || {}; if (e.value.trim() === '') delete CEN.ks[dn][s]; else CEN.ks[dn][s] = cislo(e.value); ulozCennik(); });
+  d.querySelectorAll('[data-c]').forEach(e => e.onchange = () => { const k = e.dataset.c; CEN[k] = (k === 'firma' || k === 'podmienky' || k === 'uctovnicka') ? e.value.trim() : (k === 'limitSchvalenia' && e.value.trim() === '') ? '' : cislo(e.value); ulozCennik(); });
+}
+
+/* =====================================================================
+   DNES – úvodná obrazovka velína (čo treba vybaviť, kto je kde, čo končí)
+   ===================================================================== */
+let appkaData = null;
+const dnesISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const dniDo = s => { if (!s) return null; const d = new Date(s); if (isNaN(d)) return null; d.setHours(0, 0, 0, 0); const n = new Date(); n.setHours(0, 0, 0, 0); return Math.round((d - n) / 864e5); };
+const normZ = z => { z.nastavenia = Object.assign(NASTAVENIA0(), z.nastavenia || {}); z.ponuka = Object.assign(PONUKA0(), z.ponuka || {}); z.polozky = z.polozky || []; z.podklady = z.podklady || []; return z; };
+function sZakazkou(z, fn) { const o = Z; Z = z; try { return fn(); } finally { Z = o; } }
+const sDni = n => n === 1 ? '1 deň' : n >= 2 && n <= 4 ? n + ' dni' : n + ' dní';
+/* =====================================================================
+   SKLAD FIRMY ↔ OBJEDNÁVKY
+   sklad je v tímovej appke (shared/sklad-prijem, sklad-vydaj); minimá shared/sklad-min; objednávky na sklad shared/sklad-objednavky
+   pod minimom → Velín sám pripraví návrh → Matúš schváli → e-mail dodávateľovi → dodané = naskladnené v appke
+   ===================================================================== */
+const MAT_L = { 'armaflex-trubica': 'Armaflex trubica', 'armaflex-doska': 'Armaflex doska', 'kflex-trubica': 'K-Flex trubica', 'kflex-doska': 'K-Flex doska', 'vlna-puzdro': 'Vlna v púzdre', 'plosna-vata': 'Plošná vata', 'vata-pletivo': 'Vata s pletivom', plech: 'Plech', lepidlo: 'Lepidlo Armaflex', 'paska-armaflex': 'Páska Armaflex', 'paska-hlinik': 'Hliníková páska' };
+const nN = v => { if (!v) return ''; const n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? String(v).trim() : String(n); };
+const sKey = i => [i.typ, i.vyrobca || '', i.plechTyp || '', nN(i.priemer), nN(i.hrubka)].join('|');
+const sLab = i => [MAT_L[i.typ] || i.typ, i.vyrobca, i.plechTyp, i.priemer ? 'Ø' + i.priemer + ' cm' : '', i.hrubka ? 'hr. ' + i.hrubka + ' cm' : ''].filter(Boolean).join(' · ');
+let SK = null, skMinOpen = false;
+async function nacitajSklad() {
+  const g = async k => { try { return await DB.get(k); } catch (e) { return null; } };
+  const P = (await g('sklad-prijem')) || [], V = (await g('sklad-vydaj')) || [], MIN = (await g('sklad-min')) || {}, OBJ = (await g('sklad-objednavky')) || [];
+  const st = {}, add = (i, z) => { const k = sKey(i), r = st[k] = st[k] || { k, i, q: 0, j: i.jednotka || '' }; r.q += z * (parseFloat(String(i.mnozstvo || '0').replace(',', '.')) || 0); };
+  P.forEach(i => add(i, 1)); V.forEach(i => add(i, -1)); Object.values(st).forEach(r => { r.q = Math.round(r.q * 10) / 10; });
+  // automatika: čo kleslo pod minimum a nie je v otvorenej objednávke → do návrhu u dodávateľa
+  const otv = new Set(); OBJ.filter(o => o.stav !== 'dodaná' && o.stav !== 'zrušená').forEach(o => o.polozky.forEach(p => otv.add(p.k)));
+  let zmena = false;
+  Object.keys(MIN).forEach(k => { const m = MIN[k], r = st[k], q = r ? r.q : 0; if (!m || !m.min || q >= m.min || otv.has(k)) return;
+    const dod = m.dod || '(doplň dodávateľa)'; let o = OBJ.find(x => x.stav === 'návrh' && x.dodavatel === dod);
+    if (!o) { o = { id: 'so-' + uid(), dodavatel: dod, stav: 'návrh', vytvorena: Date.now(), polozky: [], auto: true }; OBJ.push(o); }
+    o.polozky.push({ k, lab: r ? sLab(r.i) : (m.lab || k), q: Math.max(1, Math.ceil(m.min * 2 - q)), j: (r && r.j) || m.j || '', i: m.i || (r ? r.i : null) }); zmena = true; });
+  if (zmena) { try { await DB.set('sklad-objednavky', OBJ); } catch (e) {} }
+  SK = { st, MIN, OBJ };
+}
+function skladHtml() {
+  if (!SK) return '';
+  const { st, MIN, OBJ } = SK, pod = Object.keys(MIN).filter(k => MIN[k] && MIN[k].min && (st[k] ? st[k].q : 0) < MIN[k].min);
+  let h = '<h2 style="margin-top:14px">Sklad firmy a objednávky</h2><div class="note" style="margin-top:0">Keď niečo klesne pod minimum, Velín sám pripraví návrh objednávky. Ty ju schváliš a pošleš. Po dodaní ju jedným ťuknutím naskladníš do appky.</div>';
+  h += pod.map(k => '<div class="uloha zle" style="cursor:default"><span>Pod minimom: ' + esc(st[k] ? sLab(st[k].i) : MIN[k].lab) + ' – na sklade ' + fmt(st[k] ? st[k].q : 0, 1) + ' ' + esc((st[k] || {}).j || MIN[k].j || '') + ', minimum ' + fmt(MIN[k].min, 1) + '</span></div>').join('');
+  const O = OBJ.filter(o => o.stav !== 'dodaná' && o.stav !== 'zrušená');
+  h += O.map(o => '<div class="card" style="margin:8px 0"><div class="row" style="justify-content:space-between"><b>' + esc(o.dodavatel) + '</b><span class="tag ' + (o.stav === 'návrh' ? 'nv' : '') + '">' + esc(o.stav) + (o.auto ? ' · pripravil Velín' : '') + '</span></div><div class="tab"><table>' + o.polozky.map((p, i) => '<tr><td>' + esc(p.lab) + '</td><td class="c">' + (o.stav === 'návrh' ? '<input data-soq="' + o.id + '|' + i + '" value="' + p.q + '" style="width:70px" inputmode="decimal" aria-label="Množstvo">' : fmt(p.q, 1)) + ' ' + esc(p.j) + '</td></tr>').join('') + '</table></div><div class="row" style="margin-top:6px">' + (o.stav === 'návrh' ? '<button class="pri" data-so="ok|' + o.id + '">Schváliť</button><button class="mal" data-so="zrus|' + o.id + '">Zrušiť</button>' : '') + (o.stav === 'schválená' ? '<button class="pri" data-so="mail|' + o.id + '">Poslať e-mailom dodávateľovi</button>' : '') + (o.stav === 'objednaná' ? '<button class="pri" data-so="dod|' + o.id + '">Dodané → naskladniť</button><small style="color:var(--tlmeny)">objednané ' + esc(o.objednane || '') + '</small>' : '') + '</div></div>').join('');
+  if (!O.length && !pod.length) h += '<div class="note">Nič nechýba.' + (Object.keys(MIN).length ? '' : ' Nastav minimá pri materiáli, ktorý má byť vždy na sklade.') + '</div>';
+  const L = Object.values(st).sort((a, b) => sLab(a.i).localeCompare(sLab(b.i), 'sk'));
+  h += '<div class="row"><button id="skMin">' + (skMinOpen ? 'Skryť minimá' : 'Nastaviť minimá (' + L.length + ' druhov na sklade)') + '</button></div>';
+  if (skMinOpen) h += L.length ? '<div class="tab"><table><tr><th>Materiál</th><th class="c">Na sklade</th><th class="c">Minimum</th><th>Dodávateľ</th></tr>' + L.map(r => { const m = MIN[r.k] || {}; return '<tr><td>' + esc(sLab(r.i)) + '</td><td class="c">' + fmt(r.q, 1) + ' ' + esc(r.j) + '</td><td class="c"><input data-skmin="' + esc(r.k) + '" value="' + (m.min || '') + '" style="width:70px" inputmode="decimal" aria-label="Minimum"></td><td><select data-skdod="' + esc(r.k) + '" aria-label="Dodávateľ"><option value="">–</option>' + (CEN.dodavatelia || []).map(d => '<option' + (d.nazov === m.dod ? ' selected' : '') + '>' + esc(d.nazov) + '</option>').join('') + '</select></td></tr>'; }).join('') + '</table></div>' : '<div class="note">Sklad v appke je prázdny. Naskladňuje sa v appke v záložke Sklad.</div>';
+  return h;
+}
+async function pripisSklad(items) {
+  const r = DB.fs.collection('shared').doc('sklad-prijem');
+  await DB.fs.runTransaction(async tx => { const s = await tx.get(r), ver = s.exists ? (s.data().verzia || 0) : 0; let L = []; try { L = s.exists ? JSON.parse(s.data().value) : []; } catch (e) {}
+    tx.set(r, { value: JSON.stringify(L.concat(items)), verzia: ver + 1, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); });
+}
+function skladKresli() { const b = $('skladBox'); if (!b) return; b.innerHTML = skladHtml(); skladWire(); }
+function skladWire() {
+  const d = $('skladBox'); if (!d) return; const kto = ((DB.auth && DB.auth.currentUser) || {}).email || '';
+  const ulozObj = async () => { try { await DB.set('sklad-objednavky', SK.OBJ); } catch (e) { toast('Neuložené'); } };
+  const minI = k => { const r = SK.st[k]; return r ? { lab: sLab(r.i), j: r.j, i: { typ: r.i.typ, vyrobca: r.i.vyrobca || '', plechTyp: r.i.plechTyp || '', priemer: r.i.priemer || '', hrubka: r.i.hrubka || '', jednotka: r.i.jednotka || '' } } : {}; };
+  if ($('skMin')) $('skMin').onclick = () => { skMinOpen = !skMinOpen; skladKresli(); };
+  d.querySelectorAll('[data-skmin]').forEach(e => e.onchange = async () => { const k = e.dataset.skmin, v = cislo(e.value);
+    if (v) SK.MIN[k] = Object.assign({}, SK.MIN[k] || {}, minI(k), { min: v }); else delete SK.MIN[k];
+    try { await DB.set('sklad-min', SK.MIN); toast('Minimum uložené'); } catch (er) { toast('Neuložené'); } await nacitajSklad(); skladKresli(); });
+  d.querySelectorAll('[data-skdod]').forEach(e => e.onchange = async () => { const k = e.dataset.skdod; SK.MIN[k] = Object.assign({}, SK.MIN[k] || {}, minI(k), { dod: e.value });
+    SK.OBJ.filter(o => o.stav === 'návrh' && o.dodavatel === '(doplň dodávateľa)').forEach(o => { o.polozky = o.polozky.filter(p => p.k !== k); });
+    SK.OBJ = SK.OBJ.filter(o => !(o.stav === 'návrh' && !o.polozky.length));
+    try { await DB.set('sklad-min', SK.MIN); await DB.set('sklad-objednavky', SK.OBJ); toast('Uložené'); } catch (er) { toast('Neuložené'); } await nacitajSklad(); skladKresli(); });
+  d.querySelectorAll('[data-soq]').forEach(e => e.onchange = async () => { const [id, i] = e.dataset.soq.split('|'), o = SK.OBJ.find(x => x.id === id); if (!o) return; o.polozky[+i].q = cislo(e.value); await ulozObj(); });
+  d.querySelectorAll('[data-so]').forEach(e => e.onclick = async () => { const [a, id] = e.dataset.so.split('|'), o = SK.OBJ.find(x => x.id === id); if (!o) return;
+    if (a === 'ok') { o.polozky = o.polozky.filter(p => p.q > 0); o.stav = 'schválená'; o.schvalil = { kto, kedy: new Date().toISOString() }; }
+    else if (a === 'zrus') { o.stav = 'zrušená'; }
+    else if (a === 'mail') { const dd = dodavatel(o.dodavatel); if (!dd || !dd.email) toast('Dodávateľ nemá e-mail – doplň v Cenníku');
+      const telo = 'Dobrý deň,\n\nobjednávame na sklad:\n\n' + o.polozky.map(p => '- ' + p.lab + ': ' + fmt(p.q, 1) + ' ' + p.j).join('\n') + '\n\nDodanie: do firmy IZOL L&M.\nProsím o potvrdenie termínu dodania a ceny.\n\nĎakujem';
+      location.href = 'mailto:' + encodeURIComponent(dd && dd.email || '') + '?subject=' + encodeURIComponent('Objednávka materiálu na sklad – IZOL L&M') + '&body=' + encodeURIComponent(telo);
+      o.stav = 'objednaná'; o.objednane = isoDen(new Date()); }
+    else if (a === 'dod') { const items = o.polozky.filter(p => p.i && p.q > 0).map(p => Object.assign({}, p.i, { id: 'sp-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), mnozstvo: String(p.q), jednotka: p.j || p.i.jednotka || '', poznamka: 'Objednávka ' + o.dodavatel + ' (Velín)', ts: Date.now() }));
+      try { if (items.length) await pripisSklad(items); } catch (er) { toast('Naskladnenie zlyhalo'); return; }
+      o.stav = 'dodaná'; o.dodane = isoDen(new Date()); toast('Naskladnené: ' + items.length + ' položiek'); }
+    await ulozObj(); await nacitajSklad(); skladKresli(); });
+}
+
+async function kDnes() {
+  $('detail').innerHTML = '<div class="card prazdne">Načítavam…</div>';
+  await ulozTeraz();
+  const vsetky = (await Promise.all(ZOZ.map(m => DB.get('velin-zakazka:' + m.id)))).filter(Boolean).map(normZ);
+  if (DB.cloud && !appkaData) { const g = async k => { try { return (await DB.get(k)) || []; } catch (e) { return []; } }; appkaData = { workers: await g('workers'), shifts: await g('shifts'), cars: await g('cars'), zakazky: await g('zakazky') }; }
+  if (DB.cloud && appkaData) { try { const s = await DB.fs.collection('planovac_dni').doc(dnesISO()).get(); appkaData.plan = s.exists ? s.data() : null; } catch (e) { appkaData.plan = null; }
+    try { const od = new Date(); od.setDate(od.getDate() - 14); const odI = isoDen(od), dn = dnesISO(); let ob = 0, kap = 0;
+      (await DB.fs.collection('planovac_dni').where(firebase.firestore.FieldPath.documentId(), '>=', odI).where(firebase.firestore.FieldPath.documentId(), '<', dn).get()).docs.forEach(d => { const D = d.data(), wd = new Date(d.id + 'T12:00').getDay(); if (wd === 0 || wd === 6) return; kap += Math.max(0, appkaData.workers.length - Object.keys(D.absent || {}).length); ob += new Set((D.groups || []).flatMap(g => g.people || [])).size; });
+      appkaData.obs = kap ? Math.round(ob / kap * 100) : null; } catch (e) { appkaData.obs = null; } }
+  let vpBez = [];
+  if (DB.cloud) { await nacitajSklad(); try { vpBez = (await DB.fs.collection('planovac_viceprace').get()).docs.map(d => d.data()).filter(v => v.stav === 'podpisane' && !v.cena); } catch (e) {} }
+  if (pohlad !== 'dnes') return;
+  const iF = STAVY.indexOf('Fakturácia'), aktivne = vsetky.filter(z => z.stav !== 'Uhradené'), U = [];
+  let poTermine = 0, doTyzdna = 0, naZamer = 0, naFakt = 0, sumFakt = 0, ponuky = 0, poSplat = 0, sumSplat = 0, naSchval = 0;
+  aktivne.forEach(z => {
+    const i = STAVY.indexOf(z.stav), dd = dniDo(z.termin), bezVp = z.polozky.filter(p => !p.vicepraca);
+    z._zle = false;
+    if (dd != null && i < iF) {
+      if (dd < 0) { poTermine++; z._zle = true; U.push({ u: 'zle', t: 'Po termíne ' + sDni(-dd) + ' – stav ' + z.stav.toLowerCase(), z, tab: 'prehlad' }); }
+      else if (dd <= 7) { doTyzdna++; U.push({ u: 'nv', t: (dd === 0 ? 'Termín dnes' : 'Termín o ' + sDni(dd)) + ' – stav ' + z.stav.toLowerCase(), z, tab: 'prehlad' }); }
+    }
+    if (z.stav === 'Dopyt' || z.stav === 'Ponuka') {
+      ponuky++;
+      if (!z.polozky.length) U.push({ u: 'nv', t: 'Nahrať podklady z projektu – zatiaľ bez položiek', z, tab: 'podklady' });
+      else { const R = sZakazkou(z, () => rozpocet('proj')), ch = R.riadky.filter(r => r.chyba).length;
+        U.push(ch ? { u: 'nv', t: 'Ponuka: chýba cena pri ' + ch + ' položkách', z, tab: 'ponuka' } : { u: 'ok', t: 'Ponuka hotová – ' + fmt(R.bez, 2) + ' € bez DPH, poslať odberateľovi', z, tab: 'ponuka' }); }
+    }
+    if (z.stav === 'Objednané' || z.stav === 'Zameranie') { const nz = bezVp.filter(p => p.skut == null || p.skut === '').length; if (nz) { naZamer++; U.push({ u: 'nv', t: 'Zamerať – ' + nz + ' z ' + bezVp.length + ' položiek ešte nemá skutočnosť', z, tab: 'meranie' }); } }
+    if ((z.stav === 'Montáž' || z.stav === 'Fakturácia') && z.polozky.some(p => p.vicepraca)) U.push({ u: 'nv', t: 'Víceprace (' + z.polozky.filter(p => p.vicepraca).length + ') – odsúhlasiť s odberateľom pred faktúrou', z, tab: 'faktura' });
+    const pl = platne(z);
+    if (z.stav === 'Fakturácia' && !pl.some(f => f.druh === 'konecna')) { const R = sZakazkou(z, () => rozpocet('skut')); naFakt++; sumFakt += R.bez; U.push({ u: 'zle', t: 'Pripraviť konečnú faktúru – ' + fmt(R.bez, 2) + ' € bez DPH', z, tab: 'faktura' }); }
+    pl.forEach(f => { const s = sucetDokladu(f), dd = dniDo(f.splatnost), n = DRUH_F[f.druh] + (f.cislo ? ' č. ' + f.cislo : '');
+      if (f.stav === 'návrh') U.push({ u: 'nv', t: n + ' – návrh, poslať účtovníčke (' + fmt(s.s, 2) + ' € s DPH)', z, tab: 'faktura' });
+      else if (f.stav === 'poslané účtovníčke') U.push({ u: 'nv', t: n + ' – u účtovníčky, doplniť číslo faktúry', z, tab: 'faktura' });
+      else if (f.stav === 'vystavená' && dd != null && dd < 0) { poSplat++; sumSplat += s.s; U.push({ u: 'zle', t: n + ' – po splatnosti ' + sDni(-dd) + ', ' + fmt(s.s, 2) + ' € s DPH', z, tab: 'faktura' }); }
+    });
+    (z.objednavky || []).forEach(o => { const s = sumaObj(o), n = 'Objednávka ' + (o.dodavatel || '?'), dd = dniDo(o.termin);
+      if (o.stav === 'na schválenie') { naSchval++; U.push({ u: 'zle', t: n + ' – čaká na Matúšovo schválenie (' + (s ? fmt(s, 2) + ' €' : 'bez ceny') + ')', z, tab: 'objednavky' }); }
+      else if (o.stav === 'návrh' || o.stav === 'schválená') U.push({ u: 'nv', t: n + ' – ' + (o.stav === 'návrh' ? 'návrh' : 'schválená') + ', treba objednať', z, tab: 'objednavky' });
+      else if ((o.stav === 'objednaná' || o.stav === 'čiastočne dodaná') && dd != null && dd < 0) U.push({ u: 'zle', t: n + ' – mešká dodanie ' + sDni(-dd) + (o.dodanie === 'stavba' ? ' (na stavbu)' : ''), z, tab: 'objednavky' });
+      else if (o.stav === 'dodaná' && !maFakt(o)) U.push({ u: 'nv', t: n + ' – dodané, doplniť sumu z faktúry dodávateľa', z, tab: 'objednavky' });
+    });
+    if (z.stav !== 'Uhradené' && pl.some(f => f.druh === 'konecna') && pl.every(f => f.stav === 'uhradená')) U.push({ u: 'ok', t: 'Všetko uhradené – presunúť zákazku do stavu Uhradené', z, tab: 'prehlad' });
+  });
+  if (vpBez.length) U.push({ u: 'nv', t: 'Víceprace podpísané zákazníkom bez ceny (' + vpBez.length + ') – doplniť cenu v plánovači', link: 'planovac.html' });
+  if (SK) SK.OBJ.filter(o => o.stav === 'návrh').forEach(o => U.push({ u: 'zle', t: 'Sklad: návrh objednávky ' + o.dodavatel + ' (' + o.polozky.length + ' pol.) – schváliť dole v časti Sklad', sklad: true }));
+  if (CEN && CEN.ukazka) U.push({ u: 'nv', t: 'Cenník má ukážkové ceny – prepísať na vaše', cennik: true });
+  U.sort((a, b) => ['zle', 'nv', 'ok'].indexOf(a.u) - ['zle', 'nv', 'ok'].indexOf(b.u));
+  // údaje z tímovej appky
+  const A = appkaData, dnes = dnesISO(), up = [];
+  let vPraci = null, ludiaH = '';
+  if (A && A.plan && (A.plan.groups || []).length) {
+    // nový plánovač: planovac_dni/{dnes}
+    const P = A.plan, wN = id => (A.workers.find(w => w.id === id) || {}).name || '?', cN = id => { const c = A.cars.find(x => x.id === id); return c ? (c.popis || c.spz || '?') : '?'; }, zN = id => (A.zakazky.find(z => z.id === id) || {}).nazov || '(zákazka)';
+    const vSkup = new Set(); P.groups.forEach(g => (g.people || []).forEach(p => vSkup.add(p)));
+    vPraci = vSkup.size;
+    ludiaH = (P.note ? '<div class="note">📌 ' + esc(P.note) + '</div>' : '') + P.groups.map(g => '<div style="margin-bottom:8px"><b>' + esc(zN(g.zakazkaId)) + '</b> <small style="color:var(--tlmeny)">' + (g.people || []).length + (g.cars && g.cars.length ? ' · 🚐 ' + g.cars.map(c => esc(cN(c))).join(', ') : g.bezAuta ? ' · bez auta' : ' · ⚠ bez auta') + '</small><div class="ludia">' + (g.people || []).map(p => '<span>' + esc(wN(p)) + '</span>').join('') + '</div></div>').join('');
+    const abs = P.absent || {}, absK = Object.keys(abs);
+    if (absK.length) ludiaH += '<div class="note">' + absK.map(id => esc(wN(id)) + ': ' + esc(abs[id])).join(' · ') + '</div>';
+    const bez = A.workers.filter(w => !vSkup.has(w.id) && !abs[w.id]).map(w => w.name);
+    if (bez.length) ludiaH += '<div class="note">Bez rozdelenia (' + bez.length + '): ' + bez.map(esc).join(', ') + '</div>';
+    ludiaH += '<div class="note"><a href="planovac.html">Otvoriť plánovač →</a></div>';
+  }
+  if (A) {
+    if (!(A.plan && (A.plan.groups || []).length)) {
+    const dnesZ = A.shifts.filter(s => s.date === dnes && s.worker), praca = dnesZ.filter(s => !s.typ || s.typ === 'praca'), ine = dnesZ.filter(s => s.typ && s.typ !== 'praca');
+    vPraci = new Set(praca.map(s => s.worker)).size;
+    const poZak = {}; praca.forEach(s => { const k = (s.zakazka || '').trim() || '(bez zákazky)'; (poZak[k] = poZak[k] || new Set()).add(s.worker); });
+    ludiaH = Object.keys(poZak).sort((a, b) => poZak[b].size - poZak[a].size).map(k => '<div style="margin-bottom:8px"><b>' + esc(k) + '</b> <small style="color:var(--tlmeny)">' + poZak[k].size + '</small><div class="ludia">' + [...poZak[k]].map(w => '<span>' + esc(w) + '</span>').join('') + '</div></div>').join('') || '<div class="note">Na dnes nie je nikto v rozpise.</div>';
+    const poTyp = {}; ine.forEach(s => { (poTyp[s.typ] = poTyp[s.typ] || []).push(s.worker); });
+    if (Object.keys(poTyp).length) ludiaH += '<div class="note">' + Object.keys(poTyp).map(t => esc(t) + ': ' + poTyp[t].map(esc).join(', ')).join(' · ') + '</div>';
+    const bezRozpisu = A.workers.filter(w => !dnesZ.some(s => s.worker === w.name)).map(w => w.name);
+    if (bezRozpisu.length) ludiaH += '<div class="note">Bez rozpisu (' + bezRozpisu.length + '): ' + bezRozpisu.map(esc).join(', ') + '</div>';
+    }
+    A.workers.forEach(w => { const d = dniDo((w.bozp || {}).platnostDo); if (d == null) up.push({ u: 'nv', t: 'BOZP – ' + w.name + ': nezadaný dátum' }); else if (d < 0) up.push({ u: 'zle', t: 'BOZP – ' + w.name + ': skončilo pred ' + (d === -1 ? '1 dňom' : (-d) + ' dňami') }); else if (d <= 30) up.push({ u: 'nv', t: 'BOZP – ' + w.name + ': končí o ' + sDni(d) }); });
+    A.cars.forEach(c => [['stk', 'STK'], ['poistka', 'Poistka']].forEach(([k, n]) => { const d = dniDo(c[k]), auto = (c.spz || '') + (c.popis ? ' (' + c.popis + ')' : ''); if (d == null) up.push({ u: 'nv', t: n + ' – ' + auto + ': nezadané' }); else if (d < 0) up.push({ u: 'zle', t: n + ' – ' + auto + ': po termíne ' + sDni(-d) }); else if (d <= 30) up.push({ u: 'nv', t: n + ' – ' + auto + ': o ' + sDni(d) }); }));
+    up.sort((a, b) => (a.u === 'zle' ? 0 : 1) - (b.u === 'zle' ? 0 : 1));
+  }
+  const dlaz = (l, v, c) => '<div class="' + (c || '') + '"><span>' + l + '</span><b>' + v + '</b></div>';
+  let h = '<div class="card"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">Prehľad firmy</h2><div style="font-size:19px;font-weight:600">' + new Date().toLocaleDateString('sk-SK', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '</div></div><button id="dObnov">Obnoviť</button></div>' +
+    '<div class="suhrn" style="margin-top:10px">' + dlaz('Aktívne zákazky', aktivne.length) + dlaz('Po termíne', poTermine, poTermine ? 'zle' : '') + dlaz('Termín do 7 dní', doTyzdna, doTyzdna ? 'nv' : '') + dlaz('Dopyty a ponuky', ponuky) + dlaz('Čaká na zameranie', naZamer, naZamer ? 'nv' : '') + dlaz('Na fakturáciu (bez DPH)', naFakt ? fmt(sumFakt, 0) + ' €' : '0', naFakt ? 'zle' : '') + dlaz('Po splatnosti (s DPH)', poSplat ? fmt(sumSplat, 0) + ' €' : '0', poSplat ? 'zle' : '') + dlaz('Objednávky na schválenie', naSchval, naSchval ? 'zle' : '') +
+    (A ? dlaz('Dnes v práci', vPraci + ' / ' + A.workers.length) : '') + (A && A.obs != null ? dlaz('Obsadenosť ľudí 14 dní', A.obs + ' %', A.obs < 70 ? 'nv' : '') : '') + '</div>';
+  h += '<div class="dnes-grid"><div><h2>Čaká na vybavenie (' + U.length + ')</h2>' + (U.length ? U.map((x, i) => '<div class="uloha ' + x.u + '" data-u="' + i + '"><span>' + esc(x.t) + '</span>' + (x.z ? '<small>' + esc(x.z.nazov) + (x.z.odberatel ? ' · ' + esc(x.z.odberatel) : '') + '</small>' : '') + '</div>').join('') : '<div class="note">Nič nečaká. 👍</div>') + '</div>';
+  h += '<div>' + (A ? '<h2>Dnes na stavbách</h2>' + ludiaH + '<h2 style="margin-top:12px">Upozornenia (' + up.length + ')</h2>' + (up.length ? up.map(x => '<div class="uloha ' + x.u + '" style="cursor:default"><span>' + esc(x.t) + '</span></div>').join('') : '<div class="note">BOZP a autá v poriadku na 30 dní dopredu.</div>')
+    : '<h2>Ľudia, BOZP, autá</h2><div class="note">Táto verzia beží len v tomto prehliadači. Kto je dnes kde, BOZP a STK sa zobrazia vo verzii na internete – číta ich z tímovej appky.</div>') + '</div></div>';
+  if (DB.cloud) h += '<h2 style="margin-top:14px">Zarábajú zákazky?</h2><div id="marzeBox"><div class="note">Počítam z plánovača, dochádzky, objednávok a nákladov…</div></div>';
+  if (DB.cloud) h += '<div id="skladBox">' + skladHtml() + '</div>';
+  h += '<h2 style="margin-top:14px">Tok zákaziek</h2><div class="tok">' + STAVY.map(s => { const zz = vsetky.filter(z => z.stav === s); return '<div class="st"><h3><span>' + s + '</span><span>' + zz.length + '</span></h3>' + zz.map(z => '<div class="kar' + (z._zle ? ' zle' : '') + '" data-z="' + z.id + '"><b>' + esc(z.nazov) + '</b>' + (z.odberatel ? '<span>' + esc(z.odberatel) + '</span>' : '') + (z.termin ? '<small style="color:var(--tlmeny)">termín ' + new Date(z.termin).toLocaleDateString('sk-SK') + '</small>' : '') + '</div>').join('') + '</div>'; }).join('') + '</div></div>';
+  $('detail').innerHTML = h;
+  $('dObnov').onclick = () => { appkaData = null; pracaCache = {}; dniCache = null; kDnes(); };
+  skladWire();
+  if (DB.cloud) marzeKresli(vsetky);
+  $('detail').querySelectorAll('[data-u]').forEach(e => e.onclick = () => { const x = U[+e.dataset.u]; if (x.link) { location.href = x.link; return; } if (x.sklad) { $('skladBox').scrollIntoView({ behavior: 'smooth' }); return; } if (x.cennik) { pohlad = 'cennik'; return kresli(); } tab = x.tab; otvor(x.z.id); });
+  $('detail').querySelectorAll('.kar[data-z]').forEach(e => e.onclick = () => { tab = 'prehlad'; otvor(e.dataset.z); });
+}
+
+/* =====================================================================
+   KRESLENIE
+   ===================================================================== */
+function kresliZoznam() {
+  $('zoznam').innerHTML = ZOZ.length ? ZOZ.slice().sort((a, b) => (b.upravene || 0) - (a.upravene || 0)).map(z => '<div class="zak' + (Z && Z.id === z.id ? ' on' : '') + '" data-id="' + z.id + '"><b>' + esc(z.nazov) + '</b><small>' + esc(z.odberatel || '') + '</small><span><span class="stav">' + esc(z.stav) + '</span> <small>' + (z.pocet || 0) + ' položiek</small></span></div>').join('') : '<div class="note">Zatiaľ žiadna zákazka. Založ novú alebo otvor ukážkovú.</div>';
+  $('zoznam').querySelectorAll('[data-id]').forEach(e => e.onclick = () => otvor(e.dataset.id));
+}
+const TABS = [['prehlad', 'Prehľad'], ['naklady', 'Zarába?'], ['podklady', 'Podklady z projektu'], ['polozky', 'Položky'], ['meranie', 'Meranie na stavbe'], ['vykaz', 'Výkaz'], ['ponuka', 'Ponuka'], ['material', 'Materiál'], ['objednavky', 'Objednávky'], ['faktura', 'Fakturácia'], ['nastavenia', 'Nastavenia']];
+/* ---------- nové rozloženie ---------- */
+const SKUP = [['ponuky', 'Ponuky', ['Dopyt', 'Ponuka']], ['bezia', 'Bežia', ['Objednané', 'Zameranie', 'Príprava výroby', 'Výroba', 'Montáž']], ['fakt', 'Na faktúru', ['Fakturácia']], ['hotove', 'Hotové', ['Uhradené']]];
+const KROKY = [['ponuka', 'Ponuka', 'cena a položky', [['podklady', 'Podklady'], ['polozky', 'Položky'], ['ponuka', 'Ponuka']]],
+  ['priprava', 'Príprava', 'materiál', [['material', 'Materiál'], ['objednavky', 'Objednávky']]],
+  ['stavba', 'Stavba', 'zameranie a výkaz', [['meranie', 'Zameranie'], ['vykaz', 'Výkaz']]],
+  ['peniaze', 'Peniaze', 'zarába a faktúra', [['naklady', 'Zarába?'], ['faktura', 'Fakturácia']]]];
+const fazaStavu = st => ({ 'Dopyt': 0, 'Ponuka': 0, 'Objednané': 1, 'Zameranie': 1, 'Príprava výroby': 1, 'Výroba': 1, 'Montáž': 2, 'Fakturácia': 3, 'Uhradené': 4 })[st] ?? 0;
+const TAB_STAVU = { 'Dopyt': 'podklady', 'Ponuka': 'ponuka', 'Objednané': 'material', 'Zameranie': 'meranie', 'Príprava výroby': 'material', 'Výroba': 'objednavky', 'Montáž': 'vykaz', 'Fakturácia': 'faktura', 'Uhradené': 'naklady' };
+const FIRMA = ['dnes', 'cennik', 'odberatelia', 'zaloha'];
+let fSkup = 'bezia', fHladaj = '';
+function navVelin() { if (window.IZOLNAV) IZOLNAV(FIRMA.includes(pohlad) ? 'firma' : 'zakazky', document.querySelector('header .izol-logo'), k => { if (k === 'zakazky') { choďZakazky(); return true; } if (k === 'firma') { choďFirma(); return true; } return false; }); }
+async function choďZakazky() { await ulozTeraz(); Z = null; pohlad = 'zoznam'; try { history.replaceState(null, '', '#zakazky'); } catch (e) {} kresli(); }
+async function choďFirma(p) { await ulozTeraz(); Z = null; pohlad = p || 'dnes'; try { history.replaceState(null, '', '#firma'); } catch (e) {} kresli(); }
+window.addEventListener('hashchange', () => { if (!CEN) return; if (location.hash === '#firma') choďFirma(); else if (location.hash === '#zakazky') choďZakazky(); });
+function poTermineZ(m) { if (!m.termin || ['Fakturácia', 'Uhradené'].includes(m.stav)) return null; const d = dniDo(m.termin); return d; }
+function kresliPodmenu() {
+  const pm = $('podmenu'); if (!pm) return;
+  if (!FIRMA.includes(pohlad)) { pm.innerHTML = ''; return; }
+  pm.innerHTML = '<div class="vh"><h1>Firma</h1><div class="seg2">' + [['dnes', 'Prehľad'], ['cennik', 'Cenník'], ['odberatelia', 'Odberatelia'], ['zaloha', 'Záloha']].map(x => '<button data-fp="' + x[0] + '"' + (pohlad === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>').join('') + '</div></div>';
+  pm.querySelectorAll('[data-fp]').forEach(b => b.onclick = () => { pohlad = b.dataset.fp; kresli(); });
+}
+function kZaloha() {
+  $('detail').innerHTML = '<div class="card"><div style="font-size:19px;font-weight:600;margin-bottom:6px">Záloha zákaziek, cenníka a odberateľov</div><div class="note">Stiahne jeden súbor so všetkým z Velína. Obnovenie zo súboru prepíše rovnaké zákazky.</div><div class="row" style="margin-top:12px;gap:8px"><button class="pri" id="zStiahni">Stiahnuť zálohu</button><button id="zObnov">Obnoviť zo zálohy</button></div></div>';
+  $('zStiahni').onclick = () => $('bExport').click(); $('zObnov').onclick = () => $('fImport').click();
+}
+function kZakazky() {
+  const pocty = {}; SKUP.forEach(g => pocty[g[0]] = ZOZ.filter(m => g[2].includes(m.stav)).length);
+  let h = '<div class="vh"><h1>Zákazky</h1><div class="akcie">' + (ZOZ.length ? '' : '<button id="zUk">Ukážková zákazka</button>') + '<button class="pri" id="zNova">+ Nová zákazka</button></div></div>' +
+    '<div class="row" style="gap:10px;flex-wrap:wrap;align-items:center"><input class="hladaj" id="zHladaj" type="search" placeholder="Hľadať zákazku alebo odberateľa" value="' + esc(fHladaj) + '"><div class="seg2" id="zSeg">' + SKUP.map(g => '<button data-sk="' + g[0] + '"' + (fSkup === g[0] && !fHladaj ? ' class="on"' : '') + '>' + g[1] + '<small>' + pocty[g[0]] + '</small></button>').join('') + '</div></div><div id="zList"></div>';
+  $('detail').innerHTML = h;
+  $('zNova').onclick = () => $('bNova').click(); if ($('zUk')) $('zUk').onclick = () => $('bUkazka').click();
+  $('zHladaj').oninput = e => { fHladaj = e.target.value; $('zSeg').querySelectorAll('button').forEach(b => b.classList.toggle('on', !fHladaj && b.dataset.sk === fSkup)); kZoznamRiadky(); };
+  $('zSeg').querySelectorAll('[data-sk]').forEach(b => b.onclick = () => { fSkup = b.dataset.sk; fHladaj = ''; kZakazky(); });
+  kZoznamRiadky();
+}
+function kZoznamRiadky() {
+  const q = fHladaj.trim().toLowerCase(), g = SKUP.find(x => x[0] === fSkup);
+  let L = ZOZ.filter(m => q ? ((m.nazov || '') + ' ' + (m.odberatel || '')).toLowerCase().includes(q) : g[2].includes(m.stav));
+  L = L.slice().sort((a, b) => { const da = poTermineZ(a), db = poTermineZ(b); return (da == null ? 9999 : da) - (db == null ? 9999 : db) || (b.upravene || 0) - (a.upravene || 0); });
+  const fz = ['Ponuka', 'Príprava', 'Stavba', 'Peniaze'];
+  $('zList').innerHTML = L.length ? '<div class="zl">' + L.map(m => { const d = poTermineZ(m), f = fazaStavu(m.stav), zle = d != null && d < 0;
+    const kedy = m.termin ? (zle ? 'po termíne ' + sDni(-d) : 'termín ' + new Date(m.termin).toLocaleDateString('sk-SK')) : '';
+    return '<div class="zr" data-id="' + m.id + '"><div class="t"><div style="min-width:0"><b>' + esc(m.nazov) + '</b><small>' + esc([m.odberatel, kedy].filter(Boolean).join(' · ')) + '</small></div><span class="pil' + (zle ? ' zle' : m.stav === 'Uhradené' ? ' ok' : '') + '">' + esc(m.stav) + '</span></div>' +
+      '<div class="fz">' + fz.map((x, i) => '<i class="' + (i < f ? 'd' : i === f ? 'n' : '') + '"></i>').join('') + '</div></div>'; }).join('') + '</div>'
+    : '<div class="prazdna">' + (q ? 'Nič sa nenašlo.' : ZOZ.length ? 'V tejto skupine nie je žiadna zákazka.' : 'Zatiaľ žiadna zákazka. Založ novú tlačidlom hore.') + '</div>';
+  $('zList').querySelectorAll('[data-id]').forEach(e => e.onclick = () => { const m = ZOZ.find(x => x.id === e.dataset.id); tab = TAB_STAVU[m && m.stav] || 'prehlad'; otvor(e.dataset.id); });
+}
+function kresli() {
+  kresliZoznam();
+  if (pohlad === 'zakazka' && !Z) pohlad = 'zoznam';
+  kresliPodmenu(); navVelin();
+  if (pohlad === 'cennik') return kCennik();
+  if (pohlad === 'dnes') return kDnes();
+  if (pohlad === 'odberatelia') return kOdberatelia();
+  if (pohlad === 'zaloha') return kZaloha();
+  if (pohlad === 'zoznam' || !Z) return kZakazky();
+  const f = fazaStavu(Z.stav), kr = KROKY.find(k => k[3].some(t => t[0] === tab));
+  const kedy = Z.termin ? 'termín ' + new Date(Z.termin).toLocaleDateString('sk-SK') : '';
+  let h = '<div class="zhl"><button class="spat" id="zSpat">‹ Zákazky</button><span class="sp"></span><button id="zUdaje"' + (tab === 'prehlad' ? ' class="pri"' : '') + '>Údaje a stav</button><button id="zNast"' + (tab === 'nastavenia' ? ' class="pri"' : '') + '>Nastavenia</button></div>' +
+    '<div class="znaz">' + esc(Z.nazov) + '</div><div class="note" style="margin:0">' + esc([Z.odberatel, Z.miesto, kedy].filter(Boolean).join(' · ')) + ' · <b>' + esc(Z.stav) + '</b></div>' +
+    '<div class="kroky">' + KROKY.map((k, i) => '<button class="krok' + (i < f ? ' d' : i === f ? ' n' : '') + (kr && kr[0] === k[0] ? ' on' : '') + '" data-kr="' + i + '">' + k[1] + '<small>' + k[2] + '</small></button>').join('') + '</div>' +
+    (kr ? '<div class="podkr"><div class="seg2">' + kr[3].map(t => '<button data-tab="' + t[0] + '"' + (tab === t[0] ? ' class="on"' : '') + '>' + t[1] + '</button>').join('') + '</div></div>' : '') +
+    '<div class="card"><div id="obsah"></div>' + (tab === 'nastavenia' ? '<div style="margin-top:18px;border-top:1px solid var(--ap-line);padding-top:12px"><button id="bZmaz" class="mal">Zmazať zákazku</button></div>' : '') + '</div>';
+  $('detail').innerHTML = h;
+  $('detail').querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; kresli(); });
+  $('detail').querySelectorAll('[data-kr]').forEach(b => b.onclick = () => { const k = KROKY[+b.dataset.kr]; tab = k[3][0][0]; kresli(); });
+  $('zSpat').onclick = choďZakazky;
+  $('zUdaje').onclick = () => { tab = 'prehlad'; kresli(); };
+  $('zNast').onclick = () => { tab = 'nastavenia'; kresli(); };
+  if ($('bZmaz')) $('bZmaz').onclick = zmazZakazku;
+  ({ naklady: kNaklady, prehlad: kPrehlad, podklady: kPodklady, polozky: kPolozky, meranie: kMeranie, vykaz: kVykaz, ponuka: kPonuka, material: kMaterial, objednavky: kObjednavky, faktura: kFaktura, nastavenia: kNastavenia })[tab]();
+}
+function pole(k, lab, typ, mo) {
+  const v = Z[k] == null ? '' : Z[k];
+  return '<label class="f"><span>' + lab + '</span>' + (mo ? '<select data-z="' + k + '">' + mo.map(m => '<option' + (m === v ? ' selected' : '') + '>' + esc(m) + '</option>').join('') + '</select>' : '<input data-z="' + k + '" type="' + (typ || 'text') + '" value="' + esc(v) + '">') + '</label>';
+}
+
+/* =====================================================================
+   ZARÁBA ZÁKAZKA? príjem z ponuky / faktúr – práca z plánovača a dochádzky – materiál – ostatné náklady
+   ===================================================================== */
+const DRUHY_N = ['Lešenie', 'Prenájom stroja', 'PHM a doprava', 'Ubytovanie', 'Subdodávka', 'Odpad a likvidácia', 'Iné'];
+const _svV = {};
+function sviatkyV(y) { if (_svV[y]) return _svV[y];
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1;
+  const ve = new Date(y, mo - 1, da), md = x => String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+  const pi = new Date(ve); pi.setDate(ve.getDate() - 2); const po = new Date(ve); po.setDate(ve.getDate() + 1);
+  return _svV[y] = new Set(['01-01', '01-06', '05-01', '05-08', '07-05', '08-29', '09-15', '11-01', '12-24', '12-25', '12-26', md(pi), md(po)]); }
+/* náklady práce pre zákazku z appky – rovnaké pravidlá ako výplaty v plánovači */
+let dniCache = null;
+function zarabaZ(z, P) { return sZakazkou(z, () => { const maSkut = Z.polozky.some(p => p.skut != null && p.skut !== ''), R = rozpocet(maSkut ? 'skut' : 'proj'), fakt = platne(Z).reduce((s, f) => s + sucetDokladu(f).bez, 0);
+  const prijem = (fakt || R.bez) + (P && !fakt ? P.vp : 0), mat = (Z.objednavky || []).filter(o => o.stav !== 'návrh' && o.stav !== 'zrušená').reduce((s, o) => s + (maFakt(o) ? cislo(o.fakturaSuma) : sumaObj(o)), 0), ost = (Z.naklady || []).reduce((s, n) => s + cislo(n.suma), 0);
+  const praca = P ? P.spolu : 0, spolu = praca + mat + ost; const m2 = vykaz(maSkut ? 'skut' : 'proj').reduce((a, g) => a + (g.m2 || 0), 0); return { m2, prijem, praca, mat, ost, spolu, zisk: prijem - spolu, marza: prijem ? (prijem - spolu) / prijem * 100 : null, clovekodni: P ? P.clovekodni : 0 }; }); }
+async function marzeKresli(vsetky) { const b = $('marzeBox'); if (!b) return;
+  const L = vsetky.filter(z => z.appkaId && STAVY.indexOf(z.stav) >= STAVY.indexOf('Objednané'));
+  if (!L.length) { b.innerHTML = '<div class="note">Zatiaľ žiadna zákazka nie je prepojená s appkou (Prehľad → Prepojiť), preto sa nedá spočítať, čo zarába.</div>'; return; }
+  const R = []; for (const z of L) { const P = pracaCache[z.id] || await pracaZakazky(z.appkaId); if (P) pracaCache[z.id] = P; R.push({ z, x: zarabaZ(z, P) }); }
+  R.sort((a, b) => (a.x.marza == null ? 999 : a.x.marza) - (b.x.marza == null ? 999 : b.x.marza));
+  const sP = R.reduce((s, r) => s + r.x.prijem, 0), sN = R.reduce((s, r) => s + r.x.spolu, 0);
+  b.innerHTML = '<div class="tab"><table><tr><th>Zákazka</th><th>Stav</th><th class="c">Príjem</th><th class="c">Náklady</th><th class="c">Zisk</th><th class="c">Marža</th><th class="c">Človekodní</th></tr>' + R.map(({ z, x }) => '<tr data-mz="' + z.id + '" style="cursor:pointer"><td><b>' + esc(z.nazov) + '</b></td><td>' + esc(z.stav) + '</td><td class="c">' + fmt(x.prijem, 0) + ' €</td><td class="c">' + fmt(x.spolu, 0) + ' €</td><td class="c"' + (x.zisk < 0 ? ' style="color:#c0392b;font-weight:700"' : '') + '>' + fmt(x.zisk, 0) + ' €</td><td class="c"><span class="tag ' + (x.marza == null ? '' : x.marza < 10 ? 'zle' : x.marza < 20 ? 'nv' : 'ok') + '">' + (x.marza == null ? '–' : fmt(x.marza, 1) + ' %') + '</span></td><td class="c">' + fmt(x.clovekodni, 1) + '</td></tr>').join('') + '<tr><td colspan="2"><b>Spolu</b></td><td class="c"><b>' + fmt(sP, 0) + ' €</b></td><td class="c"><b>' + fmt(sN, 0) + ' €</b></td><td class="c"><b>' + fmt(sP - sN, 0) + ' €</b></td><td class="c"><b>' + (sP ? fmt((sP - sN) / sP * 100, 1) + ' %' : '–') + '</b></td><td></td></tr></table></div><div class="note" style="margin-top:4px">Najhoršie hore. Ťukni na zákazku a uvidíš rozpis v záložke Zarába?.</div>';
+  b.querySelectorAll('[data-mz]').forEach(e => e.onclick = () => { tab = 'naklady'; otvor(e.dataset.mz); });
+  // výkon ľudí a norma firmy: m² oplechovania / izolácie na človekodeň
+  const V = R.filter(r => r.x.m2 > 0 && r.x.clovekodni > 0), sm2 = V.reduce((a, r) => a + r.x.m2, 0), scd = V.reduce((a, r) => a + r.x.clovekodni, 0);
+  if (!V.length) return; NORMA = sm2 / scd; const os = {};
+  V.forEach(({ z, x }) => { const P = pracaCache[z.id], k = x.m2 / x.clovekodni; Object.keys(P.poLudoch).forEach(pid => { const o = os[pid] = os[pid] || { d: 0, m: 0, z: new Set() }; o.d += P.poLudoch[pid]; o.m += P.poLudoch[pid] * k; o.z.add(z.nazov); }); });
+  const wN = id => ((appkaData && appkaData.workers || []).find(w => w.id === id) || {}).name || id;
+  const L2 = Object.keys(os).map(pid => ({ n: wN(pid), d: os[pid].d, v: os[pid].m / os[pid].d, z: os[pid].z.size })).sort((a, b) => b.v - a.v);
+  b.insertAdjacentHTML('beforeend', '<h2 style="margin-top:14px">Výkon ľudí</h2><div class="note" style="margin-top:0">Norma firmy: <b>' + fmt(NORMA, 1) + ' m² na človekodeň</b> (z ' + V.length + ' zákaziek, ' + fmt(scd, 0) + ' človekodní). Podľa nej Velín odhadne prácu pri novej ponuke. Výkon človeka = priemer partií, v ktorých robil – ukazuje smer, nie presné číslo.</div><div class="tab"><table><tr><th>Človek</th><th class="c">Dní</th><th class="c">Zákaziek</th><th class="c">m² / deň</th><th class="c">oproti norme</th></tr>' + L2.map(o => { const r = o.v / NORMA * 100 - 100; return '<tr><td>' + esc(o.n) + '</td><td class="c">' + fmt(o.d, 1) + '</td><td class="c">' + o.z + '</td><td class="c">' + fmt(o.v, 1) + '</td><td class="c"><span class="tag ' + (r < -10 ? 'zle' : r > 10 ? 'ok' : '') + '">' + (r >= 0 ? '+' : '') + fmt(r, 0) + ' %</span></td></tr>'; }).join('') + '</table></div>'); }
+let NORMA = null;
+async function pracaZakazky(appkaId) {
+  if (!DB.cloud || !DB.fs || !appkaId) return null;
+  const fs = DB.fs, g1 = async (c, d) => { try { const x = await fs.collection(c).doc(d).get(); return x.exists ? x.data() : null; } catch (e) { return null; } };
+  const nas = Object.assign({ pol: 0.5, sobota: 1.5, hodinyDen: 8, tolerancia: 0.5, nadcasF: 1.25, sviatokF: 2, prestavka: 0.5, dieta: { a: 7.8, b: 11.6, c: 17.4 } }, await g1('planovac', 'nastavenia') || {});
+  const sad = ((await g1('planovac', 'sadzby')) || {}).sadzby || {}, zext = (((await g1('planovac', 'zakazky')) || {}).z || {})[appkaId] || {};
+  let dni = []; if (dniCache && Date.now() - dniCache.t < 60000) dni = dniCache.dni; else { try { dni = (await fs.collection('planovac_dni').get()).docs.map(d => ({ id: d.id, D: d.data() })); dniCache = { t: Date.now(), dni }; } catch (e) {} }
+  let doch = {}; try { (await fs.collection('planovac_dochadzka').where('zakazkaId', '==', appkaId).get()).docs.forEach(d => { const r = d.data(); if (r.zakazkaId === appkaId) doch[d.id] = r; }); } catch (e) {}
+  const hod = r => { if (!r || !r.prichod || !r.odchod) return null; let h = (r.odchod.t - r.prichod.t) / 36e5; if (h > 6) h -= nas.prestavka; return Math.max(0, Math.round(h * 4) / 4); };
+  const diet = h => { const dd = Object.assign({ a: 7.8, b: 11.6, c: 17.4 }, nas.dieta || {}); if (h == null) h = 10; return h > 18 ? dd.c : h > 12 ? dd.b : h >= 5 ? dd.a : 0; };
+  const out = { dni: 0, clovekodni: 0, hodiny: 0, mzdy: 0, nadcasy: 0, diety: 0, bezSadzby: new Set(), poLudoch: {}, prvy: '', posledny: '', poDnoch: [], planDni: 0 };
+  dni.sort((a, b) => a.id.localeCompare(b.id)).forEach(({ id, D }) => {
+    (D.groups || []).filter(g => g.zakazkaId === appkaId).forEach(g => {
+      if (!g.people.length) return; if (id > dnesISO()) { out.planDni++; return; } out.dni++; if (!out.prvy) out.prvy = id; out.posledny = id; let den = 0;
+      g.people.forEach(pid => { const rate = Number(sad[pid]) || 0; if (!rate) out.bezSadzby.add(pid);
+        const e = (D.entries || {})[pid] || {}, sat = new Date(id + 'T12:00').getDay() === 6, sv = sviatkyV(+id.slice(0, 4)).has(id.slice(5));
+        const typ = e.typ || (sv ? 'sviatok' : sat ? 'sobota' : 'cely');
+        const zak = typ === 'ina' ? (Number(e.suma) || 0) : rate * (typ === 'pol' ? nas.pol : typ === 'sobota' ? nas.sobota : typ === 'sviatok' ? nas.sviatokF : 1);
+        const r = doch[id + '_' + pid], h = hod(r); if (h != null) out.hodiny += h;
+        const nh0 = (h != null && typ !== 'ina' && typ !== 'pol') ? Math.max(0, h - nas.hodinyDen) : 0, nh = nh0 > nas.tolerancia ? nh0 : 0;
+        const nE = nh * (rate / nas.hodinyDen) * nas.nadcasF, dE = zext.dieta ? diet(h == null ? null : h + (Number(zext.cesta) || 0)) : 0;
+        out.mzdy += zak; out.nadcasy += nE; out.diety += dE; out.clovekodni += typ === 'pol' ? 0.5 : 1; out.poLudoch[pid] = (out.poLudoch[pid] || 0) + (typ === 'pol' ? 0.5 : 1); den += zak + nE + dE; });
+      out.poDnoch.push({ id, ludia: g.people.length, suma: den }); });
+  });
+  out.vp = 0; out.vpZoz = []; try { (await fs.collection('planovac_viceprace').where('zakazkaId', '==', appkaId).get()).docs.forEach(d => { const v = d.data(); if (v.zakazkaId !== appkaId) return; out.vpZoz.push(v); if ((v.stav === 'podpisane' || v.stav === 'fakturovat') && v.cena) out.vp += Number(v.cena) || 0; }); } catch (e) {}
+  out.odvody = out.mzdy * (Number(CEN && CEN.odvody) || 0) / 100;
+  out.spolu = out.mzdy + out.nadcasy + out.diety + out.odvody;
+  return out;
+}
+let pracaCache = {};
+function kNaklady() {
+  Z.naklady = Z.naklady || [];
+  const maSkut = Z.polozky.some(p => p.skut != null && p.skut !== '');
+  const R = rozpocet(maSkut ? 'skut' : 'proj'), fakt = platne(Z).reduce((s, f) => s + sucetDokladu(f).bez, 0);
+  const P0 = pracaCache[Z.id], vpPl = P0 && !fakt ? P0.vp : 0;
+  const prijem = (fakt || R.bez) + vpPl;
+  const mat = (Z.objednavky || []).filter(o => o.stav !== 'návrh' && o.stav !== 'zrušená').reduce((s, o) => s + (maFakt(o) ? cislo(o.fakturaSuma) : sumaObj(o)), 0);
+  const ost = Z.naklady.reduce((s, n) => s + cislo(n.suma), 0);
+  const P = pracaCache[Z.id];
+  const praca = P ? P.spolu : 0, spolu = praca + mat + ost, zisk = prijem - spolu, marza = prijem ? zisk / prijem * 100 : 0;
+  const m2 = vykaz(maSkut ? 'skut' : 'proj').reduce((a, g) => a + (g.m2 || 0), 0);
+  const pas = (l, v, c) => '<div class="' + (c || '') + '"><span>' + l + '</span><b>' + v + '</b></div>';
+  let h = '<div class="suhrn">' + pas((fakt ? 'Fakturované (bez DPH)' : (maSkut ? 'Podľa skutočnosti (bez DPH)' : 'Podľa ponuky (bez DPH)')) + (vpPl ? ' + víceprace' : ''), fmt(prijem, 0) + ' €') + pas('Náklady spolu', fmt(spolu, 0) + ' €') + pas('Zisk', fmt(zisk, 0) + ' €', zisk < 0 ? 'zle' : '') + pas('Marža', prijem ? fmt(marza, 1) + ' %' : '–', marza < 10 ? 'zle' : marza < 20 ? 'nv' : '') + '</div>';
+  const mx = Math.max(prijem, spolu, 1), bar = (l, v, col) => '<div style="display:grid;grid-template-columns:140px 1fr 90px;gap:8px;align-items:center;margin:4px 0"><span>' + l + '</span><div style="background:var(--ciara);border-radius:4px;height:14px;overflow:hidden"><div style="width:' + Math.max(0, v / mx * 100) + '%;height:100%;background:' + col + '"></div></div><b style="text-align:right">' + fmt(v, 0) + ' €</b></div>';
+  h += '<div class="card" style="margin-top:10px">' + bar('Príjem', prijem, 'var(--ok,#2e7d4f)') + bar('Práca', praca, '#2f5d7c') + bar('Materiál', mat, '#d9822b') + bar('Ostatné', ost, '#8798a6') + '</div>';
+  if (!Z.appkaId) h += '<div class="note"><span class="tag nv">doplň</span> Zákazka nie je prepojená s appkou, preto sa práca nedá spočítať. Prepoj ju v Prehľade.</div>';
+  else if (!DB.cloud) h += '<div class="note">Prácu z plánovača vidno len vo verzii na internete.</div>';
+  else if (!P) h += '<div class="note">Počítam prácu z plánovača…</div>';
+  else if (!P.clovekodni && NORMA && m2) h += '<div class="note"><span class="tag nv">odhad</span> Ešte sa nerobilo. Podľa normy firmy (' + fmt(NORMA, 1) + ' m²/človekodeň) to bude cca <b>' + fmt(m2 / NORMA, 0) + ' človekodní</b>' + (CEN && CEN.dennaSadzbaPriemer ? '' : '') + '.</div>';
+  else {
+    h += '<h2 style="margin-top:14px">Práca z plánovača a dochádzky</h2><div class="suhrn">' + pas('Dní na stavbe', P.dni) + pas('Človekodní', fmt(P.clovekodni, 1)) + pas('Odpracované hodiny', fmt(P.hodiny, 1) + ' h') + pas('Mzdy za dni', fmt(P.mzdy, 0) + ' €') + pas('Nadčasy', fmt(P.nadcasy, 0) + ' €') + pas('Diéty', fmt(P.diety, 0) + ' €') + pas('Odvody (' + (Number(CEN && CEN.odvody) || 0) + ' %)', fmt(P.odvody, 0) + ' €') + (m2 && P.clovekodni ? pas('Výkon', fmt(m2 / P.clovekodni, 1) + ' m²/človekodeň') : '') + '</div>';
+    if (P.bezSadzby.size) h += '<div class="note"><span class="tag nv">doplň</span> ' + P.bezSadzby.size + ' ľudia nemajú dennú sadzbu v plánovači – ich práca je počítaná nulou.</div>';
+    if (P.prvy) h += '<div class="note" style="margin:0">Odpracované od ' + new Date(P.prvy).toLocaleDateString('sk-SK') + ' do ' + new Date(P.posledny).toLocaleDateString('sk-SK') + '. Rátajú sa len dni do dneška' + (P.planDni ? ', ďalších ' + P.planDni + ' dní je naplánovaných' : '') + '.</div>';
+  }
+  if (P && P.vpZoz.length) { const VS = { bez_podpisu: 'čaká na podpis', podpisane: 'podpísané', fakturovat: 'fakturovať', zamietnute: 'zamietnuté' };
+    h += '<h2 style="margin-top:14px">Víceprace s podpisom (z plánovača)</h2><div class="note" style="margin-top:0">' + (fakt ? 'Zákazka je už fakturovaná, víceprace sa k príjmu nepripočítavajú (mali by byť vo faktúre).' : 'Podpísané s cenou sú pripočítané k príjmu: ' + fmt(P.vp, 0) + ' €.') + ' Cenu dopĺňa Matúš v plánovači.</div>';
+    h += '<div class="tab"><table><tr><th>Dátum</th><th>Čo</th><th>Podpísal</th><th>Stav</th><th class="c">Cena</th></tr>' + P.vpZoz.sort((a, b) => a.ds.localeCompare(b.ds)).map(v => '<tr><td>' + esc(new Date(v.ds).toLocaleDateString('sk-SK')) + '</td><td>' + esc(v.popis) + (v.mn ? ' · ' + esc(String(v.mn)) + ' ' + esc(v.j || '') : '') + '</td><td>' + esc(v.podpisal || '–') + '</td><td>' + esc(VS[v.stav] || v.stav) + '</td><td class="c">' + (v.cena ? fmt(v.cena, 2) + ' €' : '<span class="tag nv">doplň</span>') + '</td></tr>').join('') + '</table></div>'; }
+  h += '<h2 style="margin-top:14px">Materiál z objednávok</h2><div class="note" style="margin:0">' + fmt(mat, 2) + ' € – ráta sa faktúra dodávateľa, kde je zadaná, inak suma objednávky. Návrhy a zrušené sa nerátajú.</div>';
+  h += '<h2 style="margin-top:14px">Ostatné náklady</h2><div class="note" style="margin-top:0">Lešenie, prenájom, PHM, ubytovanie, subdodávatelia, odpad…</div>';
+  h += Z.naklady.length ? '<div class="tab"><table><tr><th>Dátum</th><th>Druh</th><th>Popis / doklad</th><th class="c">Suma bez DPH</th><th></th></tr>' + Z.naklady.map(n => '<tr><td>' + esc(n.datum ? new Date(n.datum).toLocaleDateString('sk-SK') : '') + '</td><td>' + esc(n.druh) + '</td><td>' + esc(n.popis) + '</td><td class="c">' + fmt(cislo(n.suma), 2) + ' €</td><td><button class="mal" data-nz="' + n.id + '">×</button></td></tr>').join('') + '</table></div>' : '';
+  h += '<div class="row" style="margin-top:6px"><input type="date" id="nD" value="' + dnesISO() + '"><select id="nDr">' + DRUHY_N.map(d => '<option>' + d + '</option>').join('') + '</select><input id="nP" placeholder="Popis, číslo dokladu" style="flex:1;min-width:160px"><input id="nS" placeholder="Suma €" style="width:110px" inputmode="decimal"><button class="pri" id="nAdd">Pridať náklad</button></div>';
+  $('obsah').innerHTML = h;
+  $('nAdd').onclick = () => { const su = cislo($('nS').value); if (!su) { $('nS').focus(); return; } Z.naklady.push({ id: uid(), datum: $('nD').value, druh: $('nDr').value, popis: $('nP').value.trim(), suma: su }); uloz(); kresli(); };
+  $('obsah').querySelectorAll('[data-nz]').forEach(b => b.onclick = () => { Z.naklady = Z.naklady.filter(n => n.id !== b.dataset.nz); uloz(); kresli(); });
+  if (Z.appkaId && DB.cloud && !P) { const zid = Z.id; pracaZakazky(Z.appkaId).then(r => { if (r) { pracaCache[zid] = r; if (Z && Z.id === zid && tab === 'naklady') kresli(); } }); }
+}
+
+function kPrehlad() {
+  const V = vykaz('skut'), m = V.filter(g => g.mj === 'm').reduce((a, g) => a + g.q, 0), ks = V.filter(g => g.mj === 'ks').reduce((a, g) => a + g.q, 0), m2 = V.reduce((a, g) => a + g.m2, 0);
+  const zamer = Z.polozky.filter(p => p.skut != null && p.skut !== '').length, vp = Z.polozky.filter(p => p.vicepraca).length;
+  let h = '<div class="suhrn"><div><span>Položiek</span><b>' + Z.polozky.length + '</b></div><div><span>Zamerané na stavbe</span><b>' + zamer + ' / ' + Z.polozky.filter(p => !p.vicepraca).length + '</b></div><div><span>Bežné metre</span><b>' + fmt(m, 1) + '</b></div><div><span>Kusy (tvarovky, armatúry)</span><b>' + fmt(ks) + '</b></div><div><span>Oplechovanie m²</span><b>' + fmt(m2, 1) + '</b></div><div><span>Víceprace</span><b>' + vp + '</b></div></div>';
+  h += '<datalist id="odbList">' + ODB.map(o => '<option value="' + esc(o.nazov) + '">').join('') + '</datalist>';
+  h += pole('nazov', 'Názov zákazky') + pole('odberatel', 'Odberateľ').replace('<input ', '<input list="odbList" ') + (Z.odberatel && !odberatel(Z) ? '<div class="note" style="margin:0 0 6px"><span class="tag nv">doplň</span> Odberateľ nie je v zozname – na faktúru treba IČO a adresu. <a href="#" id="pOdb">Odberatelia</a></div>' : '') + pole('miesto', 'Miesto / stavba') + pole('stav', 'Stav', null, STAVY) + pole('termin', 'Termín', 'date') + pole('zodpovedny', 'Zodpovedný');
+  if (DB.cloud) h += '<label class="f"><span>Prepojiť so zákazkou v tímovej appke</span><select data-z="appkaId"><option value="">– nie –</option>' + appkaZakazky.map(a => '<option value="' + esc(a.id) + '"' + (a.id === Z.appkaId ? ' selected' : '') + '>' + esc(a.nazov || a.id) + '</option>').join('') + '</select></label>' + (Z.appkaId ? '' : '<div class="row" style="margin:-2px 0 8px"><button id="pDoAppky">+ Založiť aj v appke (pre plánovač)</button></div>');
+  h += '<div class="note">Postup: 1) Podklady z projektu – nahraj výkaz, PDF, DXF alebo fotku. 2) Položky – skontroluj, doplň. 3) Meranie na stavbe – na tablete/mobile zapíš skutočnosť. 4) Výkaz, materiál, fakturácia sa počítajú samé.</div>';
+  $('obsah').innerHTML = h;
+  $('obsah').querySelectorAll('[data-z]').forEach(e => e.onchange = () => { Z[e.dataset.z] = e.value; uloz(); if (['nazov', 'stav', 'odberatel'].includes(e.dataset.z)) kresli(); });
+  if ($('pDoAppky')) $('pDoAppky').onclick = async () => { try { Z.appkaId = await zalozVAppke(Z); await uloz(); kresli(); toast('Zákazka je aj v appke a v plánovači'); } catch (e) { toast('Nepodarilo sa – skús znova'); } };
+  if ($('pOdb')) $('pOdb').onclick = ev => { ev.preventDefault(); pohlad = 'odberatelia'; kresli(); };
+}
+
+/* ---------- PODKLADY: Excel, PDF, DXF, foto/sken ---------- */
+function kPodklady() {
+  let h = '<div class="drop" id="drop"><b>Pretiahni sem podklad</b> alebo <label class="btn">vyber súbor<input type="file" id="fPodklad" accept=".xlsx,.xls,.csv,.pdf,.dxf,image/*" hidden multiple></label><div class="note">Výkaz výmer (Excel/CSV), PDF výkres alebo výkaz, DXF (DWG najprv ulož v AutoCADe ako DXF), sken alebo fotka.</div></div>';
+  h += '<div class="note" style="margin-top:8px"><b>Ako to číta:</b> Excel a CSV riadok po riadku (stĺpce priradíš). PDF s textom – vytiahne riadky s DN, Ø, metrami a kusmi. DXF – texty z výkresu. Skeny, fotky a PDF bez textu – AI (cez prostredníka tímovej appky, funguje len na adrese appky).</div>';
+  h += '<h2 style="margin-top:14px">Nahraté podklady</h2>' + (Z.podklady.length ? '<div class="tab"><table><tr><th>Súbor</th><th>Druh</th><th>Kedy</th><th class="c">Položiek</th></tr>' + Z.podklady.map(p => '<tr><td>' + esc(p.nazov) + '</td><td>' + esc(p.druh) + '</td><td>' + new Date(p.kedy).toLocaleString('sk-SK') + '</td><td class="c">' + p.pocet + '</td></tr>').join('') + '</table></div>' : '<div class="note">Zatiaľ nič.</div>');
+  $('obsah').innerHTML = h;
+  const dr = $('drop');
+  dr.ondragover = e => { e.preventDefault(); dr.classList.add('nad'); }; dr.ondragleave = () => dr.classList.remove('nad');
+  dr.ondrop = e => { e.preventDefault(); dr.classList.remove('nad'); [...e.dataTransfer.files].forEach(spracujSubor); };
+  $('fPodklad').onchange = e => { [...e.target.files].forEach(spracujSubor); e.target.value = ''; };
+}
+async function spracujSubor(f) {
+  const n = f.name.toLowerCase();
+  try {
+    if (/\.(xlsx|xls|csv)$/.test(n)) return excelImport(f);
+    if (/\.pdf$/.test(n)) return pdfImport(f);
+    if (/\.dxf$/.test(n)) return dxfImport(f);
+    if (/^image\//.test(f.type)) return aiImport(f.name, [await citajObrazok(f)], 'fotka / sken');
+    toast('Tento typ súboru nepoznám: ' + f.name);
+  } catch (e) { toast('Chyba pri čítaní ' + f.name + ': ' + (e.message || e)); }
+}
+/* okno s náhľadom riadkov na import (spoločné pre všetky druhy) */
+function nahladImport(nazov, druh, kandidati, info) {
+  // tvarovky a armatúry bez hrúbky izolácie zdedia hrúbku potrubia s rovnakým DN (v projekte býva len pri potrubí)
+  kandidati.forEach(k => { if (!k.t && k.dn) { const v = kandidati.find(x => x.dn == k.dn && x.t) || (Z.polozky || []).find(x => x.dn == k.dn && x.t); if (v) { k.t = v.t; k.tZdedena = true; } } });
+  const o = document.createElement('div'); o.className = 'overlay';
+  o.innerHTML = '<div class="okno"><div class="row" style="justify-content:space-between"><b>' + esc(nazov) + ' – ' + esc(druh) + '</b><button class="mal" id="iZav">Zavrieť</button></div>' + (info || '') +
+    '<div class="tab" style="max-height:55vh"><table><tr><th><input type="checkbox" id="iVsetko" checked></th><th>Typ</th><th>Popis</th><th>DN</th><th>Ø / š×v mm</th><th>Izol. mm</th><th class="c">Množstvo</th><th>MJ</th></tr>' +
+    kandidati.map((k, i) => '<tr><td><input type="checkbox" data-i="' + i + '"' + (k.vybrat === false ? '' : ' checked') + '></td><td><select data-i="' + i + '" data-k="typ">' + TYPY.map(t => '<option' + (t === k.typ ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></td><td>' + esc(k.popis) + '</td><td>' + (k.dn || '') + '</td><td>' + (k.b && k.a ? k.b + '×' + k.a : k.d ? fmt(k.d, 1) : '') + '</td><td>' + (k.t || '') + (k.tZdedena ? ' <span class="tag nv" title="prevzaté z potrubia s rovnakým DN">↑</span>' : '') + '</td><td class="c">' + fmt(k.proj, 2) + '</td><td>' + esc(k.mj) + '</td></tr>').join('') +
+    '</table></div><div class="row"><button class="pri" id="iOk">Pridať označené (' + kandidati.length + ')</button><span class="note">Typ sa dá zmeniť aj neskôr v Položkách.</span></div></div>';
+  document.body.appendChild(o);
+  $('iZav').onclick = () => o.remove();
+  $('iVsetko').onchange = e => o.querySelectorAll('input[data-i]').forEach(c => { c.checked = e.target.checked; });
+  o.querySelectorAll('select[data-k]').forEach(s => s.onchange = () => { kandidati[+s.dataset.i].typ = s.value; });
+  $('iOk').onclick = () => {
+    const vyb = [...o.querySelectorAll('input[data-i]')].filter(c => c.checked).map(c => kandidati[+c.dataset.i]);
+    vyb.forEach(k => Z.polozky.push(novaPolozka(Z, Object.assign({}, k, { zdroj: nazov }))));
+    Z.podklady.push({ nazov, druh, kedy: Date.now(), pocet: vyb.length });
+    uloz(); o.remove(); toast('Pridaných ' + vyb.length + ' položiek'); tab = 'polozky'; kresli();
+  };
+}
+/* EXCEL / CSV: nájdi riadok hlavičky, priraď stĺpce */
+function riadkyCsv(t) {
+  t = t.replace(/^﻿/, ''); const sep = t.split(';').length >= t.split(',').length ? ';' : ',';
+  return t.split(/\r?\n/).map(l => { const o = []; let c = '', q = false; for (let i = 0; i < l.length; i++) { const ch = l[i]; if (q) { if (ch === '"' && l[i + 1] === '"') { c += '"'; i++; } else if (ch === '"') q = false; else c += ch; } else if (ch === '"') q = true; else if (ch === sep) { o.push(c); c = ''; } else c += ch; } o.push(c); return o; });
+}
+/* výkaz z nástroja VZT (vykaz_VZT_….csv): trasy s dĺžkou odmeranou z výkresu, kolená, stupačky TI+O */
+function vztVykaz(nazov, R) {
+  const hT = R.findIndex(r => r.includes('Trasa') && r.includes('Prierez mm') && r.includes('Dĺžka m'));
+  if (hT < 0) return false;
+  const H = R[hT], ix = n => H.indexOf(n), vataH = cislo(((R.slice(0, 3).join(' ').match(/izolácia (\d+) mm/) || [])[1]) || 0), kand = [];
+  for (let i = hT + 1; i < R.length && R[i].length > 3 && R[i][ix('Trasa')] !== ''; i++) {
+    const r = R[i], str = r[ix('Strecha')], tr = str + ' T' + r[ix('Trasa')], pr = String(r[ix('Prierez mm')]), t = cislo(r[ix('Vata mm')]) || vataH, L = cislo(r[ix('Dĺžka m')]), kol = cislo(r[ix('Kolien')]), pop = r[ix('Popis z výkresu')] || '';
+    const ok = pr.match(/(\d+)\s*x\s*(\d+)/), d = cislo((pr.match(/Ø\s*(\d+)/) || [])[1]);
+    const zak = ok ? { typ: 'VZT kanál', b: +ok[1], a: +ok[2] } : { typ: 'Potrubie', d };
+    kand.push(Object.assign({ popis: (ok ? 'VZT kanál ' : 'SPIRO ') + pr + (pop && pop !== 'z kresby' ? ' – ' + pop : ''), t, mj: 'm', proj: Math.round(L * 100) / 100, trasa: tr }, zak));
+    if (kol) kand.push(Object.assign({ typ: 'VZT tvarovka', druh: 'Koleno', popis: 'Koleno ' + pr, t, mj: 'ks', proj: kol, trasa: tr }, ok ? { b: +ok[1], a: +ok[2] } : { d }));
+  }
+  const hS = R.findIndex(r => r.includes('Stupačka') && r.includes('TI+O'));
+  if (hS >= 0) { const S = R[hS], j = n => S.indexOf(n);
+    for (let i = hS + 1; i < R.length && R[i].length > 3; i++) { const r = R[i]; if (r[j('TI+O')] !== 'áno') continue;
+      kand.push({ typ: 'VZT tvarovka', druh: 'Stupačka', popis: 'Stupačka ' + r[j('Stupačka')] + ' Ø' + r[j('Ø mm')] + ' (výška ' + r[j('Výška mm')] + ' mm, rozvin ' + r[j('Rozvin mm')] + ' mm)', d: cislo(r[j('Ø mm')]), t: vataH, mj: 'ks', proj: 1, trasa: r[j('Strecha')] + ' stupačky' }); } }
+  if (!kand.length) return false;
+  nahladImport(nazov, 'výkaz z nástroja VZT', kand.map(k => Object.assign(k, { vybrat: k.proj > 0 })), '<div class="note">Dĺžky trás sú odmerané z čiar výkresu v nástroji VZT, vata ' + (vataH || '?') + ' mm. Kolená a stupačky sú kusy – cenu za kus doplň v Ponuke (v cenníku sú ceny len pre potrubné tvarovky podľa DN).</div>');
+  return true;
+}
+async function excelImport(f) {
+  let R;
+  if (/\.csv$/i.test(f.name)) R = riadkyCsv(await f.text());
+  else { if (!window.XLSX) throw new Error('knižnica pre Excel sa nenačítala (chýba internet?)'); const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' }); R = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: '' }); }
+  if (vztVykaz(f.name, R)) return;
+  let hi = R.findIndex(r => r.some(c => /popis|názov|nazov|položka|polozka/i.test(c)) && r.some(c => /množ|mnoz|mj|m\.j|jedn/i.test(c)));
+  if (hi < 0) hi = 0;
+  const H = R[hi].map(c => String(c).toLowerCase()), najdi = re => H.findIndex(c => re.test(c));
+  const st = { popis: najdi(/popis|názov|nazov|položka|polozka/), mnoz: najdi(/množ|mnoz|počet|pocet|výmer/), mj: najdi(/^mj|m\.j|jedn/), dn: najdi(/^dn|dimenz|priemer|rozmer/), izol: najdi(/izol|hrúbk|hrubk|tl/) };
+  const kand = R.slice(hi + 1).filter(r => r.some(c => String(c).trim() !== '')).map(r => {
+    const pop = String(r[st.popis] != null ? r[st.popis] : r.join(' ')), roz = rozpoznaj(pop + ' ' + (st.dn >= 0 ? (/^\d+$/.test(String(r[st.dn]).trim()) ? 'DN' + r[st.dn] : r[st.dn]) : '') + (st.izol >= 0 && r[st.izol] !== '' ? ' izol ' + r[st.izol] : ''));
+    const mj = String(st.mj >= 0 ? r[st.mj] : '').toLowerCase().replace('.', '').trim();
+    const q = cislo(st.mnoz >= 0 ? r[st.mnoz] : 0);
+    return Object.assign({ typ: 'Iné', mj: /ks|kus/.test(mj) ? 'ks' : /m2|m²/.test(mj) ? 'm²' : /^(m|bm)$/.test(mj) || !mj ? 'm' : mj, proj: q }, roz, { vybrat: q > 0 && !!roz.typ });
+  }).filter(k => k.popis);
+  if (!kand.length) throw new Error('v hárku som nenašiel riadky');
+  nahladImport(f.name, 'výkaz výmer', kand, '<div class="note">Stĺpce: popis = ' + (st.popis >= 0 ? esc(R[hi][st.popis]) : '?') + ', množstvo = ' + (st.mnoz >= 0 ? esc(R[hi][st.mnoz]) : '?') + ', MJ = ' + (st.mj >= 0 ? esc(R[hi][st.mj]) : '?') + (st.dn >= 0 ? ', rozmer = ' + esc(R[hi][st.dn]) : '') + (st.izol >= 0 ? ', izolácia = ' + esc(R[hi][st.izol]) : '') + '. Riadky bez množstva alebo bez rozpoznaného typu nie sú označené.</div>');
+}
+/* PDF: text po riadkoch; ak PDF nemá text (sken), pošli strany ako obrázky do AI */
+async function pdfImport(f) {
+  if (!window.pdfjsLib) throw new Error('knižnica pre PDF sa nenačítala (chýba internet?)');
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise, riadky = [];
+  for (let s = 1; s <= Math.min(pdf.numPages, 40); s++) {
+    const tc = await (await pdf.getPage(s)).getTextContent(), mapa = {};
+    tc.items.forEach(it => { const y = Math.round(it.transform[5] / 3); (mapa[y] = mapa[y] || []).push(it); });
+    Object.keys(mapa).sort((a, b) => b - a).forEach(y => riadky.push(mapa[y].sort((a, b) => a.transform[4] - b.transform[4]).map(i => i.str).join(' ').replace(/\s+/g, ' ').trim()));
+  }
+  // výkres: dlhé texty (poznámky, legenda) preč, riadok rozdeliť podľa značiek trás (S1.10 …), rovnaké popisy spojiť
+  const OZ = /\b[A-Z]\d{1,2}\.\d{2}\b/, kusy = [];
+  riadky.forEach(r => { if (r.length > 140) return; r.split(/(?=\b[A-Z]\d{1,2}\.\d{2}\b)/).forEach(c => { c = c.trim(); if (c) kusy.push(c); }); });
+  const maTIO = kusy.some(r => /TI\s*\+\s*O/i.test(r)), skup = {}, KUS = KUSOVE.concat('Armatúra');
+  kusy.filter(r => /\bdn\s?\d|ø|⌀|\d\s*[x×]\s*\d|kolen|ventil|t-kus|redukc|potrub|klapk|filter/i.test(r)).forEach(r => {
+    if (OZ.test(r)) r = r.replace(/(TI\s*\+\s*O)\b.*$/i, '$1');   // za značkou trasy býva text susedného prvku (SH Ø160 …)
+    const oz = (r.match(OZ) || [])[0], roz = rozpoznaj(r.replace(OZ, '')), kl = oz ? oz + '|' + (roz.d || '') + '|' + (roz.b || '') : r.toLowerCase().replace(/[^a-z0-9ø]/g, '');
+    const g = skup[kl] || (skup[kl] = { r, oz, roz, n: 0, tio: false }); g.n++; if (/TI\s*\+\s*O/i.test(r)) { g.tio = true; g.r = r; }
+  });
+  const kand = Object.values(skup).map(g => {
+    const qm = g.r.match(/(\d+(?:[.,]\d+)?)\s*(bm|m(?!m|²|2)|ks|kus)\b/i), kus = KUS.includes(g.roz.typ);
+    return Object.assign({ typ: 'Iné', proj: qm ? cislo(qm[1]) : (kus ? (g.oz ? 1 : g.n) : 0), mj: qm ? (/ks|kus/i.test(qm[2]) ? 'ks' : 'm') : (kus ? 'ks' : 'm') }, g.roz,
+      { popis: g.r + (g.n > 1 && !g.oz ? ' (×' + g.n + ' na výkrese)' : ''), trasa: g.oz || '', vybrat: !!g.roz.typ && (!maTIO || g.tio) });
+  }).sort((a, b) => (b.vybrat - a.vybrat) || String(a.trasa).localeCompare(String(b.trasa)));
+  const bezDlzky = kand.filter(k => k.vybrat && k.mj === 'm' && !k.proj).length;
+  if (kand.length) return nahladImport(f.name, 'PDF (text)', kand, '<div class="note">Z ' + riadky.length + ' riadkov textu som našiel ' + kand.length + ' rôznych popisov (rovnaké spojené, poznámky a legenda vynechané).' + (maTIO ? ' Výkres má značky <b>TI+O</b> – označené sú len tie (izolácia + oplechovanie).' : '') + '</div>' +
+    (bezDlzky ? '<div class="note"><span class="tag nv">dĺžky</span> Pôdorys nemá dĺžky v texte (' + bezDlzky + ' trás má 0 m). Dĺžky odmeria <b>nástroj VZT</b> z čiar výkresu – jeho výkaz (CSV) nahraj sem a dĺžky prídu samé. Inak ich doplň v Položkách alebo pri meraní.</div>' : ''));
+  // PDF bez textu → AI (prvé 4 strany ako obrázky)
+  const obr = [];
+  for (let s = 1; s <= Math.min(pdf.numPages, 4); s++) { const pg = await pdf.getPage(s), vp = pg.getViewport({ scale: 1.6 }), c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height; await pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise; obr.push(c.toDataURL('image/jpeg', 0.8).split(',')[1]); }
+  return aiImport(f.name, obr, 'PDF sken');
+}
+/* DXF: texty (TEXT, MTEXT) z výkresu */
+async function dxfImport(f) {
+  const r = (await f.text()).split(/\r?\n/), texty = [];
+  for (let i = 0; i < r.length - 1; i++) if (r[i].trim() === '0' && /^(TEXT|MTEXT)$/.test(r[i + 1].trim())) { for (let j = i + 2; j < Math.min(r.length - 1, i + 80); j += 2) { if (r[j].trim() === '0') break; if (r[j].trim() === '1') texty.push(r[j + 1].replace(/\\P/g, ' ').replace(/\{|\}|\\[A-Za-z][^;]*;/g, '').trim()); } }
+  const kand = texty.filter(t => /\bdn\s?\d|ø|⌀|%%c|\d\s*[x×]\s*\d|kolen|ventil|t-kus|redukc|klapk|filter/i.test(t)).map(t => { const roz = rozpoznaj(t.replace(/%%c/gi, 'Ø')); return Object.assign({ typ: 'Iné', proj: KUSOVE.concat('Armatúra').includes(roz.typ) ? 1 : 0, mj: KUSOVE.concat('Armatúra').includes(roz.typ) ? 'ks' : 'm' }, roz, { vybrat: !!roz.typ }); });
+  if (!kand.length) throw new Error('v DXF som nenašiel popisy s DN, Ø alebo tvarovkami (' + texty.length + ' textov)');
+  nahladImport(f.name, 'DXF (popisy)', kand, '<div class="note">Z ' + texty.length + ' textov výkresu. Dĺžky trás DXF texty väčšinou nemajú – doplň ich v Položkách alebo pri meraní.</div>');
+}
+function citajObrazok(f) { return new Promise((ok, zle) => { const r = new FileReader(); r.onload = () => { const img = new Image(); img.onload = () => { const s = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = img.width * s; c.height = img.height * s; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); ok(c.toDataURL('image/jpeg', 0.85).split(',')[1]); }; img.onerror = zle; img.src = r.result; }; r.onerror = zle; r.readAsDataURL(f); }); }
+/* AI: obrázky výkresu / náčrtu / výkazu → položky */
+async function aiImport(nazov, obrazky, druh) {
+  toast('AI číta ' + nazov + '…');
+  const system = 'Si skúsený rozpočtár izolácií a oplechovania (Izol L&M). Dostaneš výkres, výkaz výmer alebo ručný náčrt potrubia, VZT alebo nádrže. Vytiahni položky na zameranie. ' +
+    'Typy presne: ' + TYPY.join(', ') + '. Pre armatúry daj aj "druh" (Ventil, Regulačný ventil, Filter, Klapka, Kompenzátor, Čerpadlo, Merač). ' +
+    'Odpovedz IBA JSON poľom: [{"typ":"","popis":"","dn":číslo alebo null,"d":vonkajší priemer mm alebo null,"t":hrúbka izolácie mm alebo null,"a":výška VZT mm,"b":šírka VZT mm,"proj":množstvo,"mj":"m" alebo "ks" alebo "m²","trasa":"","druh":""}]. Nič si nevymýšľaj – čo nevidíš, daj null.';
+  const content = obrazky.map(b => ({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: b } })).concat([{ type: 'text', text: 'Vytiahni položky z: ' + nazov }]);
+  let data;
+  try { const h = { 'Content-Type': 'application/json' }; try { const u = window.firebase && firebase.auth().currentUser; if (u) h.Authorization = 'Bearer ' + await u.getIdToken(); } catch (e) {} const r = await fetch(AI_URL, { method: 'POST', headers: h, body: JSON.stringify({ model: AI_MODEL, max_tokens: 4000, system, messages: [{ role: 'user', content }] }) }); data = await r.json(); }
+  catch (e) { throw new Error('AI nie je dostupná. Funguje len na adrese tímovej appky (nie z tohto počítača). Pri výkaze použi Excel, pri PDF s textom to ide aj bez AI.'); }
+  const txt = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n').replace(/```json|```/g, '').trim();
+  let arr; try { arr = JSON.parse(txt); } catch (e) { throw new Error('AI vrátila nečitateľnú odpoveď'); }
+  const kand = arr.map(p => ({ typ: TYPY.includes(p.typ) ? p.typ : 'Iné', popis: p.popis || '', dn: p.dn || '', d: p.d || (p.dn ? DN_D[p.dn] : '') || '', t: p.t || '', a: p.a || '', b: p.b || '', proj: cislo(p.proj), mj: p.mj || 'm', trasa: p.trasa || '', druh: p.druh || '' }));
+  nahladImport(nazov, druh + ' (AI)', kand, '<div class="note"><span class="tag nv">over</span> AI môže zle prečítať rukopis alebo malé písmo – skontroluj množstvá.</div>');
+}
+
+/* ---------- POLOŽKY (tabuľka na úpravu) ---------- */
+function kPolozky() {
+  const P = Z.polozky;
+  let h = '<div class="row" style="margin-bottom:8px"><button class="pri" id="pNova">+ Položka</button><input id="pRychlo" placeholder="Rýchly zápis: napr. potrubie DN50 izol 40 25 m" style="flex:1;min-width:220px;font:inherit;padding:6px;border:1px solid var(--ciara);border-radius:6px"><button id="pRychloOk">Pridať</button></div>';
+  h += P.length ? '<div class="tab" style="max-height:65vh"><table><tr><th>Trasa</th><th>Typ</th><th>Popis</th><th>DN</th><th>Ø mm</th><th>Izol. mm</th><th>Druh / VZT a×b</th><th>MJ</th><th class="c">Projekt</th><th class="c">Skutočnosť</th><th>Víceprác.</th><th></th></tr>' +
+    P.map((p, i) => '<tr class="' + (p.vicepraca ? 'vp ' : '') + (p.skut != null && p.skut !== '' && cislo(p.skut) !== cislo(p.proj) ? 'rozdiel' : '') + '">' +
+      '<td><input data-i="' + i + '" data-k="trasa" value="' + esc(p.trasa) + '" style="width:70px"></td>' +
+      '<td><select data-i="' + i + '" data-k="typ">' + TYPY.map(t => '<option' + (t === p.typ ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></td>' +
+      '<td><input data-i="' + i + '" data-k="popis" value="' + esc(p.popis) + '" style="min-width:160px"></td>' +
+      '<td><input class="n" data-i="' + i + '" data-k="dn" value="' + esc(p.dn) + '" style="width:54px"></td>' +
+      '<td><input class="n" data-i="' + i + '" data-k="d" value="' + esc(p.d) + '" placeholder="' + (DN_D[cislo(p.dn)] || '') + '" style="width:64px"></td>' +
+      '<td><input class="n" data-i="' + i + '" data-k="t" value="' + esc(p.t) + '" style="width:54px"></td>' +
+      '<td>' + (p.typ === 'Armatúra' ? '<select data-i="' + i + '" data-k="druh">' + Object.keys(KOEF0).map(k => '<option' + (k === p.druh ? ' selected' : '') + '>' + k + '</option>').join('') + '</select>' : p.typ.indexOf('VZT') === 0 ? '<input class="n" data-i="' + i + '" data-k="b" value="' + esc(p.b || '') + '" placeholder="š" style="width:52px">×<input class="n" data-i="' + i + '" data-k="a" value="' + esc(p.a || '') + '" placeholder="v" style="width:52px">' : '') + '</td>' +
+      '<td><select data-i="' + i + '" data-k="mj">' + ['m', 'ks', 'm²'].map(m => '<option' + (m === p.mj ? ' selected' : '') + '>' + m + '</option>').join('') + '</select></td>' +
+      '<td><input class="n" data-i="' + i + '" data-k="proj" value="' + esc(p.proj) + '"' + (p.vicepraca ? ' disabled' : '') + '></td>' +
+      '<td class="skut"><input class="n" data-i="' + i + '" data-k="skut" value="' + esc(p.skut == null ? '' : p.skut) + '" placeholder="–"></td>' +
+      '<td><input type="checkbox" data-i="' + i + '" data-k="vicepraca"' + (p.vicepraca ? ' checked' : '') + ' style="width:auto"></td>' +
+      '<td><button class="mal" data-zmaz="' + i + '" title="Zmazať">✕</button></td></tr>').join('') + '</table></div>' : '<div class="prazdne">Zatiaľ žiadne položky. Nahraj podklad z projektu alebo pridaj ručne.</div>';
+  h += '<div class="note">Žlté = víceprace (nie sú v projekte). Oranžový rámik = skutočnosť sa líši od projektu. Prázdne Ø sa doplní z DN (oceľová rúra).</div>';
+  $('obsah').innerHTML = h;
+  $('obsah').querySelectorAll('[data-k]').forEach(e => e.onchange = () => { const p = P[+e.dataset.i], k = e.dataset.k; p[k] = e.type === 'checkbox' ? e.checked : (k === 'skut' && e.value.trim() === '' ? null : e.value); if (k === 'typ' && KUSOVE.concat('Armatúra').includes(p.typ)) p.mj = 'ks'; uloz(); if (['typ', 'vicepraca', 'skut', 'proj'].includes(k)) kPolozky(); });
+  $('obsah').querySelectorAll('[data-zmaz]').forEach(b => b.onclick = () => { P.splice(+b.dataset.zmaz, 1); uloz(); kPolozky(); });
+  $('pNova').onclick = () => { P.push(novaPolozka(Z, {})); uloz(); kPolozky(); };
+  const rychlo = () => { const t = $('pRychlo').value.trim(); if (!t) return; const roz = rozpoznaj(t), qm = t.match(/(\d+(?:[.,]\d+)?)\s*(bm|m(?!m)|ks|kus)\b/i); P.push(novaPolozka(Z, Object.assign({ typ: 'Iné' }, roz, { proj: qm ? cislo(qm[1]) : 1, mj: qm ? (/ks|kus/i.test(qm[2]) ? 'ks' : 'm') : (KUSOVE.concat('Armatúra').includes(roz.typ) ? 'ks' : 'm'), zdroj: 'ručne' }))); uloz(); kPolozky(); };
+  $('pRychloOk').onclick = rychlo; $('pRychlo').onkeydown = e => { if (e.key === 'Enter') rychlo(); };
+}
+
+/* ---------- ZAMERANIE Z TÍMOVEJ APPKY (len číta: projekty, trasy:<proj>, entries:<proj>:<trasa>) ---------- */
+const APPKA_TYP = { 'Bežné metre': ['Potrubie'], 'Koleno': ['Koleno'], 'Lom': ['Koleno'], 'T-kus': ['T-kus'], 'Redukcia': ['Redukcia'], 'Príruba': ['Príruba'], 'Rozeta': ['Iné'],
+  'Ventil': ['Armatúra', 'Ventil'], 'Prírubový ventil': ['Armatúra', 'Ventil'], 'Regulačný ventil': ['Armatúra', 'Regulačný ventil'], 'Filter': ['Armatúra', 'Filter'], 'Kompenzátor': ['Armatúra', 'Kompenzátor'], 'Merač': ['Armatúra', 'Merač'], 'Čerpadlo': ['Armatúra', 'Čerpadlo'] };
+const blizko = (a, b) => Math.abs(a - b) <= Math.max(2, b * 0.03);
+function dnZPriemeru(d) { if (!d) return ''; let best = '', bd = 1e9; Object.keys(DN_D).forEach(dn => { const r = Math.abs(DN_D[dn] - d); if (r < bd) { bd = r; best = +dn; } }); return blizko(DN_D[best], d) ? best : ''; }
+/* položka appky → riadok merania (appka: priemer a vata v cm, obvod je aj s vatou) */
+function zAppky(e, tr) {
+  const td = APPKA_TYP[e.item] || ['Iné'], typ = td[0], t = cislo(e.hrubka) * 10, ks = cislo(e.pocet) || 1;
+  let d = cislo(e.priemer || e.priemerA) * 10;
+  const ob = cislo(e.obvod || e.obvodA); if (!d && ob) d = Math.round((ob * 10 / Math.PI - 2 * t) * 10) / 10;
+  const q = typ === 'Potrubie' ? cislo(e.dlzka) * ks / (e.dlzkaJednotka === 'cm' ? 100 : 1) : ks;
+  return { trasaId: tr.id, trasa: tr.name || tr.id, item: e.item, typ, druh: td[1] || '', d, dn: dnZPriemeru(d), t, mj: typ === 'Potrubie' ? 'm' : 'ks', q };
+}
+const zhodaPol = (r, p) => p.typ === r.typ && !p.appkaKluc && (r.typ !== 'Armatúra' || !p.druh || p.druh === r.druh) && D(p) > 0 && r.d > 0 && blizko(D(p), r.d) && (!r.t || !cislo(p.t) || cislo(p.t) === r.t);
+async function nacitajZAppky() {
+  const proj = Z.appkaProjekt; if (!proj) return toast('Vyber projekt zamerania');
+  toast('Čítam zameranie z appky…');
+  let trasy = [];
+  try { trasy = (await DB.get('trasy:' + proj)) || []; } catch (e) { return toast('Nedá sa čítať z appky: ' + e.message); }
+  const riadky = {};
+  for (const tr of trasy) {
+    const E = (await DB.get('entries:' + proj + ':' + tr.id)) || [];
+    E.forEach(e => { const r = zAppky(e, tr); if (!r.q) return; const k = [r.trasaId, r.item, r.typ, r.druh, r.dn || r.d, r.t].join('|'); if (riadky[k]) riadky[k].q += r.q; else riadky[k] = r; });
+  }
+  const R = Object.values(riadky);
+  if (!R.length) return toast('V tomto projekte appky nie je nič zamerané');
+  R.forEach(r => { r.q = Math.round(r.q * 100) / 100; const kand = Z.polozky.filter(p => zhodaPol(r, p)).sort((a, b) => (b.trasa === r.trasa) - (a.trasa === r.trasa)); r.kand = kand; r.kam = kand.length ? kand[0].id : 'vp'; });
+  oknoZAppky(R, trasy);
+}
+function oknoZAppky(R, trasy) {
+  const o = document.createElement('div'); o.className = 'overlay';
+  const projN = (appkaProjekty.find(p => p.id === Z.appkaProjekt) || {}).name || Z.appkaProjekt;
+  const opt = r => r.kand.map(p => '<option value="' + p.id + '"' + (r.kam === p.id ? ' selected' : '') + '>→ ' + esc((p.trasa ? p.trasa + ' · ' : '') + (p.popis || p.typ)) + ' (projekt ' + fmt(cislo(p.proj), 2) + ' ' + esc(p.mj) + ')</option>').join('') +
+    '<option value="vp"' + (r.kam === 'vp' ? ' selected' : '') + '>+ nová víceprace</option><option value="x">nepoužiť</option>';
+  o.innerHTML = '<div class="okno"><div class="row" style="justify-content:space-between"><b>Zameranie z tímovej appky – ' + esc(projN) + '</b><button class="mal" id="aZav">Zavrieť</button></div>' +
+    '<div class="row"><b>Trasy:</b>' + trasy.map(t => '<label><input type="checkbox" data-tr="' + esc(t.id) + '" checked> ' + esc(t.name || t.id) + '</label>').join('') + '</div>' +
+    '<div class="tab" style="max-height:50vh"><table><tr><th>Trasa v appke</th><th>Položka</th><th>Rozmer</th><th class="c">Izol. mm</th><th class="c">Zamerané</th><th>Kam zapísať</th></tr>' +
+    R.map((r, i) => '<tr data-rtr="' + esc(r.trasaId) + '"' + (r.kam === 'vp' ? ' class="vp"' : '') + '><td>' + esc(r.trasa) + '</td><td>' + esc(r.item) + '</td><td>' + (r.dn ? 'DN' + r.dn : r.d ? 'Ø' + fmt(r.d, 1) : '<span class="tag nv">bez priemeru</span>') + '</td><td class="c">' + (r.t || '') + '</td><td class="c">' + fmt(r.q, 2) + ' ' + r.mj + '</td><td><select data-kam="' + i + '">' + opt(r) + '</select></td></tr>').join('') + '</table></div>' +
+    '<div><label><input type="radio" name="aRez" value="prepisat" checked> Prepísať skutočnosť (zameranie v appke platí)</label><br><label><input type="radio" name="aRez" value="pripocitat"> Pripočítať k tomu, čo už je zamerané</label><br>' +
+    '<label><input type="checkbox" id="aCele"> Zameraná je <b>celá zákazka</b> – položky projektu, ktoré v zameraní nie sú, dať na 0</label></div>' +
+    '<div class="note" style="margin:0">Riadky sa spárujú s projektom podľa typu, priemeru (DN) a hrúbky izolácie. Čo v projekte nie je, ide ako víceprace. Tímová appka sa nemení – velín len číta.</div>' +
+    '<div class="row"><button class="pri" id="aOk">Zapísať do zákazky</button></div></div>';
+  document.body.appendChild(o);
+  $('aZav').onclick = () => o.remove();
+  o.querySelectorAll('[data-kam]').forEach(s => s.onchange = () => { R[+s.dataset.kam].kam = s.value; s.closest('tr').classList.toggle('vp', s.value === 'vp'); });
+  o.querySelectorAll('[data-tr]').forEach(c => c.onchange = () => o.querySelectorAll('tr[data-rtr]').forEach(tr => { if (tr.dataset.rtr === c.dataset.tr) tr.style.opacity = c.checked ? '' : '.35'; }));
+  $('aOk').onclick = () => {
+    const vyp = new Set([...o.querySelectorAll('[data-tr]')].filter(c => !c.checked).map(c => c.dataset.tr));
+    const rezim = o.querySelector('[name="aRez"]:checked').value, cele = $('aCele').checked, sucty = {};
+    R.forEach(r => {
+      if (r.kam === 'x' || vyp.has(r.trasaId)) return;
+      let id = r.kam;
+      if (id === 'vp') {
+        const kl = [r.trasaId, r.item, r.dn || r.d, r.t, r.druh].join('|');
+        let p = Z.polozky.find(x => x.appkaKluc === kl);
+        if (!p) { p = novaPolozka(Z, { typ: r.typ, druh: r.druh, popis: r.item + ' (zameranie v appke)', dn: r.dn || '', d: r.dn ? '' : (r.d || ''), t: r.t || '', mj: r.mj, proj: 0, skut: 0, trasa: r.trasa, vicepraca: true, zdroj: 'tímová appka', appkaKluc: kl }); Z.polozky.push(p); }
+        id = p.id;
+      }
+      sucty[id] = (sucty[id] || 0) + r.q;
+    });
+    let n = 0;
+    Z.polozky.forEach(p => {
+      if (p.id in sucty) { const s = Math.round(sucty[p.id] * 100) / 100; p.skut = rezim === 'pripocitat' ? Math.round(((p.skut == null || p.skut === '' ? 0 : cislo(p.skut)) + s) * 100) / 100 : s; n++; }
+      else if (cele && !p.vicepraca) p.skut = 0;
+    });
+    Z.appkaImport = { proj: Z.appkaProjekt, kedy: Date.now(), trasy: trasy.filter(t => !vyp.has(t.id)).map(t => t.name || t.id) };
+    uloz(); o.remove(); toast('Zapísaných ' + n + ' položiek zo zamerania'); kMeranie();
+  };
+}
+
+/* ---------- MERANIE NA STAVBE (tablet, mobil) ---------- */
+function kMeranie() {
+  const P = Z.polozky, trasy = [...new Set(P.map(p => p.trasa || '(bez trasy)'))];
+  let h = '';
+  if (DB.cloud) h += '<div class="card" style="background:var(--ocel-j);margin-bottom:10px"><b>Zameranie z tímovej appky</b><div class="row" style="margin-top:6px"><select id="aProj" style="font:inherit;padding:6px;border-radius:6px;border:1px solid var(--ciara);min-width:200px"><option value="">– vyber projekt zamerania –</option>' +
+    appkaProjekty.map(p => '<option value="' + esc(p.id) + '"' + (p.id === Z.appkaProjekt ? ' selected' : '') + '>' + esc(p.name || p.id) + '</option>').join('') + '</select><button class="pri" id="aNacitaj">Načítať zameranie</button></div>' +
+    (Z.appkaImport ? '<div class="note">Naposledy načítané ' + new Date(Z.appkaImport.kedy).toLocaleString('sk-SK') + ' (' + esc(Z.appkaImport.trasy.join(', ')) + ')</div>' : '<div class="note">Majstri merajú v appke v Zameraní; tu sa to načíta ako skutočnosť.</div>') + '</div>';
+  h += '<div class="note" style="margin-top:0">Zapíš skutočné množstvo. Prázdne = podľa projektu. Nová položka na stavbe = víceprace.</div><div class="row" style="margin:8px 0"><input id="mNova" placeholder="Víceprace: napr. koleno DN80 izol 50 2 ks" style="flex:1;min-width:200px;font:inherit;padding:8px;border:1px solid var(--ciara);border-radius:6px"><button class="pri" id="mNovaOk">Pridať víceprácu</button></div>';
+  trasy.forEach(tr => {
+    h += '<h2 style="margin-top:12px">' + esc(tr) + '</h2><div class="meranie">';
+    P.forEach((p, i) => { if ((p.trasa || '(bez trasy)') !== tr) return; const hot = p.skut != null && p.skut !== '';
+      h += '<div class="mkus' + (hot ? ' hotovo' : '') + '"><div><div class="pop">' + esc(p.typ) + (p.dn ? ' DN' + esc(p.dn) : D(p) ? ' Ø' + fmt(D(p), 1) : '') + (p.t ? ' · izol. ' + esc(p.t) + ' mm' : '') + (p.vicepraca ? ' <span class="tag nv">víceprace</span>' : '') + '</div><small>' + esc(p.popis) + ' · projekt ' + fmt(cislo(p.proj), 2) + ' ' + esc(p.mj) + '</small></div>' +
+        '<div class="row"><input inputmode="decimal" data-m="' + i + '" value="' + esc(p.skut == null ? '' : p.skut) + '" placeholder="' + fmt(cislo(p.proj), 2) + '"><span>' + esc(p.mj) + '</span></div></div>'; });
+    h += '</div>';
+  });
+  if (!P.length) h += '<div class="prazdne">Najprv pridaj položky z projektu.</div>';
+  $('obsah').innerHTML = h;
+  if ($('aProj')) { $('aProj').onchange = e => { Z.appkaProjekt = e.target.value; uloz(); }; $('aNacitaj').onclick = () => nacitajZAppky().catch(e => toast('Chyba: ' + (e.message || e))); }
+  $('obsah').querySelectorAll('[data-m]').forEach(e => e.onchange = () => { const v = e.value.trim(); P[+e.dataset.m].skut = v === '' ? null : cislo(v); uloz(); e.closest('.mkus').classList.toggle('hotovo', v !== ''); });
+  const vp = () => { const t = $('mNova').value.trim(); if (!t) return; const roz = rozpoznaj(t), qm = t.match(/(\d+(?:[.,]\d+)?)\s*(bm|m(?!m)|ks|kus)\b/i); P.push(novaPolozka(Z, Object.assign({ typ: 'Iné' }, roz, { proj: 0, skut: qm ? cislo(qm[1]) : 1, mj: qm ? (/ks|kus/i.test(qm[2]) ? 'ks' : 'm') : 'ks', vicepraca: true, zdroj: 'stavba' }))); uloz(); kMeranie(); };
+  $('mNovaOk').onclick = vp; $('mNova').onkeydown = e => { if (e.key === 'Enter') vp(); };
+}
+
+/* ---------- VÝKAZ, MATERIÁL, FAKTURÁCIA ---------- */
+const nazovSk = g => g.typ + (g.druh ? ' – ' + g.druh : '');
+function kVykaz() {
+  const P = vykaz('proj'), S = vykaz('skut'), kl = g => [g.typ, g.rozmer, g.t, g.mj, g.druh].join('|'), mapa = {};
+  P.forEach(g => { mapa[kl(g)] = { g, p: g.q, s: 0, m2p: g.m2, m2s: 0 }; }); S.forEach(g => { const r = mapa[kl(g)] || (mapa[kl(g)] = { g, p: 0, s: 0, m2p: 0, m2s: 0 }); r.s = g.q; r.m2s = g.m2; });
+  const R = Object.values(mapa);
+  let h = '<div class="note" style="margin-top:0">Podklad pre ponuku (projekt) a pre fakturáciu (skutočnosť). Armatúry: <b>' + (Z.nastavenia.armatury === 'm' ? 'prepočet na metre' : 'kusy') + '</b> (zmeníš v Nastaveniach).</div>';
+  h += R.length ? '<div class="tab"><table><tr><th>Položka</th><th>Rozmer</th><th class="c">Izol. mm</th><th>MJ</th><th class="c">Projekt</th><th class="c">Skutočnosť</th><th class="c">Rozdiel</th><th class="c">Oplech. m² (skut.)</th></tr>' +
+    R.map(r => { const d = r.s - r.p; return '<tr><td>' + esc(nazovSk(r.g)) + '</td><td>' + esc(r.g.rozmer) + '</td><td class="c">' + (r.g.t || '') + '</td><td>' + r.g.mj + '</td><td class="c">' + fmt(r.p, 2) + '</td><td class="c">' + fmt(r.s, 2) + '</td><td class="c" style="color:' + (Math.abs(d) < 0.005 ? 'inherit' : d > 0 ? 'var(--zle)' : 'var(--ok)') + '">' + (Math.abs(d) < 0.005 ? '–' : (d > 0 ? '+' : '') + fmt(d, 2)) + '</td><td class="c">' + (r.m2s ? fmt(r.m2s, 2) : '') + '</td></tr>'; }).join('') + '</table></div>' : '<div class="prazdne">Výkaz bude, keď pridáš položky.</div>';
+  h += '<div class="row" style="margin-top:8px"><button id="vCsv">Výkaz do Excelu (CSV)</button></div>';
+  $('obsah').innerHTML = h;
+  $('vCsv').onclick = () => csv('vykaz', [['Položka', 'Rozmer', 'Izolácia mm', 'MJ', 'Projekt', 'Skutočnosť', 'Rozdiel', 'Oplechovanie m2']].concat(R.map(r => [nazovSk(r.g), r.g.rozmer, r.g.t || '', r.g.mj, r.p, r.s, r.s - r.p, r.m2s])));
+}
+function kMaterial() {
+  let kde = kMaterial.kde || 'proj';
+  const M = material(kde), podDod = {};
+  M.forEach(r => { (podDod[r.dod] = podDod[r.dod] || []).push(r); });
+  let h = '<div class="row" style="margin-bottom:8px"><span>Počítať z:</span><button class="mal' + (kde === 'proj' ? ' pri' : '') + '" data-kde="proj">projektu (na objednávku vopred)</button><button class="mal' + (kde === 'skut' ? ' pri' : '') + '" data-kde="skut">zamerania (skutočnosť)</button></div>';
+  h += Object.keys(podDod).length ? Object.keys(podDod).map(d => '<h2 style="margin-top:10px">' + esc(d) + '</h2><div class="tab"><table><tr><th>Materiál</th><th class="c">Množstvo</th><th>MJ</th><th class="c">kg</th></tr>' + podDod[d].map(r => '<tr><td>' + esc(r.pol) + '</td><td class="c">' + fmt(r.q, r.mj === 'ks' ? 0 : 1) + '</td><td>' + r.mj + '</td><td class="c">' + (r.kg ? fmt(r.kg, 0) : '') + '</td></tr>').join('') + '</table></div>').join('') : '<div class="prazdne">Materiál sa vypočíta z položiek.</div>';
+  h += '<div class="note">Vrátane odpadu (izolácia ' + Z.nastavenia.odpadIzol + ' %, plech ' + Z.nastavenia.odpadPlech + ' %). Plech na tvarovky je odhad (štvrť oblúka s polomerom 1,5 D). <span class="tag nv">over</span> Sklad nemáme – toto je podklad na objednávku u dodávateľa.</div><div class="row" style="margin-top:8px"><button class="pri" id="mObj">Vytvoriť návrhy objednávok z tohto</button><button id="mCsv">Objednávka do Excelu (CSV)</button></div>';
+  $('obsah').innerHTML = h;
+  $('obsah').querySelectorAll('[data-kde]').forEach(b => b.onclick = () => { kMaterial.kde = b.dataset.kde; kMaterial(); });
+  $('mObj').onclick = () => objZMaterialu(kde);
+  $('mCsv').onclick = () => csv('material', [['Dodávateľ', 'Materiál', 'Množstvo', 'MJ', 'kg']].concat(M.map(r => [r.dod, r.pol, Math.round(r.q * 10) / 10, r.mj, r.kg ? Math.round(r.kg) : ''])));
+}
+/* =====================================================================
+   OBJEDNÁVKY MATERIÁLU – bez skladu: potreba zákazky → (schválenie) → objednávka → dodanie → cena z faktúry dodávateľa
+   ===================================================================== */
+const DODANIE = { stavba: 'priamo na stavbu', firma: 'do firmy', odber: 'osobný odber' };
+const DOD0 = () => [{ nazov: 'M1 Partners', co: 'plech', email: '', tel: '', osoba: '' }, { nazov: 'Marmus', co: 'minerálna vlna', email: '', tel: '', osoba: '' }, { nazov: 'Azet Flex', co: 'kaučuk', email: '', tel: '', osoba: '' }];
+const dodavatel = n => (CEN.dodavatelia || []).find(d => (d.nazov || '').trim().toLowerCase() === String(n || '').trim().toLowerCase()) || null;
+const sumaObj = o => sum2(o.polozky.map(r => cislo(r.q) * cislo(r.jc)));
+const maFakt = o => o.fakturaSuma !== '' && o.fakturaSuma != null;
+const nakladObj = o => maFakt(o) ? cislo(o.fakturaSuma) : sumaObj(o);
+const limitS = () => CEN.limitSchvalenia == null || CEN.limitSchvalenia === '' ? 1000 : cislo(CEN.limitSchvalenia);
+const trebaSchvalit = o => !sumaObj(o) || sumaObj(o) >= limitS();
+function objZMaterialu(kde) {
+  Z.objednavky = Z.objednavky || [];
+  if (Z.objednavky.some(o => o.stav !== 'zrušená') && !confirm('Zákazka už má objednávky. Vytvoriť ďalšie návrhy z celého materiálu?')) return;
+  const sk = {}; material(kde).forEach(r => { (sk[r.dod] = sk[r.dod] || []).push(r); });
+  Object.keys(sk).forEach(dod => Z.objednavky.push({ id: 'o-' + uid(), dodavatel: dod, vytvorena: Date.now(), zdroj: kde === 'proj' ? 'projekt' : 'zameranie',
+    polozky: sk[dod].map(r => ({ pol: r.pol + (/^Plech/.test(r.pol) ? ' – ' + Math.ceil(r.q) + ' bm zvitku 1000 mm' + (r.kg ? ', cca ' + fmt(r.kg, 0) + ' kg' : '') : ''), q: Math.ceil(r.q), mj: r.mj, jc: '', dodane: '' })),
+    dodanie: 'stavba', adresa: Z.miesto || '', termin: '', stav: 'návrh', sposob: '', objednane: '', schvalil: '', poznamka: '', fakturaCislo: '', fakturaSuma: '' }));
+  uloz(); toast(Object.keys(sk).length + ' návrhy objednávok'); tab = 'objednavky'; kresli();
+}
+function textObj(o) {
+  return 'Dobrý deň,\n\nobjednávame materiál pre zákazku: ' + Z.nazov + '\n\n' + o.polozky.map((r, i) => (i + 1) + '. ' + r.pol + ' – ' + fmt(cislo(r.q), r.mj === 'ks' ? 0 : 1) + ' ' + r.mj).join('\n') +
+    '\n\nDodanie: ' + DODANIE[o.dodanie] + (o.dodanie !== 'odber' && o.adresa ? ' – ' + o.adresa : '') + (o.termin ? '\nTermín dodania: ' + datSk(o.termin) : '') + (o.poznamka ? '\nPoznámka: ' + o.poznamka : '') +
+    '\n\nProsím o potvrdenie objednávky a termínu.\nĎakujem' + (CEN.firma ? '\n\n' + CEN.firma : '');
+}
+function kObjednavky() {
+  const O = Z.objednavky || (Z.objednavky = []), pl = O.filter(o => o.stav !== 'zrušená'), RS = rozpocet('skut');
+  const odh = sum2(pl.map(sumaObj)), nakl = sum2(pl.map(nakladObj)), nf = pl.filter(maFakt).length;
+  const kto = () => window.__velinJa || 'Matúš';
+  let h = '<div class="suhrn"><div><span>Objednávky</span><b>' + pl.length + '</b></div><div><span>Náklad materiálu (bez DPH)</span><b>' + fmt(nakl, 2) + '</b><span>' + (pl.length ? nf + ' z ' + pl.length + ' z faktúr dodávateľov, zvyšok odhad' : '') + '</span></div><div><span>Fakturované zákazníkovi (bez DPH)</span><b>' + fmt(RS.bez, 2) + '</b></div><div><span>Materiál z fakturácie</span><b>' + (RS.bez ? fmt(nakl / RS.bez * 100, 0) + ' %' : '–') + '</b><span>bez práce, dopravy a réžie</span></div></div>';
+  h += '<div class="row"><button class="pri" data-oz="proj">+ Návrhy z materiálu (projekt)</button><button data-oz="skut">+ Návrhy z materiálu (zameranie)</button><button id="oPrazdna">+ Prázdna objednávka</button></div>';
+  h += '<div class="note">Objednávku nad ' + fmt(limitS(), 0) + ' € alebo bez ceny schvaľuje Matúš. Nákupnú cenu doplň, ak ju vieš; presná cena sa dopíše z faktúry dodávateľa. Dodávateľov a ich e-maily nastavíš v Cenníku.</div>';
+  h += '<datalist id="dodList">' + (CEN.dodavatelia || []).map(d => '<option value="' + esc(d.nazov) + '">').join('') + '</datalist>';
+  O.forEach((o, i) => {
+    const ed = o.stav === 'návrh', s = sumaObj(o), po = ['objednaná', 'čiastočne dodaná', 'dodaná'].includes(o.stav), d = dodavatel(o.dodavatel), mesk = (o.stav === 'objednaná' || o.stav === 'čiastočne dodaná') && o.termin && dniDo(o.termin) < 0;
+    h += '<div class="card" style="margin-top:10px' + (o.stav === 'zrušená' ? ';opacity:.5' : '') + (mesk ? ';border-color:var(--zle)' : '') + '"><div class="row" style="justify-content:space-between"><div class="row">' +
+      (ed ? '<input data-o="' + i + '|dodavatel" list="dodList" value="' + esc(o.dodavatel) + '" style="font:600 15px var(--f);padding:4px;border:1px solid var(--ciara);border-radius:5px">' : '<b style="font-size:16px">' + esc(o.dodavatel) + '</b>') +
+      ' <span class="stav">' + o.stav + '</span>' + (mesk ? ' <span class="tag zle">mešká ' + sDni(-dniDo(o.termin)) + '</span>' : '') + (o.schvalil ? ' <small>schválil ' + esc(o.schvalil) + '</small>' : '') + (o.objednane ? ' <small>objednané ' + datSk(o.objednane) + ' ' + esc(o.sposob) + '</small>' : '') + (!d && o.dodavatel ? ' <span class="tag nv">nie je v zozname dodávateľov</span>' : '') +
+      '</div><b>' + (s ? fmt(s, 2) + ' €' : 'bez ceny') + '</b></div>';
+    h += '<div class="tab" style="margin-top:6px"><table><tr><th>Materiál</th><th class="c">Množstvo</th><th>MJ</th><th class="c">Nák. cena €/MJ</th><th class="c">Spolu €</th>' + (po ? '<th class="c">Dodané</th>' : '') + (ed ? '<th></th>' : '') + '</tr>' +
+      o.polozky.map((r, j) => '<tr><td>' + (ed ? '<input data-r="' + i + '|' + j + '|pol" value="' + esc(r.pol) + '" style="min-width:240px">' : esc(r.pol)) + '</td><td class="c">' + (ed ? '<input class="n" data-r="' + i + '|' + j + '|q" value="' + esc(r.q) + '">' : fmt(cislo(r.q), 1)) + '</td><td>' + (ed ? '<input data-r="' + i + '|' + j + '|mj" value="' + esc(r.mj) + '" style="width:50px">' : esc(r.mj)) + '</td>' +
+        '<td class="c"><input class="n" data-r="' + i + '|' + j + '|jc" value="' + esc(r.jc) + '" placeholder="?"></td><td class="c">' + (cislo(r.jc) ? fmt(cislo(r.q) * cislo(r.jc), 2) : '') + '</td>' +
+        (po ? '<td class="c"><input class="n" data-r="' + i + '|' + j + '|dodane" value="' + esc(r.dodane) + '" placeholder="0"></td>' : '') + (ed ? '<td><button class="mal" data-rx="' + i + '|' + j + '">✕</button></td>' : '') + '</tr>').join('') + '</table></div>' + (ed ? '<button class="mal" data-radd="' + i + '" style="margin-top:4px">+ riadok</button>' : '');
+    h += '<div class="row" style="margin-top:6px"><label>Dodanie <select data-o="' + i + '|dodanie">' + Object.keys(DODANIE).map(k => '<option value="' + k + '"' + (o.dodanie === k ? ' selected' : '') + '>' + DODANIE[k] + '</option>').join('') + '</select></label>' +
+      (o.dodanie !== 'odber' ? '<label>Adresa <input data-o="' + i + '|adresa" value="' + esc(o.adresa) + '" style="min-width:200px"></label>' : '') + '<label>Termín dodania <input type="date" data-o="' + i + '|termin" value="' + esc(o.termin) + '"></label><label>Poznámka <input data-o="' + i + '|poznamka" value="' + esc(o.poznamka) + '"></label></div>';
+    if (po) h += '<div class="row" style="margin-top:6px"><label>Faktúra dodávateľa č. <input data-o="' + i + '|fakturaCislo" value="' + esc(o.fakturaCislo) + '" style="width:120px"></label><label>Suma z faktúry bez DPH € <input data-o="' + i + '|fakturaSuma" value="' + esc(o.fakturaSuma) + '" style="width:100px"></label></div>';
+    const b = (a, l, p) => '<button class="mal' + (p ? ' pri' : '') + '" data-oa="' + a + '|' + i + '">' + l + '</button>';
+    let akc = '';
+    if (o.stav === 'návrh') akc = (trebaSchvalit(o) ? b('naschv', 'Poslať Matúšovi na schválenie', 1) + ' <small>' + (s ? 'nad ' + fmt(limitS(), 0) + ' €' : 'bez ceny') + '</small>' : b('mail', 'Objednať e-mailom', 1) + b('tel', 'Objednať telefonicky')) + b('zmaz', 'Zmazať návrh');
+    else if (o.stav === 'na schválenie') akc = b('schval', 'Schváliť', 1) + b('vratit', 'Vrátiť na úpravu');
+    else if (o.stav === 'schválená') akc = b('mail', 'Objednať e-mailom', 1) + b('tel', 'Objednať telefonicky');
+    else if (o.stav === 'objednaná' || o.stav === 'čiastočne dodaná') akc = b('dodane', 'Všetko dodané', 1);
+    if (o.stav !== 'návrh') akc += b('pdf', 'PDF');
+    if (!['návrh', 'dodaná', 'zrušená'].includes(o.stav)) akc += b('zrus', 'Zrušiť objednávku');
+    h += '<div class="row" style="margin-top:8px">' + akc + '</div></div>';
+  });
+  if (!O.length) h += '<div class="prazdne">Zatiaľ žiadne objednávky. Vytvor návrhy z materiálu zákazky.</div>';
+  $('obsah').innerHTML = h;
+  const ob = $('obsah');
+  ob.querySelectorAll('[data-oz]').forEach(x => x.onclick = () => objZMaterialu(x.dataset.oz));
+  $('oPrazdna').onclick = () => { O.push({ id: 'o-' + uid(), dodavatel: '', vytvorena: Date.now(), zdroj: 'ručne', polozky: [{ pol: '', q: 1, mj: 'ks', jc: '', dodane: '' }], dodanie: 'stavba', adresa: Z.miesto || '', termin: '', stav: 'návrh', sposob: '', objednane: '', schvalil: '', poznamka: '', fakturaCislo: '', fakturaSuma: '' }); uloz(); kObjednavky(); };
+  ob.querySelectorAll('[data-o]').forEach(e => e.onchange = () => { const [i, k] = e.dataset.o.split('|'); O[+i][k] = k === 'fakturaSuma' ? (e.value.trim() === '' ? '' : cislo(e.value)) : e.value; uloz(); kObjednavky(); });
+  ob.querySelectorAll('[data-r]').forEach(e => e.onchange = () => { const [i, j, k] = e.dataset.r.split('|'), o = O[+i], r = o.polozky[+j]; r[k] = ['q', 'jc', 'dodane'].includes(k) ? (e.value.trim() === '' ? '' : cislo(e.value)) : e.value;
+    if (k === 'dodane') { const vs = o.polozky.every(x => cislo(x.dodane) >= cislo(x.q)), nic = o.polozky.every(x => !cislo(x.dodane)); o.stav = vs ? 'dodaná' : nic ? 'objednaná' : 'čiastočne dodaná'; }
+    uloz(); kObjednavky(); });
+  ob.querySelectorAll('[data-rx]').forEach(x => x.onclick = () => { const [i, j] = x.dataset.rx.split('|'); O[+i].polozky.splice(+j, 1); uloz(); kObjednavky(); });
+  ob.querySelectorAll('[data-radd]').forEach(x => x.onclick = () => { O[+x.dataset.radd].polozky.push({ pol: '', q: 1, mj: 'ks', jc: '', dodane: '' }); uloz(); kObjednavky(); });
+  ob.querySelectorAll('[data-oa]').forEach(x => x.onclick = () => { const [a, i] = x.dataset.oa.split('|'), o = O[+i], d = dodavatel(o.dodavatel);
+    if (a === 'naschv') { o.stav = 'na schválenie'; toast('Čaká na Matúšovo schválenie (vidí to na obrazovke DNES)'); }
+    else if (a === 'schval') { o.stav = 'schválená'; o.schvalil = kto() + ', ' + new Date().toLocaleString('sk-SK'); }
+    else if (a === 'vratit') { o.stav = 'návrh'; o.schvalil = ''; }
+    else if (a === 'zmaz') { if (!confirm('Zmazať návrh objednávky?')) return; O.splice(+i, 1); }
+    else if (a === 'zrus') { if (!confirm('Zrušiť objednávku? Ak je už u dodávateľa, treba mu to oznámiť.')) return; o.stav = 'zrušená'; }
+    else if (a === 'dodane') { o.polozky.forEach(r => { r.dodane = cislo(r.q); }); o.stav = 'dodaná'; }
+    else if (a === 'pdf') return tlacObj(o);
+    else if (a === 'mail') { if (!d || !d.email) toast('Dodávateľ nemá e-mail – doplň v Cenníku'); location.href = 'mailto:' + encodeURIComponent(d && d.email || '') + '?subject=' + encodeURIComponent('Objednávka materiálu – ' + Z.nazov) + '&body=' + encodeURIComponent(textObj(o)); o.stav = 'objednaná'; o.sposob = 'e-mailom'; o.objednane = isoDen(new Date()); }
+    else if (a === 'tel') return oknoTel(o, d);
+    uloz(); kObjednavky(); });
+}
+function oknoTel(o, d) {
+  const w = document.createElement('div'); w.className = 'overlay';
+  w.innerHTML = '<div class="okno" style="max-width:620px"><b>Objednávka telefonicky – ' + esc(o.dodavatel) + '</b>' + (d && d.tel ? '<a class="btn" href="tel:' + esc(d.tel.replace(/\s/g, '')) + '">📞 ' + esc(d.tel) + (d.osoba ? ' (' + esc(d.osoba) + ')' : '') + '</a>' : '<div class="note">Telefón dodávateľa nie je zadaný (Cenník → Dodávatelia).</div>') +
+    '<div style="white-space:pre-wrap;border:1px solid var(--ciara);border-radius:8px;padding:10px;font-size:14px">' + esc(textObj(o)) + '</div><div class="row"><button class="pri" id="tOk">Objednané telefonicky</button><button id="tZav">Zavrieť</button></div></div>';
+  document.body.appendChild(w);
+  $('tZav').onclick = () => w.remove();
+  $('tOk').onclick = () => { o.stav = 'objednaná'; o.sposob = 'telefonicky'; o.objednane = isoDen(new Date()); uloz(); w.remove(); kObjednavky(); };
+}
+function tlacObj(o) {
+  const html = '<!doctype html><html lang="sk"><head><meta charset="utf-8"><title>' + esc('Objednávka – ' + o.dodavatel + ' – ' + Z.nazov) + '</title><style>body{font:13px/1.5 "Segoe UI",Arial,sans-serif;color:#111;margin:15mm}h1{font-size:19px}.t{white-space:pre-wrap}@page{size:A4;margin:0}</style></head><body><h1>Objednávka materiálu – ' + esc(o.dodavatel) + '</h1><div class="t">' + esc(textObj(o)) + '</div><script>onload=function(){print()}<\/script></body></html>';
+  const w = window.open('', '_blank'); if (!w) return toast('Prehliadač zablokoval nové okno – povoľ ho'); w.document.write(html); w.document.close();
+}
+
+/* =====================================================================
+   FAKTÚRY – zálohová, čiastková, konečná. Faktúru (aj e-faktúru) vystavuje účtovníčka
+   vo svojom programe; velín pripraví podklad a sleduje stav, splatnosť a úhradu.
+   ===================================================================== */
+const DRUH_F = { zalohova: 'Zálohová faktúra', ciastkova: 'Čiastková faktúra', konecna: 'Konečná faktúra' };
+const STAV_F = ['návrh', 'poslané účtovníčke', 'vystavená', 'uhradená', 'stornovaná'];
+let ODB = [], ulozOT = null;
+function ulozOdb() { clearTimeout(ulozOT); ulozOT = setTimeout(() => DB.set('velin-odberatelia', ODB), 400); }
+const odberatel = z => ODB.find(o => o.nazov && z.odberatel && o.nazov.trim().toLowerCase() === String(z.odberatel).trim().toLowerCase()) || null;
+const sum2 = a => Math.round(a.reduce((s, x) => s + x, 0) * 100) / 100;
+const platne = z => (z.faktury || []).filter(f => f.stav !== 'stornovaná');
+const isoDen = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const datSk = s => s ? new Date(s).toLocaleDateString('sk-SK') : '';
+function uzFakturovane(z) { const m = {}; platne(z).filter(f => f.druh !== 'zalohova').forEach(f => f.riadky.forEach(r => { if (r.k) m[r.k] = (m[r.k] || 0) + r.q; })); return m; }
+function sucetDokladu(f) { const bez = sum2(f.riadky.map(r => r.spolu)), dph = Math.round(bez * f.dph) / 100; return { bez, dph, s: Math.round((bez + dph) * 100) / 100 }; }
+function splatnostOd(datum, z) { const o = odberatel(z), d = new Date(datum); d.setDate(d.getDate() + (o && cislo(o.splatnost) ? cislo(o.splatnost) : cislo(CEN.splatnost) || 30)); return isoDen(d); }
+const chybaOdb = z => { const o = odberatel(z); return !o ? 'odberateľ nie je v zozname Odberatelia' : !o.ico ? 'chýba IČO odberateľa' : !o.adresa ? 'chýba adresa odberateľa' : ''; };
+
+/* okno na nový doklad */
+function novyDoklad(druh) {
+  const RS = rozpocet('skut'), RP = rozpocet('proj'), uz = uzFakturovane(Z), P = Z.ponuka, zal = platne(Z).filter(f => f.druh === 'zalohova');
+  const st = { datum: isoDen(new Date()), obdobie: '', pct: 30, presun: true, doprava: druh === 'konecna', lesenie: druh === 'konecna', zlava: true, odpocet: druh === 'konecna' };
+  const R = druh === 'zalohova' ? [] : RS.riadky.filter(r => !r.chyba).map(r => ({ k: r.k, popis: nazovSk(r.g) + ' ' + r.g.rozmer + (r.g.t ? ', izolácia ' + r.g.t + ' mm' : ''), celk: r.q, bmNaJ: r.mj === 'm²' && r.q ? r.g.q / r.q : 0, uz: Math.round((uz[r.k] || 0) * 100) / 100, q: Math.max(0, Math.round((r.q - (uz[r.k] || 0)) * 100) / 100), mj: r.mj, jc: r.jc }));
+  const chyb = RS.riadky.filter(r => r.chyba).length;
+  const o = document.createElement('div'); o.className = 'overlay'; document.body.appendChild(o);
+  function vypocet() {   // riadky dokladu z aktuálneho nastavenia okna
+    if (druh === 'zalohova') { const v = Math.round(RP.bez * st.pct) / 100; return [{ popis: 'Záloha ' + fmt(st.pct, 0) + ' % podľa cenovej ponuky – ' + Z.nazov, q: 1, mj: 'kpl', jc: v, spolu: v }]; }
+    const rr = R.filter(r => r.q > 0).map(r => ({ k: r.k, popis: r.popis, q: r.q, mj: r.mj, jc: r.jc, spolu: Math.round(r.q * r.jc * 100) / 100 }));
+    const pol = sum2(rr.map(r => r.spolu)), ex = [];
+    if (st.presun && RS.presunPct) ex.push({ popis: 'Presun hmôt ' + fmt(RS.presunPct, 1) + ' %', spolu: Math.round(pol * RS.presunPct) / 100 });
+    if (st.doprava && RS.doprava) ex.push({ popis: 'Doprava', spolu: RS.doprava });
+    if (st.lesenie && RS.lesenie) ex.push({ popis: (P.lesenie.popis || 'Lešenie') + ' (' + fmt(cislo(P.lesenie.dni)) + ' dní)', spolu: RS.lesenie });
+    const pred = pol + sum2(ex.map(e => e.spolu));
+    if (st.zlava && cislo(P.zlava)) ex.push({ popis: 'Zľava ' + fmt(cislo(P.zlava), 1) + ' %', spolu: -Math.round(pred * cislo(P.zlava)) / 100 });
+    if (st.odpocet) zal.forEach(f => { const b = sucetDokladu(f).bez; ex.push({ popis: 'Odpočet zálohy' + (f.cislo ? ' č. ' + f.cislo : ' z ' + datSk(f.datum)), spolu: -b }); });
+    return rr.concat(ex.map(e => ({ popis: e.popis, q: 1, mj: 'kpl', jc: e.spolu, spolu: e.spolu })));
+  }
+  function kresliOkno() {
+    const rr = vypocet(), bez = sum2(rr.map(r => r.spolu)), dph = Math.round(bez * CEN.dph) / 100;
+    const chk = (k, l, ok) => ok ? '<label style="margin-right:12px"><input type="checkbox" data-st="' + k + '"' + (st[k] ? ' checked' : '') + '> ' + l + '</label>' : '';
+    let h = '<div class="okno"><div class="row" style="justify-content:space-between"><b>' + DRUH_F[druh] + ' – ' + esc(Z.nazov) + '</b><button class="mal" id="dZav">Zavrieť</button></div>';
+    if (CEN.ukazka) h += '<div class="banner">UKÁŽKOVÉ CENY v cenníku</div>';
+    if (chybaOdb(Z)) h += '<div class="banner" style="background:var(--signal-j);color:#9a5a12;border-color:#f0cf9f">Pozor: ' + chybaOdb(Z) + ' – účtovníčka to bude potrebovať (aj na e-faktúru).</div>';
+    h += '<div class="row"><label>Dátum <input type="date" id="dDat" value="' + st.datum + '"></label>' + (druh === 'ciastkova' ? '<label>Obdobie <input id="dObd" placeholder="napr. november 2026" value="' + esc(st.obdobie) + '"></label>' : '') + '</div>';
+    if (druh === 'zalohova') h += '<label class="f" style="max-width:520px"><span>Záloha v % z ponuky (' + fmt(RP.bez, 2) + ' € bez DPH)</span><input id="dPct" value="' + st.pct + '"></label>';
+    else {
+      h += '<div class="note" style="margin:0">„Teraz“ = čo sa fakturuje touto faktúrou. Predvolene celý zvyšok (zamerané mínus už fakturované v čiastkových).' + (druh === 'ciastkova' ? ' Pri čiastkovej prepíš na to, čo je reálne namontované za obdobie.' : '') + (chyb ? ' <span class="tag zle">' + chyb + ' položiek bez ceny – nie sú tu</span>' : '') + '</div>';
+      h += '<div class="tab" style="max-height:42vh"><table><tr><th>Položka</th><th class="c">Zamerané</th><th class="c">Už fakt.</th><th class="c">Teraz</th><th>MJ</th><th class="c">J. cena</th><th class="c">Spolu</th></tr>' +
+        R.map((r, i) => '<tr><td>' + esc(r.popis) + '</td><td class="c">' + fmt(r.celk, 2) + '</td><td class="c">' + (r.uz ? fmt(r.uz, 2) : '') + '</td><td class="c"><input class="n" data-q="' + i + '" value="' + r.q + '">' + (r.bmNaJ && r.q ? '<br><small style="color:var(--tlmeny)">≈ ' + fmt(r.q * r.bmNaJ, 1) + ' bm</small>' : '') + (r.q > Math.round((r.celk - r.uz) * 100) / 100 + 0.005 ? '<br><span class="tag zle">viac než zostáva</span>' : '') + '</td><td>' + r.mj + '</td><td class="c">' + fmt(r.jc, 2) + '</td><td class="c">' + fmt(r.q * r.jc, 2) + '</td></tr>').join('') + '</table></div>';
+      h += '<div>' + chk('presun', 'presun hmôt', RS.presunPct) + chk('doprava', 'doprava', RS.doprava) + chk('lesenie', 'lešenie / plošina', RS.lesenie) + chk('zlava', 'zľava ' + fmt(cislo(P.zlava), 1) + ' %', cislo(P.zlava)) + chk('odpocet', 'odpočítať zálohy (' + zal.length + ')', zal.length) + '</div>';
+    }
+    h += '<div class="suhrn" style="margin:0"><div><span>Bez DPH</span><b>' + fmt(bez, 2) + '</b></div><div><span>DPH ' + CEN.dph + ' %</span><b>' + fmt(dph, 2) + '</b></div><div><span>Spolu s DPH</span><b>' + fmt(bez + dph, 2) + '</b></div></div>';
+    h += '<div class="row"><button class="pri" id="dUloz">Uložiť návrh faktúry</button><span class="note" style="margin:0">Potom ho pošleš účtovníčke (PDF + Excel).</span></div></div>';
+    o.innerHTML = h;
+    $('dZav').onclick = () => o.remove();
+    $('dDat').onchange = e => { st.datum = e.target.value; };
+    if ($('dObd')) $('dObd').onchange = e => { st.obdobie = e.target.value; };
+    if ($('dPct')) $('dPct').onchange = e => { st.pct = cislo(e.target.value); kresliOkno(); };
+    o.querySelectorAll('[data-q]').forEach(e => e.onchange = () => { R[+e.dataset.q].q = Math.max(0, cislo(e.value)); kresliOkno(); });
+    o.querySelectorAll('[data-st]').forEach(e => e.onchange = () => { st[e.dataset.st] = e.checked; kresliOkno(); });
+    $('dUloz').onclick = () => {
+      const rr = vypocet(); if (!rr.length || !sum2(rr.map(r => r.spolu))) return toast('Faktúra je prázdna');
+      Z.faktury = Z.faktury || [];
+      Z.faktury.push({ id: 'f-' + uid(), druh, datum: st.datum, obdobie: st.obdobie, riadky: rr, dph: CEN.dph, stav: 'návrh', cislo: '', splatnost: splatnostOd(st.datum, Z), uhradene: '', vytvorena: Date.now(), ukazkoveCeny: !!CEN.ukazka });
+      uloz(); o.remove(); toast('Návrh faktúry uložený'); kFaktura();
+    };
+  }
+  kresliOkno();
+}
+/* podklad faktúry na tlač / PDF */
+function tlacFaktury(f) {
+  const s = sucetDokladu(f), od = odberatel(Z) || { nazov: Z.odberatel };
+  const riad = f.riadky.map((r, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(r.popis) + '</td><td class="c">' + fmt(r.q, 2) + '</td><td>' + esc(r.mj) + '</td><td class="c">' + fmt(r.jc, 2) + '</td><td class="c">' + fmt(r.spolu, 2) + '</td></tr>').join('');
+  const t = (l, v, b) => '<tr' + (b ? ' class="b"' : '') + '><td colspan="5" class="c">' + l + '</td><td class="c">' + fmt(v, 2) + ' €</td></tr>';
+  const html = '<!doctype html><html lang="sk"><head><meta charset="utf-8"><title>' + esc(DRUH_F[f.druh] + ' – ' + Z.nazov) + '</title><style>body{font:12px/1.4 "Segoe UI",Arial,sans-serif;color:#111;margin:15mm}h1{font-size:18px;margin:0 0 4px}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border-bottom:1px solid #ccc;padding:4px 6px;text-align:left;vertical-align:top}th{background:#eee}.c{text-align:right}tr.b td{font-weight:700;font-size:13px}.hl{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:10px}.box{border:1px solid #bbb;padding:8px;white-space:pre-wrap}.uk{border:2px solid #c00;color:#c00;padding:6px;font-weight:700;margin-bottom:10px}.chyba{color:#c00;font-weight:700}@page{size:A4;margin:0}</style></head><body>' +
+    (f.ukazkoveCeny ? '<div class="uk">UKÁŽKOVÉ CENY – NEFAKTUROVAŤ</div>' : '') +
+    '<h1>Podklad na vystavenie faktúry: ' + DRUH_F[f.druh] + '</h1><div>Nie je to daňový doklad. Faktúru (e-faktúru) vystaví účtovníctvo.</div>' +
+    '<div class="hl"><div><b>Dodávateľ</b><div class="box">' + esc(CEN.firma || '(doplň v Cenníku)') + '</div></div><div><b>Odberateľ</b><div class="box">' + esc(od.nazov || '') + '\n' + esc(od.adresa || '') +
+    '\nIČO: ' + (od.ico ? esc(od.ico) : '<span class="chyba">chýba</span>') + '   DIČ: ' + esc(od.dic || '–') + '   IČ DPH: ' + esc(od.icdph || '–') + (od.email ? '\n' + esc(od.email) : '') + '</div></div></div>' +
+    '<p><b>Zákazka:</b> ' + esc(Z.nazov) + (Z.miesto ? ', ' + esc(Z.miesto) : '') + '<br><b>Dátum dodania / vyhotovenia:</b> ' + datSk(f.datum) + (f.obdobie ? '<br><b>Obdobie:</b> ' + esc(f.obdobie) : '') + '<br><b>Splatnosť:</b> ' + datSk(f.splatnost) + (f.cislo ? '<br><b>Číslo faktúry:</b> ' + esc(f.cislo) : '') + '</p>' +
+    '<table><tr><th>#</th><th>Položka</th><th class="c">Množstvo</th><th>MJ</th><th class="c">Jedn. cena €</th><th class="c">Spolu €</th></tr>' + riad + t('Spolu bez DPH', s.bez, 1) + t('DPH ' + f.dph + ' %', s.dph) + t('Spolu s DPH', s.s, 1) + '</table>' +
+    '<script>onload=function(){print()}<\/script></body></html>';
+  const w = window.open('', '_blank'); if (!w) return toast('Prehliadač zablokoval nové okno – povoľ ho'); w.document.write(html); w.document.close();
+}
+function csvFaktury(f) {
+  const s = sucetDokladu(f), od = odberatel(Z) || { nazov: Z.odberatel };
+  csv(f.druh + '_' + f.datum, [[DRUH_F[f.druh] + ' – podklad'], ['Odberateľ', od.nazov || ''], ['IČO', od.ico || ''], ['DIČ', od.dic || ''], ['IČ DPH', od.icdph || ''], ['Adresa', od.adresa || ''], ['Zákazka', Z.nazov], ['Dátum', f.datum], ['Obdobie', f.obdobie || ''], ['Splatnosť', f.splatnost], [],
+    ['Položka', 'Množstvo', 'MJ', 'Jedn. cena bez DPH', 'Spolu bez DPH', 'Sadzba DPH %']].concat(f.riadky.map(r => [r.popis, r.q, r.mj, r.jc, r.spolu, f.dph])).concat([[], ['Spolu bez DPH', '', '', '', s.bez], ['DPH', '', '', '', s.dph], ['Spolu s DPH', '', '', '', s.s]]));
+}
+function mailUctovnicke(f) {
+  const s = sucetDokladu(f), od = odberatel(Z) || { nazov: Z.odberatel };
+  const telo = 'Dobrý deň,\n\nprosím o vystavenie faktúry: ' + DRUH_F[f.druh] + '\nOdberateľ: ' + (od.nazov || '') + (od.ico ? ', IČO ' + od.ico : '') + '\nZákazka: ' + Z.nazov + '\nDátum: ' + datSk(f.datum) + (f.obdobie ? '\nObdobie: ' + f.obdobie : '') + '\nSplatnosť: ' + datSk(f.splatnost) +
+    '\nSpolu bez DPH: ' + fmt(s.bez, 2) + ' €\nDPH ' + f.dph + ' %: ' + fmt(s.dph, 2) + ' €\nSpolu s DPH: ' + fmt(s.s, 2) + ' €\n\nPodklad (PDF a Excel) je v prílohe.\n\nĎakujem';
+  location.href = 'mailto:' + encodeURIComponent(CEN.uctovnicka || '') + '?subject=' + encodeURIComponent('Faktúra – ' + Z.nazov + ' (' + DRUH_F[f.druh] + ')') + '&body=' + encodeURIComponent(telo);
+  if (f.stav === 'návrh') { f.stav = 'poslané účtovníčke'; uloz(); setTimeout(kFaktura, 300); }
+}
+function kOdberatelia() {
+  const POL = [['nazov', 'Názov', 180], ['ico', 'IČO', 90], ['dic', 'DIČ', 100], ['icdph', 'IČ DPH', 120], ['adresa', 'Adresa', 220], ['email', 'E-mail', 160], ['splatnost', 'Splatnosť dní', 60]];
+  let h = '<div class="card"><div class="row" style="justify-content:space-between"><div style="font-size:19px;font-weight:600">Odberatelia</div>' + (Z ? '<button id="oSpat">← Späť na zákazku</button>' : '') + '</div>' +
+    '<div class="note">Údaje pre faktúru a e-faktúru. Zákazka sa spáruje podľa názvu odberateľa. Prázdna splatnosť = ' + (cislo(CEN.splatnost) || 30) + ' dní (Cenník).</div>' +
+    '<div class="tab" style="margin-top:8px"><table><tr>' + POL.map(p => '<th>' + p[1] + '</th>').join('') + '<th></th></tr>' +
+    ODB.map((o, i) => '<tr>' + POL.map(p => '<td><input data-o="' + i + '|' + p[0] + '" value="' + esc(o[p[0]] || '') + '" style="min-width:' + p[2] + 'px"></td>').join('') + '<td><button class="mal" data-ox="' + i + '">✕</button></td></tr>').join('') + '</table></div>' +
+    '<div class="row" style="margin-top:8px"><button class="pri" id="oNovy">+ Odberateľ</button><button id="oZoZak">Doplniť chýbajúcich zo zákaziek</button></div></div>';
+  $('detail').innerHTML = h;
+  if ($('oSpat')) $('oSpat').onclick = () => { pohlad = 'zakazka'; kresli(); };
+  $('detail').querySelectorAll('[data-o]').forEach(e => e.onchange = () => { const [i, k] = e.dataset.o.split('|'); ODB[+i][k] = k === 'splatnost' ? (e.value.trim() === '' ? '' : cislo(e.value)) : e.value.trim(); ulozOdb(); });
+  $('detail').querySelectorAll('[data-ox]').forEach(b => b.onclick = () => { if (!confirm('Zmazať odberateľa ' + (ODB[+b.dataset.ox].nazov || '') + '?')) return; ODB.splice(+b.dataset.ox, 1); ulozOdb(); kOdberatelia(); });
+  $('oNovy').onclick = () => { ODB.push({ nazov: '', splatnost: '' }); ulozOdb(); kOdberatelia(); };
+  $('oZoZak').onclick = () => { let n = 0; ZOZ.forEach(m => { const nz = (m.odberatel || '').trim(); if (nz && !ODB.some(o => (o.nazov || '').trim().toLowerCase() === nz.toLowerCase())) { ODB.push({ nazov: nz, splatnost: '' }); n++; } }); ulozOdb(); toast('Doplnených ' + n); kOdberatelia(); };
+}
+
+function kFaktura() {
+  const R = rozpocet('skut'), RP = rozpocet('proj'), V = Z.polozky.filter(p => p.vicepraca), S = R.riadky.map(r => r.g);
+  const F = Z.faktury || [], pl = platne(Z), uzKon = pl.some(f => f.druh === 'konecna');
+  let h = CEN.ukazka ? '<div class="banner">UKÁŽKOVÉ CENY – nie sú vaše. Prepíš ich v Cenníku.</div>' : '';
+  h += '<h2>Faktúry zákazky</h2>';
+  if (chybaOdb(Z)) h += '<div class="note" style="margin-top:0"><span class="tag nv">doplň</span> ' + chybaOdb(Z) + ' – <a href="#" id="fOdb">otvoriť Odberateľov</a></div>';
+  h += F.length ? '<div class="tab"><table><tr><th>Doklad</th><th>Dátum</th><th>Číslo (od účtovníčky)</th><th class="c">Bez DPH</th><th class="c">S DPH</th><th>Stav</th><th>Splatnosť</th><th>Uhradené dňa</th><th></th></tr>' +
+    F.map((f, i) => { const s = sucetDokladu(f), dd = dniDo(f.splatnost), po = f.stav === 'vystavená' && dd != null && dd < 0;
+      return '<tr' + (po ? ' class="chyba"' : f.stav === 'stornovaná' ? ' style="opacity:.5"' : '') + '><td>' + DRUH_F[f.druh] + (f.obdobie ? '<br><small>' + esc(f.obdobie) + '</small>' : '') + '</td><td>' + datSk(f.datum) + '</td><td><input data-f="' + i + '|cislo" value="' + esc(f.cislo) + '" style="width:110px"></td><td class="c">' + fmt(s.bez, 2) + '</td><td class="c">' + fmt(s.s, 2) + '</td>' +
+        '<td><select data-f="' + i + '|stav" style="min-width:150px">' + STAV_F.map(x => '<option' + (x === f.stav ? ' selected' : '') + '>' + x + '</option>').join('') + '</select>' + (po ? '<br><span class="tag zle">po splatnosti ' + sDni(-dd) + '</span>' : '') + '</td>' +
+        '<td><input type="date" data-f="' + i + '|splatnost" value="' + esc(f.splatnost) + '"></td><td><input type="date" data-f="' + i + '|uhradene" value="' + esc(f.uhradene) + '"></td>' +
+        '<td style="white-space:nowrap"><button class="mal" data-fa="pdf|' + i + '">PDF</button> <button class="mal" data-fa="csv|' + i + '">Excel</button> <button class="mal" data-fa="mail|' + i + '" title="E-mail účtovníčke">✉</button>' + (f.stav === 'návrh' ? ' <button class="mal" data-fa="del|' + i + '">✕</button>' : '') + '</td></tr>'; }).join('') + '</table></div>'
+    : '<div class="note" style="margin-top:0">Zatiaľ žiadna faktúra.</div>';
+  h += '<div class="row" style="margin-top:8px"><button data-nf="zalohova">+ Zálohová</button><button data-nf="ciastkova">+ Čiastková</button><button class="pri" data-nf="konecna"' + (uzKon ? ' disabled title="Konečná už je"' : '') + '>+ Konečná faktúra</button></div>';
+  h += '<div class="note">Faktúru aj e-faktúru (od 1. 1. 2027 cez Peppol) vystaví účtovníčka vo svojom programe. Velín jej pošle podklad – PDF a Excel s údajmi, ktoré e-faktúra potrebuje (IČO, DIČ, IČ DPH, položky, MJ, sadzba DPH). Číslo faktúry od nej prepíš sem a pri úhrade zadaj dátum.</div>';
+  h += '<h2 style="margin-top:16px">Skutočnosť zo zamerania (celá zákazka)</h2><div class="note" style="margin-top:0">Fakturované množstvo = skutočnosť zo zamerania (kde nie je zamerané, berie sa projekt), aj s víceprácami. Ceny a doplnky (presun hmôt, doprava, lešenie, zľava) sú tie isté ako v Ponuke. Podklad pre účtovníčku a e-faktúru.</div>';
+  h += S.length ? '<div class="suhrn"><div><span>Ponuka (projekt) bez DPH</span><b>' + fmt(RP.bez, 2) + '</b></div><div><span>Faktúra (skutočnosť) bez DPH</span><b>' + fmt(R.bez, 2) + '</b></div><div><span>Rozdiel</span><b style="color:' + (R.bez - RP.bez > 0.005 ? 'var(--ok)' : R.bez - RP.bez < -0.005 ? 'var(--zle)' : 'inherit') + '">' + (R.bez - RP.bez > 0 ? '+' : '') + fmt(R.bez - RP.bez, 2) + '</b></div></div>' + tabulkaRozpoctu(R, false) : '<div class="prazdne">Nič na fakturáciu.</div>';
+  if (V.length) h += '<h2 style="margin-top:12px">Z toho víceprace</h2><div class="tab"><table><tr><th>Položka</th><th>Popis</th><th class="c">Množstvo</th><th>MJ</th></tr>' + V.map(p => '<tr><td>' + esc(p.typ) + '</td><td>' + esc(p.popis) + '</td><td class="c">' + fmt(mnoz(p, 'skut'), 2) + '</td><td>' + esc(p.mj) + '</td></tr>').join('') + '</table></div>';
+  h += '<div class="row" style="margin-top:8px"><button id="fTlac">Súpis skutočnosti na tlač / PDF</button><button id="fCsv">Súpis skutočnosti (CSV)</button></div>';
+  $('obsah').innerHTML = h;
+  $('fTlac').onclick = () => tlacDoklad('faktura', R);
+  $('fCsv').onclick = () => csvRozpoctu('faktura', R);
+  if ($('fOdb')) $('fOdb').onclick = e => { e.preventDefault(); pohlad = 'odberatelia'; kresli(); };
+  $('obsah').querySelectorAll('[data-nf]').forEach(b => b.onclick = () => novyDoklad(b.dataset.nf));
+  $('obsah').querySelectorAll('[data-f]').forEach(e => e.onchange = () => { const [i, k] = e.dataset.f.split('|'), f = F[+i]; f[k] = e.value; if (k === 'uhradene' && e.value) f.stav = 'uhradená'; if (k === 'stav' && e.value === 'uhradená' && !f.uhradene) f.uhradene = isoDen(new Date()); uloz(); kFaktura(); });
+  $('obsah').querySelectorAll('[data-fa]').forEach(b => b.onclick = () => { const [a, i] = b.dataset.fa.split('|'), f = F[+i];
+    if (a === 'pdf') tlacFaktury(f); else if (a === 'csv') csvFaktury(f); else if (a === 'mail') mailUctovnicke(f);
+    else if (a === 'del' && confirm('Zmazať návrh faktúry?')) { F.splice(+i, 1); uloz(); kFaktura(); } });
+}
+function kNastavenia() {
+  const N = Z.nastavenia;
+  let h = '<h2>Armatúry</h2><label class="f"><span>Ako počítať armatúry v tejto zákazke</span><select id="nArm"><option value="ks"' + (N.armatury === 'ks' ? ' selected' : '') + '>kusy (puzdrá, boxy)</option><option value="m"' + (N.armatury === 'm' ? ' selected' : '') + '>prepočet na metre potrubia</option></select></label>';
+  h += '<div class="tab" style="max-width:420px"><table><tr><th>Armatúra</th><th class="c">metrov na 1 ks</th></tr>' + Object.keys(N.koef).map(k => '<tr><td>' + esc(k) + '</td><td class="c"><input class="n" data-koef="' + esc(k) + '" value="' + N.koef[k] + '"></td></tr>').join('') + '</table></div><div class="note">Koeficienty sú predvolené – <span class="tag nv">doplň vaše</span>.</div>';
+  h += '<h2 style="margin-top:12px">Materiál</h2>' +
+    '<label class="f"><span>Izolácia</span><select id="nIz">' + ['MV púzdro', 'MV rohož s pletivom', 'MV doska', 'Kaučuk trubica', 'Kaučuk doska'].map(x => '<option' + (x === N.izolacia ? ' selected' : '') + '>' + x + '</option>').join('') + '</select></label>' +
+    '<label class="f"><span>Odpad izolácie %</span><input type="number" data-n="odpadIzol" value="' + N.odpadIzol + '"></label>' +
+    '<label class="f"><span>Plech</span><select id="nPl">' + Object.keys(HUSTOTA).map(x => '<option' + (x === N.plech ? ' selected' : '') + '>' + x + '</option>').join('') + '</select></label>' +
+    '<label class="f"><span>Hrúbka plechu mm</span><input type="number" step="0.1" data-n="hrubkaPlechu" value="' + N.hrubkaPlechu + '"></label>' +
+    '<label class="f"><span>Odpad plechu %</span><input type="number" data-n="odpadPlech" value="' + N.odpadPlech + '"></label>' +
+    '<label class="f"><span>Nitov na m² plechu</span><input type="number" data-n="nityNaM2" value="' + N.nityNaM2 + '"></label>';
+  h += '<h2 style="margin-top:12px">Dodávatelia (bez vlastného skladu)</h2>' + [['plech', 'Plech'], ['mv', 'Minerálna vlna'], ['kaucuk', 'Kaučuk / flex']].map(([k, l]) => '<label class="f"><span>' + l + '</span><input data-dod="' + k + '" value="' + esc(N.dodavatelia[k]) + '"></label>').join('');
+  $('obsah').innerHTML = h;
+  $('nArm').onchange = e => { N.armatury = e.target.value; uloz(); };
+  $('nIz').onchange = e => { N.izolacia = e.target.value; uloz(); };
+  $('nPl').onchange = e => { N.plech = e.target.value; uloz(); };
+  $('obsah').querySelectorAll('[data-koef]').forEach(e => e.onchange = () => { N.koef[e.dataset.koef] = cislo(e.value); uloz(); });
+  $('obsah').querySelectorAll('[data-n]').forEach(e => e.onchange = () => { N[e.dataset.n] = cislo(e.value); uloz(); });
+  $('obsah').querySelectorAll('[data-dod]').forEach(e => e.onchange = () => { N.dodavatelia[e.dataset.dod] = e.value; uloz(); });
+}
+function csv(meno, rows) {
+  const t = '﻿' + rows.map(r => r.map(x => { const s = typeof x === 'number' ? String(Math.round(x * 100) / 100).replace('.', ',') : String(x == null ? '' : x); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(';')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/csv' })); a.download = (Z.nazov || 'zakazka').replace(/[^\w\-]+/g, '_') + '_' + meno + '.csv'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+async function zmazZakazku() {
+  if (!confirm('Zmazať zákazku „' + Z.nazov + '“? Dá sa vrátiť len zo zálohy.')) return;
+  ZOZ = ZOZ.filter(x => x.id !== Z.id); await ulozZoznam(); await DB.set('velin-zakazka:' + Z.id, null); Z = null; pohlad = 'dnes'; kresli();
+}
+
+/* ---------- ukážková zákazka (označená) ---------- */
+$('bUkazka').onclick = () => novaZakazka('UKÁŽKA – kotolňa (nie skutočná zákazka)', { odberatel: 'ukážkový odberateľ', miesto: 'ukážka', stav: 'Zameranie',
+  polozky: [
+    ['T1 prívod', 'Potrubie', 'Potrubie DN80 oceľ, izolácia 60 mm', 80, '', 60, 'm', 42.5], ['T1 prívod', 'Koleno', 'Koleno DN80 90°', 80, '', 60, 'ks', 8], ['T1 prívod', 'T-kus', 'T-kus DN80/50', 80, '', 60, 'ks', 2],
+    ['T1 prívod', 'Armatúra', 'Guľový ventil DN80', 80, '', 60, 'ks', 3, 'Ventil'], ['T1 prívod', 'Armatúra', 'Filter DN80', 80, '', 60, 'ks', 1, 'Filter'],
+    ['T2 spiatočka', 'Potrubie', 'Potrubie DN50, izolácia 50 mm', 50, '', 50, 'm', 36], ['T2 spiatočka', 'Koleno', 'Koleno DN50 90°', 50, '', 50, 'ks', 6], ['T2 spiatočka', 'Redukcia', 'Redukcia DN80/50', 80, '', 60, 'ks', 1]
+  ].map(r => novaPolozka(null, { trasa: r[0], typ: r[1], popis: r[2], dn: r[3], d: r[4] || DN_D[r[3]], t: r[5], mj: r[6], proj: r[7], druh: r[8] || '', zdroj: 'ukážka' })) });
+$('bNova').onclick = async () => { const n = prompt('Názov zákazky'); if (!n) return; await novaZakazka(n.trim()); if (DB.cloud && Z && !Z.appkaId) { try { Z.appkaId = await zalozVAppke(Z); await uloz(); kresli(); toast('Zákazka je aj v appke a v plánovači'); } catch (e) { toast('Do appky sa nepodarilo zapísať – prepoj ju ručne v Prehľade'); } } };
+$('bExport').onclick = async () => { const zak = {}; for (const m of ZOZ) zak[m.id] = await DB.get('velin-zakazka:' + m.id); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ verzia: 2, zoznam: ZOZ, zakazky: zak, cennik: CEN, odberatelia: ODB }, null, 1)], { type: 'application/json' })); a.download = 'velin_zaloha_' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 500); };
+$('fImport').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(async t => { try { const d = JSON.parse(t); if (!d.zoznam || !d.zakazky) throw new Error('nie je to záloha velína'); if (!confirm('Obnoviť ' + d.zoznam.length + ' zákaziek zo zálohy? Rovnaké zákazky sa prepíšu.')) return; for (const id of Object.keys(d.zakazky)) if (d.zakazky[id]) await DB.set('velin-zakazka:' + id, d.zakazky[id]); const ids = new Set(ZOZ.map(x => x.id)); d.zoznam.forEach(m => { if (!ids.has(m.id)) ZOZ.push(m); }); await ulozZoznam();
+ if (d.cennik) { CEN = d.cennik; await DB.set('velin-cennik', CEN); }
+ if (d.odberatelia) { d.odberatelia.forEach(o => { if (!ODB.some(x => (x.nazov || '').toLowerCase() === (o.nazov || '').toLowerCase())) ODB.push(o); }); await DB.set('velin-odberatelia', ODB); } kresliZoznam(); toast('Obnovené'); } catch (err) { toast('Záloha sa nedá otvoriť: ' + err.message); } }); };
+
+/* ---------- štart ---------- */
+async function start() {
+  $('rezim').textContent = DB.cloud ? 'CLOUD · izol-lm' : 'TENTO PREHLIADAČ';
+  await nacitajZoznam();
+  CEN = (await DB.get('velin-cennik')) || ukazkovyCennik();   // ukážkový sa uloží až po prvej úprave
+  ODB = (await DB.get('velin-odberatelia')) || [];
+  if (!CEN.dodavatelia) CEN.dodavatelia = DOD0();
+  if (DB.cloud) { try { appkaZakazky = (await DB.get('zakazky')) || []; } catch (e) { appkaZakazky = []; } try { appkaProjekty = (await DB.get('projekty')) || []; } catch (e) { appkaProjekty = []; } }
+  pohlad = location.hash === '#firma' ? 'dnes' : 'zoznam';
+  kresli();
+}
+/* prístup len pre Majiteľa, Majstra alebo toho, komu Majiteľ dal v appke povolenie „admin“ (ceny, faktúry, marže) */
+async function smieVelin(u) {
+  let W = []; try { W = (await DB.get('workers')) || []; } catch (e) { return false; }
+  const w = W.find(x => x.uid === u.uid); if (!w) return false;
+  window.__velinJa = w.name;
+  const v = w.role === 'Majiteľ' || w.role === 'Majster' || !!(w.permissions && w.permissions.admin); if (window.IZOLNAV_VEDENIE) IZOLNAV_VEDENIE(v); return v;
+}
+const zamkni = () => { document.querySelector('main > section').style.display = 'none'; document.querySelectorAll('header button, header label.btn').forEach(b => { b.style.display = 'none'; }); };
+if (DB.cloud) DB.auth.onAuthStateChanged(async u => { if (!u || !(await smieVelin(u))) zamkni(); if (u) { if (await smieVelin(u)) start(); else $('detail').innerHTML = '<div class="card prazdne">Velín je len pre vedenie firmy (Majiteľ, Majster alebo povolenie „admin“ v appke). Ak ho potrebuješ, povedz Matúšovi.</div>'; } else $('detail').innerHTML = '<div class="card prazdne">Nie si prihlásený. <a href="./">Prihlás sa v tímovej appke</a> a potom otvor velín znova.</div>'; });
+else start();
+$('bCennik').onclick = () => { if (!CEN) return; pohlad = 'cennik'; kresli(); };
+$('bDnes').onclick = () => { pohlad = 'dnes'; Z = null; kresli(); };
+$('bOdb').onclick = () => { pohlad = 'odberatelia'; kresli(); };
+window.__velin = { get Z() { return Z; }, get CEN() { return CEN; }, vykaz, material, rozpoznaj, rozpocet };
+})();
+</script>
+</body>
+</html>

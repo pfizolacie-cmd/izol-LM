@@ -7,7 +7,7 @@
 <!-- Appka na ploche telefónu (PWA). Cesty sú zámerne relatívne - na GitHub Pages
      beží stránka v podpriečinku, absolútne cesty by tam neplatili. -->
 <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#0a0e27">
+<meta name="theme-color" content="#1c2f3e">
 <link rel="icon" type="image/png" sizes="192x192" href="./ikony/icon-192.png">
 <link rel="apple-touch-icon" href="./ikony/apple-touch-icon.png">
 <!-- iPhone nepozná manifest, tieto tri riadky mu nahrádzajú, čo potrebuje -->
@@ -24,38 +24,36 @@
 
   :root{
     /* desktop paleta */
-    --bg:#0a0e27;
-    --bg-2:#0c1231;
-    --panel:rgba(20,33,61,.60);
-    --panel-2:rgba(20,33,61,.85);
-    --panel-solid:#111a38;
-    --line:rgba(0,212,255,.15);
-    --line-2:rgba(0,212,255,.30);
-    --ink:#f5f1ec;
-    --muted:#a8b5d1;
-    --steel:#00d4ff;
-    --steel-dk:#4ef3ff;
-    --ok:#00d98e;
-    --warn:#ffc107;
-    --danger:#ff5722;
+    --bg:#eef1f3;
+    --bg-2:#e6eaee;
+    --panel:#ffffff;
+    --panel-2:#ffffff;
+    --panel-solid:#ffffff;
+    --line:#d3dae0;
+    --line-2:#b6c3cd;
+    --ink:#1b2833;
+    --muted:#586774;
+    --steel:#2f5d7c;
+    --steel-dk:#24495f;
+    --ok:#2e7d4f;
+    --warn:#9a7400;
+    --danger:#b23a2e;
     --sidebar-w:250px;
     --radius:12px;
 
     /* staré názvy premenných - používajú sa v inline styloch v markupe, musia ostať */
-    --paper:#0a0e27;
-    --card:rgba(20,33,61,.60);
-    --primary-blue:#00d4ff;
-    --secondary-orange:#00d4ff;
+    --paper:#eef1f3;
+    --card:#ffffff;
+    --primary-blue:#2f5d7c;
+    --secondary-orange:#d9822b;
   }
 
   *{ box-sizing:border-box; }
   html,body{
     margin:0; padding:0; min-height:100%;
     background:
-      radial-gradient(900px 620px at 12% -8%, rgba(0,212,255,.10), transparent 60%),
-      radial-gradient(760px 560px at 100% 12%, rgba(0,120,255,.10), transparent 58%),
       var(--bg);
-    background-attachment:fixed;
+    
     color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     font-size:14px;
@@ -64,8 +62,8 @@
 
   ::-webkit-scrollbar{ width:10px; height:10px; }
   ::-webkit-scrollbar-track{ background:transparent; }
-  ::-webkit-scrollbar-thumb{ background:rgba(0,212,255,.18); border-radius:6px; border:2px solid transparent; background-clip:padding-box; }
-  ::-webkit-scrollbar-thumb:hover{ background:rgba(0,212,255,.38); background-clip:padding-box; }
+  ::-webkit-scrollbar-thumb{ background:rgba(47,93,124,.18); border-radius:6px; border:2px solid transparent; background-clip:padding-box; }
+  ::-webkit-scrollbar-thumb:hover{ background:rgba(47,93,124,.38); background-clip:padding-box; }
 
   /* ================= LOGIN ================= */
   #loginScreen{
@@ -73,11 +71,9 @@
     display:flex; flex-direction:column; align-items:center; justify-content:center;
     padding:40px 20px; overflow-y:auto;
     background:
-      radial-gradient(900px 620px at 12% -8%, rgba(0,212,255,.10), transparent 60%),
-      radial-gradient(760px 560px at 100% 12%, rgba(0,120,255,.10), transparent 58%),
       var(--bg);
   }
-  #loginScreen h1{ color:#fff; font-size:30px; margin:0 0 6px; letter-spacing:-.02em; }
+  #loginScreen h1{ color:var(--ink); font-size:30px; margin:0 0 6px; letter-spacing:-.02em; }
   #loginScreen .sub{ color:var(--muted); font-size:14px; margin-bottom:26px; }
   .login-card{
     width:100%; max-width:420px;
@@ -89,45 +85,45 @@
   .login-card label:first-child{ margin-top:0; }
   .login-card input, .login-card select{
     width:100%; padding:12px 13px; border-radius:9px; border:1px solid var(--line);
-    font-size:14px; background:rgba(10,14,39,.6); color:var(--ink);
+    font-size:14px; background:#ffffff; color:var(--ink);
   }
-  .login-card input:focus, .login-card select:focus{ outline:none; border-color:var(--steel); box-shadow:0 0 0 3px rgba(0,212,255,.12); }
+  .login-card input:focus, .login-card select:focus{ outline:none; border-color:var(--steel); box-shadow:0 0 0 3px rgba(47,93,124,.12); }
 
   /* ================= SIDEBAR ================= */
   .sidebar{
     position:fixed; left:0; top:0; width:var(--sidebar-w); height:100vh;
-    background:rgba(8,11,32,.94); backdrop-filter:blur(20px);
-    border-right:1px solid var(--line);
+    background:#1c2f3e; 
+    border-right:0;
     display:flex; flex-direction:column; padding:18px 12px 14px; gap:12px; z-index:1000;
   }
-  .sidebar-top{ display:flex; align-items:center; gap:11px; padding:2px 6px 12px; border-bottom:1px solid var(--line); }
+  .sidebar-top{ display:flex; align-items:center; gap:11px; padding:2px 6px 12px; border-bottom:1px solid #2f4a5e; }
   /* "IZOL" je o písmeno dlhšie než pôvodné "IZL" - písmo musí byť menšie. */
   .sidebar-logo{ font-size:13px !important; letter-spacing:-.02em; }
   .sidebar-logo{
     width:40px; height:40px; flex-shrink:0; border-radius:11px;
-    background:linear-gradient(135deg,var(--steel),#0a84ff);
+    background:#2f5d7c;
     display:flex; align-items:center; justify-content:center;
-    font-weight:800; color:#04122b; font-size:14px; letter-spacing:.5px;
+    font-weight:800; color:#fff; font-size:14px; letter-spacing:.5px;
   }
   .sidebar-brand{ line-height:1.3; min-width:0; }
   .sidebar-brand b{ display:block; font-size:13.5px; color:#fff; font-weight:700; }
-  .sidebar-brand span{ display:block; font-size:11px; color:var(--muted); }
+  .sidebar-brand span{ display:block; font-size:11px; color:#a9bccb; }
 
   .sidebar-icons{ display:flex; flex-direction:column; gap:2px; overflow-y:auto; flex:1; padding-right:2px; }
-  .sidebar-sep{ font-size:10px; letter-spacing:.9px; text-transform:uppercase; color:#5f7196; font-weight:700; padding:13px 10px 5px; }
+  .sidebar-sep{ font-size:10px; letter-spacing:.9px; text-transform:uppercase; color:#7f96a8; font-weight:700; padding:13px 10px 5px; }
   .sidebar-icon{
     display:flex; align-items:center; gap:11px;
     padding:9px 11px; border-radius:10px; cursor:pointer; user-select:none;
-    color:var(--muted); font-size:13.5px; font-weight:600;
+    color:#a9bccb; font-size:13.5px; font-weight:600;
     border:1px solid transparent; border-left:3px solid transparent;
     transition:background .16s, color .16s, border-color .16s;
   }
   .sidebar-icon .si-ic{ width:22px; text-align:center; font-size:15px; flex-shrink:0; }
-  .sidebar-icon:hover{ background:rgba(0,212,255,.08); color:var(--ink); }
-  .sidebar-icon.active{ background:rgba(0,212,255,.12); color:var(--steel); border-left-color:var(--steel); font-weight:700; }
+  .sidebar-icon:hover{ background:rgba(255,255,255,.08); color:#fff; }
+  .sidebar-icon.active{ background:rgba(255,255,255,.12); color:#fff; border-left-color:#fff; font-weight:700; }
   .sidebar-icon.hidden{ display:none; }
   .sidebar-icon.locked{ opacity:.35; }
-  .sidebar-bottom{ border-top:1px solid var(--line); padding-top:10px; }
+  .sidebar-bottom{ border-top:1px solid #2f4a5e; padding-top:10px; }
 
   /* ================= APP SHELL ================= */
   #app{ margin-left:var(--sidebar-w); min-height:100vh; display:flex; flex-direction:column; }
@@ -136,21 +132,21 @@
     position:sticky; top:0; z-index:30;
     display:flex; align-items:center; justify-content:space-between; gap:16px;
     padding:13px 28px;
-    background:rgba(8,11,32,.88); backdrop-filter:blur(18px);
+    background:#ffffff; 
     border-bottom:1px solid var(--line);
   }
   header .who{ display:flex; flex-direction:column; text-align:right; }
-  header .who .name{ font-size:14.5px; font-weight:700; color:#fff; }
+  header .who .name{ font-size:14.5px; font-weight:700; color:var(--ink); }
   header .who .role{ font-size:11.5px; color:var(--steel); font-weight:600; letter-spacing:.3px; }
   header .logout{
-    background:rgba(255,87,34,.12); border:1px solid rgba(255,87,34,.35); color:#ff8a65;
+    background:rgba(255,87,34,.12); border:1px solid rgba(255,87,34,.35); color:#b23a2e;
     padding:8px 14px; border-radius:9px; font-size:12.5px; font-weight:700; cursor:pointer;
     transition:background .16s; flex-shrink:0;
   }
   header .logout:hover{ background:rgba(255,87,34,.22); }
   header .pc-head-right{ display:flex; align-items:center; gap:16px; }
 
-  #pcTabTitle{ font-size:17px; font-weight:700; color:#fff; flex:1; min-width:0; }
+  #pcTabTitle{ font-size:17px; font-weight:700; color:var(--ink); flex:1; min-width:0; }
   #pcTabTitle small{ display:block; font-size:11.5px; font-weight:500; color:var(--muted); margin-top:2px; }
 
   /* ================= TABS / STRÁNKY ================= */
@@ -167,7 +163,7 @@
   .md-master{ padding:12px; position:sticky; top:80px; max-height:calc(100vh - 102px); overflow-y:auto; }
   .md-detail{ padding:18px 22px 24px; min-height:calc(100vh - 140px); }
   .md-master-title{
-    font-size:10.5px; letter-spacing:.7px; text-transform:uppercase; color:#6d7ea6;
+    font-size:10.5px; letter-spacing:.7px; text-transform:uppercase; color:#586774;
     font-weight:700; padding:4px 6px 10px;
   }
   .md-master-actions{ display:flex; flex-direction:column; gap:7px; padding:0 2px 12px; }
@@ -181,11 +177,11 @@
     color:var(--muted); font-size:13px; font-family:inherit;
     transition:background .15s, color .15s, border-color .15s;
   }
-  .md-item:hover{ background:rgba(0,212,255,.08); color:var(--ink); }
-  .md-item.active{ background:rgba(0,212,255,.12); border-left-color:var(--steel); color:var(--steel); font-weight:600; }
+  .md-item:hover{ background:rgba(47,93,124,.08); color:var(--ink); }
+  .md-item.active{ background:rgba(47,93,124,.12); border-left-color:var(--steel); color:var(--steel); font-weight:600; }
   .md-item .md-primary{ display:block; font-weight:600; color:var(--ink); margin-bottom:3px; font-size:13.5px; }
   .md-item.active .md-primary{ color:var(--steel); }
-  .md-item .md-meta{ display:block; font-size:11px; color:#7d8db4; line-height:1.4; }
+  .md-item .md-meta{ display:block; font-size:11px; color:#586774; line-height:1.4; }
 
   .pc-placeholder{
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
@@ -205,12 +201,12 @@
     display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
     padding-bottom:14px; margin-bottom:16px; border-bottom:1px solid var(--line);
   }
-  .detail-head h2{ margin:0; font-size:17px; color:#fff; font-weight:700; }
+  .detail-head h2{ margin:0; font-size:17px; color:var(--ink); font-weight:700; }
   .detail-head .dh-actions{ display:flex; gap:8px; flex-wrap:wrap; }
 
   .section-label{
     padding:16px 0 8px; font-size:10.5px; letter-spacing:.7px; text-transform:uppercase;
-    color:#6d7ea6; font-weight:700;
+    color:#586774; font-weight:700;
   }
   .md-detail > .section-label:first-child, .pc-panel > .section-label:first-child{ padding-top:0; }
   .empty{ padding:26px 4px; text-align:center; color:var(--muted); font-size:13.5px; }
@@ -220,24 +216,24 @@
   /* ================= TLAČIDLÁ ================= */
   button{ font-family:inherit; }
   .btn-save, .add-shift-btn, .trasa-new, .new-proj-btn, .new-car-btn, .btn-login{
-    background:var(--steel); border:none; border-radius:9px; color:#04122b;
+    background:var(--steel); border:none; border-radius:9px; color:#fff;
     font-weight:700; font-size:13.5px; padding:10px 16px; cursor:pointer;
     transition:background .16s, transform .1s, box-shadow .16s;
-    box-shadow:0 4px 14px rgba(0,212,255,.18);
+    box-shadow:0 4px 14px rgba(47,93,124,.18);
   }
   .btn-save:hover, .add-shift-btn:hover, .trasa-new:hover, .new-proj-btn:hover,
-  .new-car-btn:hover, .btn-login:hover{ background:var(--steel-dk); box-shadow:0 6px 20px rgba(0,212,255,.30); }
+  .new-car-btn:hover, .btn-login:hover{ background:var(--steel-dk); box-shadow:0 6px 20px rgba(47,93,124,.30); }
   .btn-save:active, .new-car-btn:active, .new-proj-btn:active{ transform:translateY(1px); }
   .new-proj-btn, .new-car-btn{ width:100%; margin:0 0 10px; display:block; }
   .btn-login{ width:100%; padding:13px; font-size:15px; margin-top:20px; }
 
   .btn-cancel, .btn-export, .paint-btn{
-    background:rgba(0,212,255,.06); border:1px solid var(--line); border-radius:9px;
+    background:rgba(47,93,124,.06); border:1px solid var(--line); border-radius:9px;
     color:var(--ink); font-weight:600; font-size:13.5px; padding:10px 16px; cursor:pointer;
     transition:background .16s, border-color .16s;
   }
-  .btn-cancel:hover, .btn-export:hover, .paint-btn:hover{ background:rgba(0,212,255,.14); border-color:var(--line-2); }
-  .paint-btn.active{ background:var(--steel); color:#04122b; border-color:var(--steel); font-weight:700; }
+  .btn-cancel:hover, .btn-export:hover, .paint-btn:hover{ background:rgba(47,93,124,.14); border-color:var(--line-2); }
+  .paint-btn.active{ background:var(--steel); color:#fff; border-color:var(--steel); font-weight:700; }
   .btn-export{ flex:1; }
   .footer-actions{ padding:14px 0 0; display:flex; gap:10px; flex-wrap:wrap; }
   .footer-actions .btn-export{ min-width:220px; }
@@ -247,7 +243,7 @@
   #shiftDelete, #carDelete, #machineDelete, #stdValDelete, #extDelete, #ctxClear,
   #cardDeleteWorker, #clearTestDataBtn, #asistentCancelBtn{
     background:rgba(255,87,34,.12) !important; border:1px solid rgba(255,87,34,.35) !important;
-    color:#ff8a65 !important;
+    color:#b23a2e !important;
   }
 
   /* ================= FORMULÁRE ================= */
@@ -260,12 +256,12 @@
   .field input, .field select, .field textarea,
   input, select, textarea{
     width:100%; padding:10px 12px; border-radius:9px; border:1px solid var(--line);
-    font-size:13.5px; background:rgba(10,14,39,.55); color:var(--ink); font-family:inherit;
+    font-size:13.5px; background:#ffffff; color:var(--ink); font-family:inherit;
   }
-  input:focus, select:focus, textarea:focus{ outline:none; border-color:var(--steel); box-shadow:0 0 0 3px rgba(0,212,255,.12); }
-  input::placeholder, textarea::placeholder{ color:#6d7ea6; }
+  input:focus, select:focus, textarea:focus{ outline:none; border-color:var(--steel); box-shadow:0 0 0 3px rgba(47,93,124,.12); }
+  input::placeholder, textarea::placeholder{ color:#586774; }
   .field textarea, textarea{ resize:vertical; min-height:44px; }
-  select option{ background:#111a38; color:var(--ink); }
+  select option{ background:#ffffff; color:var(--ink); }
   input[type="checkbox"]{ width:auto; }
   .row2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
 
@@ -274,16 +270,16 @@
   .yn-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px; }
   .role-opt, .level-opt, .yn-opt{
     padding:9px 8px; border-radius:9px; border:1px solid var(--line);
-    background:rgba(0,212,255,.05); color:var(--ink);
+    background:rgba(47,93,124,.05); color:var(--ink);
     font-size:12.5px; font-weight:600; text-align:center; cursor:pointer; user-select:none;
     transition:background .15s, border-color .15s;
   }
-  .role-opt:hover, .level-opt:hover, .yn-opt:hover{ background:rgba(0,212,255,.12); border-color:var(--line-2); }
-  .role-opt.sel, .level-opt.sel, .yn-opt.sel{ background:var(--steel); color:#04122b; border-color:var(--steel); font-weight:700; }
+  .role-opt:hover, .level-opt:hover, .yn-opt:hover{ background:rgba(47,93,124,.12); border-color:var(--line-2); }
+  .role-opt.sel, .level-opt.sel, .yn-opt.sel{ background:var(--steel); color:#fff; border-color:var(--steel); font-weight:700; }
 
   .quiz-section{ margin-top:18px; padding-top:16px; border-top:1px solid var(--line); }
   .quiz-section .qh{ font-size:12.5px; font-weight:700; color:var(--steel-dk); margin-bottom:6px; }
-  .perm-group{ background:rgba(10,14,39,.45); border:1px solid var(--line); border-radius:10px; padding:10px 13px; margin-bottom:9px; }
+  .perm-group{ background:#ffffff; border:1px solid var(--line); border-radius:10px; padding:10px 13px; margin-bottom:9px; }
   .perm-label{ font-weight:700; font-size:12px; color:var(--muted); margin-bottom:5px; }
   .perm-item{ display:flex; align-items:center; gap:9px; padding:4px 0; }
   .perm-item label{ font-size:13px; font-weight:600; color:var(--ink); margin:0; }
@@ -296,22 +292,22 @@
   .photo-add{
     width:76px; height:76px; border-radius:9px; border:1.5px dashed var(--line-2);
     display:flex; align-items:center; justify-content:center; font-size:26px;
-    color:var(--steel); background:rgba(0,212,255,.05); cursor:pointer;
+    color:var(--steel); background:rgba(47,93,124,.05); cursor:pointer;
   }
-  .photo-add:hover{ background:rgba(0,212,255,.12); }
+  .photo-add:hover{ background:rgba(47,93,124,.12); }
 
   /* ================= KALENDÁR ================= */
   .cal-toolbar{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }
   .cal-toolbar select{ flex:1; font-weight:600; color:var(--steel-dk); }
   .month-nav{ display:flex; align-items:center; justify-content:center; gap:18px; margin-bottom:14px; }
   .month-nav button{
-    background:rgba(0,212,255,.07); border:1px solid var(--line); border-radius:8px;
+    background:rgba(47,93,124,.07); border:1px solid var(--line); border-radius:8px;
     font-size:17px; color:var(--steel); padding:2px 14px; cursor:pointer; line-height:1.8;
   }
-  .month-nav button:hover{ background:rgba(0,212,255,.16); }
-  .month-nav .label{ font-weight:800; font-size:16px; color:#fff; letter-spacing:.5px; min-width:210px; text-align:center; }
+  .month-nav button:hover{ background:rgba(47,93,124,.16); }
+  .month-nav .label{ font-weight:800; font-size:16px; color:var(--ink); letter-spacing:.5px; min-width:210px; text-align:center; }
   .paint-hint{
-    margin:0 0 12px; padding:10px 13px; background:rgba(0,212,255,.08);
+    margin:0 0 12px; padding:10px 13px; background:rgba(47,93,124,.08);
     border:1px solid var(--line-2); border-radius:9px; font-size:12.5px; color:var(--steel-dk);
     font-weight:600; display:none;
   }
@@ -320,19 +316,19 @@
      prázdne dni sa stlačia a hlavička PO–NE prestane sedieť nad dňami. */
   .cal-grid{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; }
   #calDow{ margin-bottom:6px; }
-  .cal-dow{ text-align:center; font-size:11px; font-weight:700; color:#6d7ea6; padding:4px 0; letter-spacing:.6px; }
+  .cal-dow{ text-align:center; font-size:11px; font-weight:700; color:#586774; padding:4px 0; letter-spacing:.6px; }
   .cal-day{
-    background:rgba(10,14,39,.5); border:1px solid var(--line); border-radius:9px;
+    background:#ffffff; border:1px solid var(--line); border-radius:9px;
     min-height:100px; padding:7px; display:flex; flex-direction:column; gap:4px;
     cursor:pointer; transition:border-color .15s, background .15s;
     /* Dlhý názov sviatku inak vytečie cez susedné dni. */
     overflow:hidden;
   }
-  .cal-day:hover{ background:rgba(0,212,255,.07); border-color:var(--line-2); }
+  .cal-day:hover{ background:rgba(47,93,124,.07); border-color:var(--line-2); }
   .cal-day.other-month{ opacity:.35; }
   .cal-day .dnum{ font-size:12px; font-weight:700; color:var(--muted); text-align:right; }
   .cal-day .label{
-    font-size:11px; line-height:1.3; background:rgba(0,212,255,.14); color:var(--steel-dk);
+    font-size:11px; line-height:1.3; background:rgba(47,93,124,.14); color:var(--steel-dk);
     border-radius:5px; padding:3px 5px; font-weight:600; overflow:hidden;
     display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical;
   }
@@ -344,17 +340,17 @@
     flex:1 1 auto; background:var(--card); border:1px solid var(--line); color:var(--muted);
     border-radius:9px; padding:9px 10px; font-size:12px; font-weight:700; cursor:pointer;
   }
-  .zak-filter button.active{ background:var(--steel); border-color:var(--steel); color:#04220f; }
+  .zak-filter button.active{ background:var(--steel); border-color:var(--steel); color:#fff; }
   .zakazka-karta{
-    background:rgba(10,14,39,.5); border:1px solid var(--line); border-radius:11px;
+    background:#ffffff; border:1px solid var(--line); border-radius:11px;
     padding:13px 15px; margin:0 16px 9px; cursor:pointer;
     transition:border-color .15s, background .15s;
   }
-  .zakazka-karta:hover{ border-color:var(--line-2); background:rgba(0,212,255,.06); }
-  .zakazka-karta.pc-active{ border-color:var(--steel); background:rgba(0,212,255,.10); }
+  .zakazka-karta:hover{ border-color:var(--line-2); background:rgba(47,93,124,.06); }
+  .zakazka-karta.pc-active{ border-color:var(--steel); background:rgba(47,93,124,.10); }
   .zakazka-karta.dokoncena{ opacity:.55; }
   .zk-hlava{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
-  .zk-nazov{ font-size:15px; font-weight:800; color:#fff; }
+  .zk-nazov{ font-size:15px; font-weight:800; color:var(--ink); }
   .zk-stav{
     font-size:10px; font-weight:800; letter-spacing:.04em; padding:3px 8px; border-radius:20px;
     background:rgba(0,217,142,.12); color:var(--ok); border:1px solid rgba(0,217,142,.35); white-space:nowrap;
@@ -365,41 +361,41 @@
   .zk-riadok b{ color:var(--ink); font-weight:700; }
   .zk-tel{
     display:inline-flex; align-items:center; gap:5px; margin-top:7px;
-    background:rgba(0,212,255,.10); border:1px solid var(--line); color:var(--steel-dk);
+    background:rgba(47,93,124,.10); border:1px solid var(--line); color:var(--steel-dk);
     border-radius:8px; padding:6px 11px; font-size:12.5px; font-weight:700; text-decoration:none;
   }
   /* Súhrn odpracovaného - podklad pri reklamácii, preto je vidieť aj v archíve. */
   .zak-suhrn{
     margin-top:14px; padding:11px 14px; border-radius:10px;
-    background:rgba(0,212,255,.06); border:1px solid var(--line); font-size:12.5px; line-height:1.6; color:var(--muted);
+    background:rgba(47,93,124,.06); border:1px solid var(--line); font-size:12.5px; line-height:1.6; color:var(--muted);
   }
   .zak-suhrn b{ color:var(--ink); }
   .zak-suhrn .zs-nadpis{ font-size:11px; font-weight:800; letter-spacing:.05em; color:var(--steel-dk); margin-bottom:5px; }
 
   .zak-ludia{ display:flex; flex-wrap:wrap; gap:5px; }
   .zak-ludia .zl-chip{
-    display:inline-flex; align-items:center; gap:6px; background:rgba(0,212,255,.10);
+    display:inline-flex; align-items:center; gap:6px; background:rgba(47,93,124,.10);
     border:1px solid var(--line); border-radius:20px; padding:5px 10px; font-size:12px; color:var(--ink);
   }
-  .zak-ludia .zl-chip button{ background:none; border:none; color:#ff8a65; cursor:pointer; font-size:14px; padding:0 2px; }
+  .zak-ludia .zl-chip button{ background:none; border:none; color:#b23a2e; cursor:pointer; font-size:14px; padding:0 2px; }
   .zak-ludia .zl-prazdne{ font-size:12px; color:var(--muted); }
   .o-kontakt{
     border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:8px;
-    background:rgba(10,14,39,.4);
+    background:#ffffff;
   }
   .o-kontakt .ok-hlava{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; }
-  .o-kontakt .ok-zmaz{ background:none; border:none; color:#ff8a65; cursor:pointer; font-size:15px; }
+  .o-kontakt .ok-zmaz{ background:none; border:none; color:#b23a2e; cursor:pointer; font-size:15px; }
 
   /* ================= TÍM ================= */
   .worker-list{ display:flex; flex-direction:column; gap:8px; }
   .worker-row{
-    background:rgba(10,14,39,.5); border:1px solid var(--line); border-radius:10px;
+    background:#ffffff; border:1px solid var(--line); border-radius:10px;
     padding:12px 14px; display:flex; justify-content:space-between; align-items:center; gap:12px;
     cursor:pointer; transition:border-color .15s, background .15s;
   }
-  .worker-row:hover{ background:rgba(0,212,255,.07); border-color:var(--line-2); }
-  .worker-row.pc-active{ border-color:var(--steel); background:rgba(0,212,255,.11); }
-  .worker-row .n{ font-weight:700; font-size:15px; color:#fff; }
+  .worker-row:hover{ background:rgba(47,93,124,.07); border-color:var(--line-2); }
+  .worker-row.pc-active{ border-color:var(--steel); background:rgba(47,93,124,.11); }
+  .worker-row .n{ font-weight:700; font-size:15px; color:var(--ink); }
   .worker-row .r{ font-size:11.5px; color:var(--muted); letter-spacing:.3px; }
   .worker-row .rn{ display:flex; flex-direction:column; align-items:flex-end; gap:6px; text-align:right; }
   .worker-row .status{ font-size:11.5px; color:var(--ok); font-weight:700; margin-top:3px; }
@@ -413,15 +409,15 @@
     font-size:19px; text-decoration:none;
   }
   .live-dot{ display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--ok); margin-right:5px; }
-  .where-box{ background:rgba(10,14,39,.5); border:1px solid var(--line); border-radius:10px; padding:14px; margin-bottom:14px; }
+  .where-box{ background:#ffffff; border:1px solid var(--line); border-radius:10px; padding:14px; margin-bottom:14px; }
   .where-box .lbl{ font-size:12px; font-weight:600; color:var(--muted); margin-bottom:10px; }
   .where-chips{ display:flex; flex-wrap:wrap; gap:7px; }
   .where-chip{
     padding:7px 13px; border-radius:20px; border:1px solid var(--line-2);
-    background:rgba(0,212,255,.06); color:var(--steel-dk); font-size:12.5px; font-weight:600; cursor:pointer;
+    background:rgba(47,93,124,.06); color:var(--steel-dk); font-size:12.5px; font-weight:600; cursor:pointer;
   }
-  .where-chip:hover{ background:rgba(0,212,255,.14); }
-  .where-chip.sel{ background:var(--steel); color:#04122b; border-color:var(--steel); font-weight:700; }
+  .where-chip:hover{ background:rgba(47,93,124,.14); }
+  .where-chip.sel{ background:var(--steel); color:#fff; border-color:var(--steel); font-weight:700; }
   .where-chip.other{ border-style:dashed; }
   .my-status{ margin-top:10px; font-size:12.5px; color:var(--ok); font-weight:700; display:none; }
   .my-status.show{ display:block; }
@@ -429,94 +425,94 @@
   /* ================= ZAMERANIE ================= */
   .proj-list{ display:flex; flex-direction:column; gap:6px; }
   .proj-card{
-    background:rgba(10,14,39,.5); border:1px solid var(--line); border-left:3px solid var(--steel);
+    background:#ffffff; border:1px solid var(--line); border-left:3px solid var(--steel);
     border-radius:10px; padding:12px 14px; text-align:left; width:100%; cursor:pointer;
     color:var(--ink); font-family:inherit; transition:background .15s, border-color .15s;
   }
-  .proj-card:hover{ background:rgba(0,212,255,.09); }
-  .proj-card.pc-active{ background:rgba(0,212,255,.14); border-color:var(--steel); }
-  .proj-card .pname{ font-weight:700; font-size:14px; color:#fff; }
+  .proj-card:hover{ background:rgba(47,93,124,.09); }
+  .proj-card.pc-active{ background:rgba(47,93,124,.14); border-color:var(--steel); }
+  .proj-card .pname{ font-weight:700; font-size:14px; color:var(--ink); }
   .proj-card .pmeta{ font-size:11.5px; color:var(--muted); margin-top:4px; }
   .proj-header{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }
-  .proj-header .pname{ font-weight:800; font-size:18px; color:#fff; }
+  .proj-header .pname{ font-weight:800; font-size:18px; color:var(--ink); }
   .trasa-bar{ display:flex; gap:9px; align-items:center; margin-bottom:12px; flex-wrap:wrap; }
   .trasa-select{ flex:1; min-width:200px; font-weight:600; color:var(--steel-dk); }
   .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:10px; margin-bottom:6px; }
   .item-btn{
-    background:rgba(10,14,39,.5); border:1px solid var(--line); border-left:3px solid var(--steel);
+    background:#ffffff; border:1px solid var(--line); border-left:3px solid var(--steel);
     border-radius:10px; padding:13px; text-align:left; font-size:13.5px; font-weight:600;
     color:var(--ink); display:flex; flex-direction:column; gap:6px; cursor:pointer;
     transition:background .15s, border-color .15s, transform .1s;
   }
-  .item-btn:hover{ background:rgba(0,212,255,.10); border-color:var(--line-2); border-left-color:var(--steel-dk); }
+  .item-btn:hover{ background:rgba(47,93,124,.10); border-color:var(--line-2); border-left-color:var(--steel-dk); }
   .item-btn:active{ transform:translateY(1px); }
   .item-btn .count{
     font-size:11.5px; font-weight:700; color:var(--steel-dk);
-    background:rgba(0,212,255,.14); display:inline-block; padding:2px 9px; border-radius:20px; width:fit-content;
+    background:rgba(47,93,124,.14); display:inline-block; padding:2px 9px; border-radius:20px; width:fit-content;
   }
   .item-icon{ width:26px; height:26px; }
   .item-icon svg{ width:100%; height:100%; stroke:var(--steel); stroke-width:2; fill:var(--steel); stroke-linecap:round; stroke-linejoin:round; }
   .item-icon svg path[fill="none"], .item-icon svg line, .item-icon svg circle[fill="none"], .item-icon svg rect{ fill:none; }
   .entries{ display:flex; flex-direction:column; gap:9px; }
   .entry{
-    background:rgba(10,14,39,.5); border:1px solid var(--line); border-radius:10px;
+    background:#ffffff; border:1px solid var(--line); border-radius:10px;
     padding:12px 14px; display:flex; gap:12px; align-items:flex-start;
   }
   .entry:hover{ border-color:var(--line-2); }
   .entry-thumb{ width:58px; height:58px; border-radius:8px; object-fit:cover; flex-shrink:0; border:1px solid var(--line); }
   .entry-body{ flex:1; min-width:0; }
-  .entry-title{ font-weight:700; font-size:14px; color:#fff; }
+  .entry-title{ font-weight:700; font-size:14px; color:var(--ink); }
   .entry-details{ font-size:12px; color:var(--muted); margin-top:4px; line-height:1.55; }
-  .entry-del{ background:none; border:none; color:#ff8a65; font-size:17px; padding:2px 6px; cursor:pointer; align-self:flex-start; }
+  .entry-del{ background:none; border:none; color:#b23a2e; font-size:17px; padding:2px 6px; cursor:pointer; align-self:flex-start; }
   .sketch-hit{ cursor:pointer; }
 
   /* ================= MATERIÁL / SKLAD ================= */
   .mat-subnav{ display:flex; gap:7px; flex-wrap:wrap; margin-bottom:16px; }
   .mat-subtab, .sklad-cat-tab{
     padding:8px 15px; border-radius:20px; border:1px solid var(--line);
-    background:rgba(0,212,255,.05); font-size:12.5px; font-weight:600; color:var(--muted);
+    background:rgba(47,93,124,.05); font-size:12.5px; font-weight:600; color:var(--muted);
     cursor:pointer; transition:background .15s, color .15s;
   }
-  .mat-subtab:hover, .sklad-cat-tab:hover{ background:rgba(0,212,255,.13); color:var(--ink); }
-  .mat-subtab.active, .sklad-cat-tab.active{ background:var(--steel); color:#04122b; border-color:var(--steel); font-weight:700; }
+  .mat-subtab:hover, .sklad-cat-tab:hover{ background:rgba(47,93,124,.13); color:var(--ink); }
+  .mat-subtab.active, .sklad-cat-tab.active{ background:var(--steel); color:#fff; border-color:var(--steel); font-weight:700; }
   /* v Sklade sú kategórie master-zoznam (zvislo) */
   .md-master .mat-subnav{ flex-direction:column; gap:2px; margin-bottom:0; }
   .md-master .sklad-cat-tab{
     border-radius:9px; text-align:left; background:transparent;
     border:1px solid transparent; border-left:3px solid transparent;
   }
-  .md-master .sklad-cat-tab:hover{ background:rgba(0,212,255,.08); }
+  .md-master .sklad-cat-tab:hover{ background:rgba(47,93,124,.08); }
   .md-master .sklad-cat-tab.active{
-    background:rgba(0,212,255,.12); color:var(--steel);
+    background:rgba(47,93,124,.12); color:var(--steel);
     border-color:transparent; border-left:3px solid var(--steel);
   }
 
   .msub{ padding:0; }
   .mat-row{
-    background:rgba(10,14,39,.5); border:1px solid var(--line); border-left:3px solid var(--steel);
+    background:#ffffff; border:1px solid var(--line); border-left:3px solid var(--steel);
     border-radius:10px; padding:11px 14px; margin-bottom:8px;
     display:flex; justify-content:space-between; gap:12px; align-items:flex-start;
   }
-  .mat-row .mr-title{ font-weight:700; font-size:13.5px; color:#fff; }
+  .mat-row .mr-title{ font-weight:700; font-size:13.5px; color:var(--ink); }
   .mat-row .mr-meta{ color:var(--muted); font-size:12px; margin-top:3px; }
-  .mat-row .mr-del{ background:none; border:none; color:#ff8a65; font-size:15px; flex-shrink:0; cursor:pointer; }
+  .mat-row .mr-del{ background:none; border:none; color:#b23a2e; font-size:15px; flex-shrink:0; cursor:pointer; }
   /* Súhrn trasy nad zoznamom položiek */
   /* Číselná skratka na dlaždici položky */
   .item-btn{ position:relative; }
   .item-btn .skratka{
     position:absolute; top:5px; left:6px; font-size:10px; font-weight:800;
-    color:var(--muted); background:rgba(0,212,255,.10); border:1px solid var(--line);
+    color:var(--muted); background:rgba(47,93,124,.10); border:1px solid var(--line);
     border-radius:4px; padding:0 4px; line-height:15px; min-width:15px; text-align:center;
   }
 
   /* Zlučovanie názvov zákaziek */
   .zluc-skupina{
     border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:10px;
-    background:rgba(0,212,255,.04);
+    background:rgba(47,93,124,.04);
   }
   .zluc-skupina .zs-varianty{ font-size:12px; color:var(--muted); margin-bottom:8px; line-height:1.6; }
   .zluc-skupina .zs-varianty code{
-    background:rgba(0,212,255,.10); border:1px solid var(--line); border-radius:5px;
+    background:rgba(47,93,124,.10); border:1px solid var(--line); border-radius:5px;
     padding:1px 6px; color:var(--ink); font-size:11.5px;
   }
   .zluc-skupina select{ width:100%; }
@@ -528,7 +524,7 @@
   .zak-suhrn b{ color:var(--steel-dk); }
   .zak-clovek{
     display:flex; align-items:center; gap:9px; padding:5px 0;
-    border-bottom:1px solid rgba(0,212,255,.07); font-size:12.5px;
+    border-bottom:1px solid rgba(47,93,124,.07); font-size:12.5px;
   }
   .zak-clovek:last-child{ border-bottom:none; }
   .zak-clovek .zc-meno{ flex:1; color:var(--ink); }
@@ -539,7 +535,7 @@
     display:flex; align-items:center; justify-content:center;
     background:rgba(255,255,255,.04); color:#4a5878;
   }
-  .zc-dni span.je{ background:var(--steel); color:#04220f; }
+  .zc-dni span.je{ background:var(--steel); color:#fff; }
   /* Deň aj meno sú v Rozpise ovládacie prvky, nie popisky. */
   .zc-dni span{ cursor:pointer; transition:outline-color .12s; outline:1px solid transparent; }
   .zc-dni span:hover{ outline-color:var(--steel); }
@@ -548,22 +544,22 @@
   .zak-akcie{ display:flex; gap:6px; margin-top:9px; flex-wrap:wrap; }
   .zak-akcie > button{ flex:1 1 140px; margin-top:0; }
   .zak-upravit{
-    background:rgba(0,212,255,.07); border:1px dashed var(--line-2); color:var(--steel);
+    background:rgba(47,93,124,.07); border:1px dashed var(--line-2); color:var(--steel);
     border-radius:9px; padding:9px 12px; font-size:12px; font-weight:700; cursor:pointer;
   }
-  .zak-upravit:hover{ background:rgba(0,212,255,.15); color:var(--steel-dk); }
-  #rozpisZmazatBtn{ color:#ff8a65 !important; border-color:rgba(255,87,34,.35) !important; }
+  .zak-upravit:hover{ background:rgba(47,93,124,.15); color:var(--steel-dk); }
+  #rozpisZmazatBtn{ color:#b23a2e !important; border-color:rgba(255,87,34,.35) !important; }
   .zak-pridaj{
-    margin-top:9px; width:100%; background:rgba(0,212,255,.07); border:1px dashed var(--line-2);
+    margin-top:9px; width:100%; background:rgba(47,93,124,.07); border:1px dashed var(--line-2);
     color:var(--steel); border-radius:9px; padding:9px 12px; font-size:12px; font-weight:700; cursor:pointer;
   }
-  .zak-pridaj:hover{ background:rgba(0,212,255,.15); color:var(--steel-dk); }
+  .zak-pridaj:hover{ background:rgba(47,93,124,.15); color:var(--steel-dk); }
   .rozpis-nastroje{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
   .rozpis-nastroje button{
     background:var(--card); border:1px solid var(--line); color:var(--steel);
     border-radius:9px; padding:9px 13px; font-size:12.5px; font-weight:700; cursor:pointer;
   }
-  .rozpis-nastroje button:hover{ color:#fff; border-color:var(--line-2); }
+  .rozpis-nastroje button:hover{ color:var(--ink); border-color:var(--line-2); }
 
   /* Upozornenie na variant názvu zákazky */
   .nazov-variant{
@@ -571,7 +567,7 @@
     background:rgba(255,193,7,.10); border:1px solid rgba(255,193,7,.35); color:var(--warn);
   }
   .nazov-variant button{
-    display:block; margin-top:7px; background:var(--warn); border:none; color:#2a1a00;
+    display:block; margin-top:7px; background:var(--warn); border:none; color:var(--ink);
     border-radius:7px; padding:6px 12px; font-size:12px; font-weight:800; cursor:pointer;
   }
   /* Autá v rozpise */
@@ -580,34 +576,34 @@
     background:var(--card); border:1px solid var(--line); color:var(--steel);
     border-radius:8px; padding:0 10px; height:34px; cursor:pointer; font-size:12.5px; white-space:nowrap;
   }
-  .auto-field .auto-pridaj:hover{ color:#fff; border-color:var(--line-2); }
+  .auto-field .auto-pridaj:hover{ color:var(--ink); border-color:var(--line-2); }
   .auto-kolizia{
-    margin-top:6px; font-size:11.5px; color:#ff8a65; line-height:1.45;
+    margin-top:6px; font-size:11.5px; color:#b23a2e; line-height:1.45;
   }
 
   /* Hromadné označovanie v tímovej mriežke */
-  .tim-bunka.oznacena{ outline:2px solid var(--steel); outline-offset:-2px; background:rgba(0,212,255,.28); color:#fff; }
+  .tim-bunka.oznacena{ outline:2px solid var(--steel); outline-offset:-2px; background:rgba(47,93,124,.28); color:var(--ink); }
   .tim-lista{
     display:flex; align-items:center; gap:10px; flex-wrap:wrap;
     padding:10px 13px; margin-bottom:10px; border-radius:10px;
-    background:rgba(0,212,255,.10); border:1px solid var(--steel);
+    background:rgba(47,93,124,.10); border:1px solid var(--steel);
   }
   .tim-lista .tl-text{ font-size:12.5px; color:var(--ink); font-weight:600; }
   .tim-lista button{
-    background:var(--steel); border:none; color:#04220f; border-radius:8px;
+    background:var(--steel); border:none; color:#fff; border-radius:8px;
     padding:7px 13px; font-size:12.5px; font-weight:800; cursor:pointer;
   }
   .tim-lista button.zrus{ background:var(--card); color:var(--muted); border:1px solid var(--line); }
-  .tim-lista button.zmaz{ background:#3a1410; color:#ffb59f; border:1px solid var(--danger); }
+  .tim-lista button.zmaz{ background:#fdecea; color:#b23a2e; border:1px solid var(--danger); }
   table.tim-mriezka.oznacuje{ user-select:none; }
 
   /* Sviatky a neprítomnosti */
-  table.tim-mriezka th.sviatok{ color:#ff8a65; }
+  table.tim-mriezka th.sviatok{ color:#b23a2e; }
   table.tim-mriezka th.sviatok small{ display:block; font-size:9px; font-weight:600; opacity:.85; }
   .tim-bunka.sviatok{ background:rgba(255,87,34,.07); }
   .tim-bunka.neprit{ background:rgba(255,193,7,.16); color:var(--warn); font-weight:700; }
   .cal-day.sviatok{ box-shadow: inset 0 0 0 1px rgba(255,87,34,.35); }
-  .cal-day .sviatok-nazov{ font-size:9px; color:#ff8a65; line-height:1.2; margin-top:2px; }
+  .cal-day .sviatok-nazov{ font-size:9px; color:#b23a2e; line-height:1.2; margin-top:2px; }
   .typ-dna-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
 
   /* V tímovom pohľade nechceme ľavý zoznam - mriežka potrebuje celú šírku. */
@@ -620,13 +616,13 @@
     flex:1; background:var(--card); border:1px solid var(--line); color:var(--muted);
     border-radius:9px; padding:9px 12px; font-size:12.5px; font-weight:700; cursor:pointer;
   }
-  .tim-prepinac button.active{ background:var(--steel); border-color:var(--steel); color:#04220f; }
+  .tim-prepinac button.active{ background:var(--steel); border-color:var(--steel); color:#fff; }
 
   .tim-nezaradeni{
     padding:10px 13px; margin-bottom:12px; border-radius:9px; font-size:12.5px; line-height:1.5;
     background:rgba(255,193,7,.09); border:1px solid rgba(255,193,7,.32); color:var(--warn);
   }
-  .tim-nezaradeni b{ color:#fff; }
+  .tim-nezaradeni b{ color:var(--ink); }
   .tim-nezaradeni.vsetci{ background:rgba(0,217,142,.08); border-color:var(--ok); color:var(--ok); }
 
   .tim-obal{ overflow-x:auto; }
@@ -637,24 +633,24 @@
     border-bottom:1px solid var(--line-2); white-space:nowrap;
   }
   table.tim-mriezka th.meno{ text-align:left; left:0; z-index:3; min-width:150px; }
-  table.tim-mriezka th.vikend{ color:#6d7ea6; }
+  table.tim-mriezka th.vikend{ color:#586774; }
   table.tim-mriezka th.dnes{ color:var(--steel-dk); }
-  table.tim-mriezka td{ padding:0; border-bottom:1px solid rgba(0,212,255,.07); }
+  table.tim-mriezka td{ padding:0; border-bottom:1px solid rgba(47,93,124,.07); }
   table.tim-mriezka td.meno{
     position:sticky; left:0; z-index:1; background:var(--panel);
     padding:6px 8px; color:var(--ink); white-space:nowrap; font-weight:600;
     border-right:1px solid var(--line);
   }
-  table.tim-mriezka tr:hover td.meno{ color:#fff; }
+  table.tim-mriezka tr:hover td.meno{ color:var(--ink); }
   table.tim-mriezka td.den{ padding:2px; }
   .tim-bunka{
     width:100%; min-height:30px; border-radius:6px; border:1px solid transparent;
-    background:rgba(0,212,255,.05); color:var(--muted); font-size:10.5px; line-height:1.25;
+    background:rgba(47,93,124,.05); color:var(--muted); font-size:10.5px; line-height:1.25;
     padding:4px 5px; cursor:pointer; text-align:left; overflow:hidden;
     display:flex; align-items:center; justify-content:center;
   }
-  .tim-bunka:hover{ border-color:var(--steel); color:#fff; }
-  .tim-bunka.ma{ background:rgba(0,212,255,.16); color:var(--ink); font-weight:700; }
+  .tim-bunka:hover{ border-color:var(--steel); color:var(--ink); }
+  .tim-bunka.ma{ background:rgba(47,93,124,.16); color:var(--ink); font-weight:700; }
   .tim-bunka.volno{ background:rgba(255,255,255,.02); }
   .tim-bunka.vikend{ background:rgba(255,255,255,.015); }
   /* Denný zoznam - náhrada mriežky na telefóne. Na PC je skrytý (mriežka je tam čitateľná). */
@@ -665,7 +661,7 @@
     color:var(--muted); border-radius:9px; padding:9px 4px; cursor:pointer;
     font-size:12px; font-weight:700;
   }
-  .dni-volba button.active{ background:var(--steel); border-color:var(--steel); color:#04220f; }
+  .dni-volba button.active{ background:var(--steel); border-color:var(--steel); color:#fff; }
 
   .tim-dni{ display:none; }
   .len-mobil{ display:none; }
@@ -680,10 +676,10 @@
   .td-chip b{ display:block; font-size:13px; color:var(--ink); }
   /* Číslo pod dátumom = koľko ľudí má v ten deň zaradenie. */
   .td-chip span{ display:block; font-size:9.5px; opacity:.75; }
-  .td-chip.vikend{ color:#6d7ea6; }
+  .td-chip.vikend{ color:#586774; }
   .td-chip.dnes{ border-color:var(--steel-dk); }
-  .td-chip.active{ background:var(--steel); border-color:var(--steel); color:#04220f; }
-  .td-chip.active b, .td-chip.active span{ color:#04220f; }
+  .td-chip.active{ background:var(--steel); border-color:var(--steel); color:#fff; }
+  .td-chip.active b, .td-chip.active span{ color:var(--ink); }
   .td-hlavicka{
     display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;
     font-size:12.5px; font-weight:700; color:var(--ink);
@@ -692,7 +688,7 @@
     background:var(--card); border:1px solid var(--line); color:var(--muted);
     border-radius:8px; padding:8px 12px; font-size:11.5px; font-weight:700; cursor:pointer; white-space:nowrap;
   }
-  .td-vyber.active{ background:var(--steel); border-color:var(--steel); color:#04220f; }
+  .td-vyber.active{ background:var(--steel); border-color:var(--steel); color:#fff; }
   .td-zoznam{ display:flex; flex-direction:column; gap:5px; }
   /* Riadok je tá istá "bunka" ako v mriežke (rovnaké dáta aj obsluha), len inak poskladaná. */
   .td-zoznam .tim-bunka{
@@ -707,16 +703,16 @@
   .tim-legenda{ display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
   .tim-legenda span{
     font-size:11px; padding:3px 9px; border-radius:20px;
-    background:rgba(0,212,255,.10); border:1px solid var(--line); color:var(--ink);
+    background:rgba(47,93,124,.10); border:1px solid var(--line); color:var(--ink);
   }
 
   /* Prehľad zákazky */
-  .pz-blok{ border:1px solid var(--line); border-radius:11px; padding:14px 16px; margin-bottom:12px; background:rgba(0,212,255,.04); }
+  .pz-blok{ border:1px solid var(--line); border-radius:11px; padding:14px 16px; margin-bottom:12px; background:rgba(47,93,124,.04); }
   .pz-blok h3{ margin:0 0 10px; font-size:13px; color:var(--steel-dk); font-weight:800; letter-spacing:.02em; }
   .pz-cisla{ display:flex; flex-wrap:wrap; gap:8px 24px; margin-bottom:8px; }
   .pz-cisla div{ font-size:11.5px; color:var(--muted); }
-  .pz-cisla b{ display:block; font-size:19px; color:#fff; line-height:1.2; }
-  .pz-riadok{ display:flex; justify-content:space-between; gap:12px; font-size:12.5px; padding:5px 0; border-bottom:1px solid rgba(0,212,255,.08); }
+  .pz-cisla b{ display:block; font-size:19px; color:var(--ink); line-height:1.2; }
+  .pz-riadok{ display:flex; justify-content:space-between; gap:12px; font-size:12.5px; padding:5px 0; border-bottom:1px solid rgba(47,93,124,.08); }
   .pz-riadok:last-child{ border-bottom:none; }
   .pz-riadok span:last-child{ color:var(--steel-dk); font-weight:700; white-space:nowrap; }
   .pz-chyba{ font-size:12px; color:var(--warn); line-height:1.5; }
@@ -727,7 +723,7 @@
     background:var(--card); border:1px solid var(--line); border-radius:10px;
     padding:12px 14px; margin-bottom:7px; cursor:pointer; color:var(--ink); font-size:13.5px;
   }
-  .nastroj-polozka:hover{ border-color:var(--line-2); background:rgba(0,212,255,.07); }
+  .nastroj-polozka:hover{ border-color:var(--line-2); background:rgba(47,93,124,.07); }
   .nastroj-polozka .np-ikona{ font-size:16px; width:22px; text-align:center; flex-shrink:0; }
   .nastroj-polozka .np-popis{ display:block; color:var(--muted); font-size:11.5px; margin-top:2px; }
   .nastroj-polozka.nebezpecne{ border-color:rgba(255,87,34,.35); }
@@ -760,19 +756,19 @@
   }
   .proj-card:hover .proj-akcie{ display:flex; }
   .proj-akcie button{
-    background:rgba(10,14,39,.75); border:1px solid var(--line); border-radius:6px;
+    background:#ffffff; border:1px solid var(--line); border-radius:6px;
     width:24px; height:24px; font-size:12px; cursor:pointer; padding:0; line-height:1;
     color:var(--steel);
   }
-  .proj-akcie button:hover{ color:#fff; border-color:var(--line-2); }
-  .proj-akcie button.zmazat:hover{ color:#ff8a65; border-color:var(--danger); }
+  .proj-akcie button:hover{ color:var(--ink); border-color:var(--line-2); }
+  .proj-akcie button.zmazat:hover{ color:#b23a2e; border-color:var(--danger); }
 
   /* Malé tlačidlá v lište trasy */
   .trasa-bar .trasa-nastroj{
     background:var(--card); color:var(--steel); border:1px solid var(--line);
     border-radius:8px; padding:0 9px; font-size:13px; cursor:pointer; flex-shrink:0;
   }
-  .trasa-bar .trasa-nastroj:hover{ color:#fff; border-color:var(--line-2); }
+  .trasa-bar .trasa-nastroj:hover{ color:var(--ink); border-color:var(--line-2); }
 
   /* Výsledok kontroly zamerania */
   .kontrola-riadok{
@@ -786,7 +782,7 @@
   .trasa-sucet{
     display:flex; flex-wrap:wrap; gap:8px 18px; align-items:baseline;
     padding:11px 14px; margin:0 0 10px; border-radius:10px;
-    background:rgba(0,212,255,.06); border:1px solid var(--line);
+    background:rgba(47,93,124,.06); border:1px solid var(--line);
   }
   .trasa-sucet .ts-hlavne{ font-size:13.5px; color:var(--ink); }
   .trasa-sucet .ts-hlavne b{ color:var(--steel-dk); font-size:15px; }
@@ -796,123 +792,123 @@
   /* Rýchla zmena počtu priamo na riadku */
   .entry .entry-ks{ display:flex; align-items:center; gap:1px; flex-shrink:0; }
   .entry .ks-btn{
-    background:rgba(0,212,255,.10); border:1px solid var(--line); color:var(--steel);
+    background:rgba(47,93,124,.10); border:1px solid var(--line); color:var(--steel);
     width:24px; height:24px; border-radius:6px; font-size:14px; font-weight:700;
     cursor:pointer; line-height:1; padding:0;
   }
-  .entry .ks-btn:hover{ background:rgba(0,212,255,.22); color:var(--steel-dk); }
+  .entry .ks-btn:hover{ background:rgba(47,93,124,.22); color:var(--steel-dk); }
   .entry .ks-hodnota{ min-width:44px; text-align:center; font-weight:700; font-size:12.5px; color:var(--steel-dk); }
 
   /* Toast s tlačidlom (vrátenie zmazania) */
   .toast.akcia{
-    background:#0a1020; color:var(--ink); border:1px solid var(--line-2);
+    background:#f4f6f8; color:var(--ink); border:1px solid var(--line-2);
     border-radius:12px; padding:12px 14px; pointer-events:auto;
     display:flex; align-items:center; gap:14px; font-weight:600;
   }
   .toast.akcia button{
-    background:var(--steel); color:#04220f; border:none; border-radius:7px;
+    background:var(--steel); color:#fff; border:none; border-radius:7px;
     padding:7px 14px; font-weight:800; font-size:12.5px; cursor:pointer; white-space:nowrap;
   }
   .toast.akcia button:hover{ background:var(--steel-dk); }
 
   .entry{ cursor:pointer; transition:background .15s, border-color .15s; }
-  .entry:hover{ background:rgba(0,212,255,.07); border-color:var(--line-2); }
+  .entry:hover{ background:rgba(47,93,124,.07); border-color:var(--line-2); }
   .entry .entry-actions{ display:flex; gap:2px; flex-shrink:0; align-items:flex-start; }
   .entry .entry-edit{ background:none; border:none; color:var(--steel); font-size:15px; cursor:pointer; padding:2px 6px; }
   .entry .entry-edit:hover{ color:var(--steel-dk); }
   .mat-row{ cursor:pointer; transition:background .15s, border-color .15s; }
-  .mat-row:hover{ background:rgba(0,212,255,.09); border-color:var(--line-2); }
+  .mat-row:hover{ background:rgba(47,93,124,.09); border-color:var(--line-2); }
   .mat-row .mr-actions{ display:flex; gap:2px; flex-shrink:0; align-items:flex-start; }
   .mat-row .mr-edit{ background:none; border:none; color:var(--steel); font-size:15px; cursor:pointer; padding:2px 6px; }
   .mat-row .mr-edit:hover{ color:var(--steel-dk); }
   .mat-row .mr-sub{ margin-top:8px; display:flex; flex-direction:column; gap:4px; }
   .mat-row .mr-sub-row{
     display:flex; align-items:center; gap:10px; padding:6px 9px; border-radius:7px;
-    background:rgba(0,212,255,.05); border:1px solid var(--line); font-size:12.5px;
+    background:rgba(47,93,124,.05); border:1px solid var(--line); font-size:12.5px;
   }
-  .mat-row .mr-sub-row:hover{ background:rgba(0,212,255,.11); }
+  .mat-row .mr-sub-row:hover{ background:rgba(47,93,124,.11); }
   .mat-row .mr-sub-row .s-name{ flex:1; color:var(--ink); }
   .mat-row .mr-sub-row .s-qty{ color:var(--steel-dk); font-weight:700; white-space:nowrap; }
   .mat-chip{
-    display:inline-flex; align-items:center; gap:7px; background:rgba(0,212,255,.10); color:var(--steel-dk);
+    display:inline-flex; align-items:center; gap:7px; background:rgba(47,93,124,.10); color:var(--steel-dk);
     padding:5px 11px; border-radius:20px; font-size:12.5px; font-weight:600; border:1px solid var(--line);
   }
-  .mat-chip button{ background:none; border:none; color:#ff8a65; font-size:14px; padding:0; line-height:1; cursor:pointer; }
+  .mat-chip button{ background:none; border:none; color:#b23a2e; font-size:14px; padding:0; line-height:1; cursor:pointer; }
 
   .prehlad-card{
-    background:rgba(10,14,39,.5); border:1px solid var(--line); border-radius:10px;
+    background:#ffffff; border:1px solid var(--line); border-radius:10px;
     padding:13px 15px; margin-bottom:10px;
   }
-  .prehlad-card .pc-title{ font-weight:700; margin-bottom:8px; color:#fff; font-size:13.5px; }
+  .prehlad-card .pc-title{ font-weight:700; margin-bottom:8px; color:var(--ink); font-size:13.5px; }
   .prehlad-card .pc-row{ display:flex; justify-content:space-between; gap:12px; font-size:12.5px; padding:3px 0; color:var(--muted); }
   .prehlad-card .pc-row span:last-child{ color:var(--ink); font-weight:600; }
   .prehlad-card .pc-row.warn, .prehlad-card .pc-row.warn span{ color:var(--warn); font-weight:700; }
 
   /* tabuľky (Sklad, Prehľad materiálu) */
-  .pc-table-wrap{ overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:rgba(10,14,39,.4); }
+  .pc-table-wrap{ overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:#ffffff; }
   table.pc-table{ width:100%; border-collapse:collapse; font-size:13px; }
   table.pc-table th{
-    background:rgba(0,212,255,.10); padding:11px 14px; text-align:left;
+    background:rgba(47,93,124,.10); padding:11px 14px; text-align:left;
     color:var(--steel); font-weight:700; font-size:11px; letter-spacing:.5px; text-transform:uppercase;
     border-bottom:1px solid var(--line); white-space:nowrap;
   }
-  table.pc-table td{ padding:11px 14px; border-bottom:1px solid rgba(0,212,255,.08); color:var(--ink); }
+  table.pc-table td{ padding:11px 14px; border-bottom:1px solid rgba(47,93,124,.08); color:var(--ink); }
   table.pc-table tbody tr:last-child td{ border-bottom:none; }
-  table.pc-table tbody tr:hover{ background:rgba(0,212,255,.05); }
+  table.pc-table tbody tr:hover{ background:rgba(47,93,124,.05); }
   table.pc-table td:first-child{ min-width:230px; }
   table.pc-table th.num, table.pc-table td.num{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
   table.pc-table td.warn{ color:var(--warn); font-weight:700; }
   .pc-status{ display:inline-block; padding:3px 9px; border-radius:5px; font-size:11px; font-weight:700; }
   .pc-status.ok{ background:rgba(0,217,142,.18); color:var(--ok); }
-  .pc-status.low{ background:rgba(255,87,34,.18); color:#ff8a65; }
+  .pc-status.low{ background:rgba(255,87,34,.18); color:#b23a2e; }
 
   .quick-item{
-    display:flex; align-items:center; gap:12px; background:rgba(10,14,39,.5); border:1px solid var(--line);
+    display:flex; align-items:center; gap:12px; background:#ffffff; border:1px solid var(--line);
     border-radius:10px; padding:11px 13px; margin:0 0 8px;
   }
   .quick-item .qi-label{ flex:1; font-size:13.5px; font-weight:600; }
   .quick-item .qi-count{ width:74px; text-align:center; }
   .quick-item .qi-mat-select{ width:auto; min-width:180px; }
-  .quick-item .qi-del{ background:none; border:none; color:#ff8a65; font-size:16px; cursor:pointer; }
+  .quick-item .qi-del{ background:none; border:none; color:#b23a2e; font-size:16px; cursor:pointer; }
 
   /* ================= AUTÁ ================= */
   .car-card{
-    background:rgba(10,14,39,.5); border:1px solid var(--line); border-left:3px solid var(--steel);
+    background:#ffffff; border:1px solid var(--line); border-left:3px solid var(--steel);
     border-radius:10px; margin-bottom:9px; padding:13px 15px; cursor:pointer;
     transition:background .15s, border-color .15s;
   }
-  .car-card:hover{ background:rgba(0,212,255,.08); }
-  .car-card.pc-active{ background:rgba(0,212,255,.12); border-color:var(--steel); }
+  .car-card:hover{ background:rgba(47,93,124,.08); }
+  .car-card.pc-active{ background:rgba(47,93,124,.12); border-color:var(--steel); }
   .car-card .car-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
   .car-card .spz{
     font-family:'SF Mono',Menlo,Consolas,monospace; font-weight:800; font-size:13.5px; color:var(--steel-dk);
-    background:rgba(0,212,255,.12); padding:4px 9px; border-radius:6px; display:inline-block;
+    background:rgba(47,93,124,.12); padding:4px 9px; border-radius:6px; display:inline-block;
   }
-  .car-card .popis{ font-weight:700; font-size:14px; margin-top:7px; color:#fff; }
+  .car-card .popis{ font-weight:700; font-size:14px; margin-top:7px; color:var(--ink); }
   .car-card .kto{ font-size:12.5px; margin-top:7px; color:var(--muted); }
   .car-card .kto b{ color:var(--ok); }
   .car-card .kto.volne b{ color:var(--muted); }
-  .car-del{ background:none; border:none; color:#ff8a65; font-size:16px; cursor:pointer; }
+  .car-del{ background:none; border:none; color:#b23a2e; font-size:16px; cursor:pointer; }
 
   /* ================= ROZPIS / VÝKAZ / KPI ================= */
   .week-bar{ display:flex; align-items:center; justify-content:center; gap:18px; margin-bottom:14px; }
   .week-bar button{
-    background:rgba(0,212,255,.07); border:1px solid var(--line); border-radius:8px;
+    background:rgba(47,93,124,.07); border:1px solid var(--line); border-radius:8px;
     font-size:17px; color:var(--steel); padding:2px 14px; cursor:pointer; line-height:1.8;
   }
-  .week-bar button:hover{ background:rgba(0,212,255,.16); }
-  .week-bar .label{ font-weight:800; font-size:14px; color:#fff; min-width:270px; text-align:center; }
+  .week-bar button:hover{ background:rgba(47,93,124,.16); }
+  .week-bar .label{ font-weight:800; font-size:14px; color:var(--ink); min-width:270px; text-align:center; }
   #rozpisList{ display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:12px; }
-  .zak-card{ background:rgba(10,14,39,.5); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .zak-card{ background:#ffffff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
   .zak-card .zak-title{ font-weight:700; font-size:14.5px; color:var(--steel-dk); display:flex; align-items:center; gap:7px; }
   .zak-card .zak-workers{ margin-top:10px; font-size:13px; line-height:1.75; color:var(--ink); }
   .zak-card .auto-field{ margin-top:10px; }
   .zak-card .auto-field label{ font-size:11px; font-weight:700; color:var(--muted); display:block; margin-bottom:4px; }
   .vykaz-form{ padding:0; }
-  .shift-card{ background:rgba(10,14,39,.5); border:1px solid var(--line); border-left:3px solid var(--steel); border-radius:10px; padding:12px 14px; margin-bottom:9px; }
+  .shift-card{ background:#ffffff; border:1px solid var(--line); border-left:3px solid var(--steel); border-radius:10px; padding:12px 14px; margin-bottom:9px; }
   .shift-card.mine{ border-left-color:var(--ok); }
   .kpi-card{
-    background:rgba(10,14,39,.5); border:1px solid var(--line); border-radius:12px;
+    background:#ffffff; border:1px solid var(--line); border-radius:12px;
     padding:22px 16px; text-align:center;
   }
   .kpi-card .kpi-num{ font-size:32px; font-weight:800; color:var(--steel-dk); line-height:1.1; }
@@ -924,41 +920,41 @@
     display:flex; align-items:flex-end; justify-content:space-between; gap:20px;
     padding-bottom:18px; margin-bottom:18px; border-bottom:1px solid var(--line); flex-wrap:wrap;
   }
-  .fd-hero{ font-size:52px; font-weight:800; color:#fff; line-height:1; letter-spacing:-.02em; }
+  .fd-hero{ font-size:52px; font-weight:800; color:var(--ink); line-height:1; letter-spacing:-.02em; }
   .fd-hero-label{ font-size:13.5px; color:var(--muted); margin-top:6px; }
   .fd-date{ text-align:right; color:var(--muted); font-size:12.5px; line-height:1.6; }
   .fd-date b{ display:block; color:var(--steel-dk); font-size:14px; font-weight:700; }
 
   .fd-meters{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; }
   .fd-meter{
-    background:rgba(10,14,39,.5); border:1px solid var(--line); border-radius:12px;
+    background:#ffffff; border:1px solid var(--line); border-radius:12px;
     padding:18px 14px 16px; text-align:center; cursor:default;
   }
   .fd-meter svg{ width:126px; height:126px; display:block; margin:0 auto 10px; }
   .fd-meter .fm-val{ font-size:23px; font-weight:800; fill:#fff; }
-  .fd-meter .fm-sub{ font-size:10px; fill:#7d8db4; }
+  .fd-meter .fm-sub{ font-size:10px; fill:#586774; }
   .fd-meter .fm-title{ font-size:13px; font-weight:700; color:var(--ink); }
   .fd-meter .fm-note{ font-size:11.5px; margin-top:4px; }
   .fd-meter .fm-note.ok{ color:var(--ok); }
   .fd-meter .fm-note.warn{ color:var(--warn); }
-  .fd-meter .fm-note.bad{ color:#ff8a65; }
+  .fd-meter .fm-note.bad{ color:#b23a2e; }
 
   .fd-cols{ display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:16px; margin-top:16px; }
   .fd-card{
-    background:rgba(10,14,39,.5); border:1px solid var(--line); border-radius:12px; padding:16px 18px 18px;
+    background:#ffffff; border:1px solid var(--line); border-radius:12px; padding:16px 18px 18px;
   }
   .fd-card-h{
-    font-size:13.5px; font-weight:700; color:#fff; margin-bottom:14px;
+    font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:14px;
     display:flex; align-items:baseline; gap:8px;
   }
-  .fd-card-h span{ font-size:11.5px; font-weight:500; color:#6d7ea6; }
+  .fd-card-h span{ font-size:11.5px; font-weight:500; color:#586774; }
   .fd-empty{ color:var(--muted); font-size:12.5px; padding:14px 0; text-align:center; }
 
   /* vodorovné pruhy - jeden odtieň, hodnota priamo pri pruhu */
   .fd-bars{ display:flex; flex-direction:column; gap:11px; }
   .fd-bar-row{ display:grid; grid-template-columns:minmax(90px,34%) 1fr auto; gap:11px; align-items:center; font-size:12.5px; }
   .fd-bar-row .b-name{ color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .fd-bar-track{ height:9px; border-radius:5px; background:rgba(0,212,255,.10); overflow:hidden; }
+  .fd-bar-track{ height:9px; border-radius:5px; background:rgba(47,93,124,.10); overflow:hidden; }
   .fd-bar-fill{ height:100%; border-radius:5px; background:var(--steel); min-width:3px; }
   .fd-bar-fill.ok{ background:var(--ok); }
   .fd-bar-fill.warn{ background:var(--warn); }
@@ -969,25 +965,25 @@
   .fd-cols-chart{ display:flex; align-items:flex-end; gap:5px; height:118px; padding-top:6px; }
   .fd-col{ flex:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:5px; height:100%; }
   .fd-col-bar{ width:100%; border-radius:4px 4px 0 0; background:var(--steel); min-height:2px; }
-  .fd-col.weekend .fd-col-bar{ background:rgba(0,212,255,.22); }
+  .fd-col.weekend .fd-col-bar{ background:rgba(47,93,124,.22); }
   .fd-col.today .fd-col-bar{ background:var(--steel-dk); }
-  .fd-col-lbl{ font-size:9.5px; color:#6d7ea6; white-space:nowrap; }
+  .fd-col-lbl{ font-size:9.5px; color:#586774; white-space:nowrap; }
 
   /* upozornenia */
   .fd-alert{
     display:flex; align-items:center; gap:10px; padding:9px 11px; border-radius:9px;
-    background:rgba(0,212,255,.04); border:1px solid var(--line); margin-bottom:7px; font-size:12.5px;
+    background:rgba(47,93,124,.04); border:1px solid var(--line); margin-bottom:7px; font-size:12.5px;
   }
   .fd-alert .a-ic{ font-size:14px; flex-shrink:0; }
   .fd-alert .a-txt{ flex:1; color:var(--ink); }
   .fd-alert .a-txt small{ display:block; color:var(--muted); font-size:11px; margin-top:2px; }
   .fd-alert .a-when{ font-weight:700; white-space:nowrap; font-size:11.5px; }
   .fd-alert.bad{ border-color:rgba(255,87,34,.35); background:rgba(255,87,34,.07); }
-  .fd-alert.bad .a-when{ color:#ff8a65; }
+  .fd-alert.bad .a-when{ color:#b23a2e; }
   .fd-alert.warn{ border-color:rgba(255,193,7,.30); background:rgba(255,193,7,.06); }
   .fd-alert.warn .a-when{ color:var(--warn); }
 
-  .fd-site{ padding:9px 0; border-bottom:1px solid rgba(0,212,255,.08); font-size:12.5px; }
+  .fd-site{ padding:9px 0; border-bottom:1px solid rgba(47,93,124,.08); font-size:12.5px; }
   .fd-site:last-child{ border-bottom:none; }
   .fd-site b{ color:var(--steel-dk); }
   .fd-site div{ color:var(--muted); margin-top:3px; }
@@ -997,7 +993,7 @@
     cursor:pointer; transition:background .15s, border-color .15s, transform .1s;
   }
   .kpi-card.klik:hover, .fd-alert.klik:hover, .fd-site.klik:hover{
-    border-color:var(--steel); background:rgba(0,212,255,.09);
+    border-color:var(--steel); background:rgba(47,93,124,.09);
   }
   .fd-bar-row.klik:hover .b-name, .fd-empty.klik:hover{ color:var(--steel-dk); }
   .kpi-card.klik:active, .fd-alert.klik:active, .fd-site.klik:active{ transform:scale(.985); }
@@ -1010,7 +1006,7 @@
   .kontrola-riadok{ flex-wrap:wrap; }
   .kontrola-riadok .kr-text{ flex:1; min-width:0; }
   .kr-oprav{
-    flex:0 0 auto; background:var(--steel); border:none; color:#04220f;
+    flex:0 0 auto; background:var(--steel); border:none; color:#fff;
     border-radius:8px; padding:8px 13px; font-size:12px; font-weight:800; cursor:pointer;
   }
   .kr-oprav:hover{ background:var(--steel-dk); }
@@ -1021,7 +1017,7 @@
 
   #fdTip{
     position:fixed; z-index:1400; pointer-events:none; opacity:0; transition:opacity .12s;
-    background:#0a1020; border:1px solid var(--line-2); border-radius:8px;
+    background:#f4f6f8; border:1px solid var(--line-2); border-radius:8px;
     padding:7px 11px; font-size:12px; color:var(--ink); box-shadow:0 8px 24px rgba(0,0,0,.5);
     max-width:260px;
   }
@@ -1038,9 +1034,9 @@
     cursor:pointer; color:var(--ink); font-family:inherit;
     transition:transform .14s, border-color .15s, background .15s;
   }
-  .home-tile:hover{ transform:translateY(-3px); border-color:var(--line-2); background:rgba(0,212,255,.08); }
+  .home-tile:hover{ transform:translateY(-3px); border-color:var(--line-2); background:rgba(47,93,124,.08); }
   .home-tile .ht-ic{ font-size:34px; }
-  .home-tile .ht-label{ font-weight:700; font-size:14px; color:#fff; }
+  .home-tile .ht-label{ font-weight:700; font-size:14px; color:var(--ink); }
   .home-tile.locked{ opacity:.4; cursor:not-allowed; }
   .home-tile.locked:hover{ transform:none; }
   .home-tile .ht-lock{ font-size:11.5px; color:var(--muted); }
@@ -1050,7 +1046,7 @@
 
   /* ================= MODÁLY (bývalé bottom sheety) ================= */
   .overlay{
-    position:fixed; inset:0; background:rgba(4,7,20,.72); backdrop-filter:blur(5px);
+    position:fixed; inset:0; background:#ffffff; backdrop-filter:blur(5px);
     z-index:1100; display:none; align-items:center; justify-content:center; padding:36px 20px;
   }
   .overlay.show{ display:flex; }
@@ -1063,8 +1059,8 @@
   }
   @keyframes pcpop{ from{ transform:translateY(12px) scale(.98); opacity:0; } to{ transform:none; opacity:1; } }
   .sheet-handle{ display:none; }
-  .sheet h2{ margin:0 0 4px; font-size:19px; color:#fff; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-  .sheet .tag{ font-size:11px; background:var(--steel); color:#04122b; padding:3px 10px; border-radius:20px; font-weight:700; }
+  .sheet h2{ margin:0 0 4px; font-size:19px; color:var(--ink); display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .sheet .tag{ font-size:11px; background:var(--steel); color:#fff; padding:3px 10px; border-radius:20px; font-weight:700; }
   .sheet-actions{ display:flex; gap:10px; margin-top:22px; }
   .sheet-actions .btn-cancel{ flex:1; }
   .sheet-actions .btn-save{ flex:2; }
@@ -1088,21 +1084,21 @@
 
   .toast{
     position:fixed; left:50%; bottom:32px; transform:translateX(-50%);
-    background:var(--ok); color:#04220f; padding:11px 20px; border-radius:22px;
+    background:var(--ok); color:#fff; padding:11px 20px; border-radius:22px;
     font-size:13.5px; font-weight:700; opacity:0; pointer-events:none;
     transition:opacity .25s; z-index:1300;
   }
   .toast.show{ opacity:1; }
   /* Chyba nezmizne sama - človek si ju musí stihnúť prečítať a zavrieť. */
   .toast.err{
-    background:#3a1410; color:#ffd9cf; border:1px solid var(--danger);
+    background:#fdecea; color:#ffd9cf; border:1px solid var(--danger);
     border-radius:12px; padding:14px 44px 14px 18px; max-width:min(620px, calc(100vw - 48px));
     text-align:left; font-weight:600; line-height:1.5; white-space:pre-wrap;
     pointer-events:auto; cursor:pointer; box-shadow:0 10px 34px rgba(0,0,0,.55);
   }
   .toast.err::after{
     content:'✕'; position:absolute; top:10px; right:14px;
-    font-size:15px; font-weight:700; color:#ff8a65;
+    font-size:15px; font-weight:700; color:#b23a2e;
   }
 
   /* ================= AI ASISTENT ================= */
@@ -1162,7 +1158,7 @@
       display:block; font-size:9.5px; line-height:1.1; text-align:center;
       white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:62px;
     }
-    .sidebar-icon.active{ border-left:none; border-bottom-color:var(--steel); background:transparent; }
+    .sidebar-icon.active{ border-left:none; border-bottom-color:#fff; background:transparent; }
 
     /* (1) iOS priblíži stránku pri klepnutí do políčka s písmom pod 16 px a späť
        ju neoddiali. Preto majú políčka na telefóne presne 16 px - je to jediné,
@@ -1277,7 +1273,7 @@
     /* Lišta hromadných akcií musí byť po ruke aj po odscrollovaní zoznamu ľudí. */
     .tim-lista{
       position:sticky; top:6px; z-index:20;
-      background:rgba(4,12,32,.97); backdrop-filter:blur(8px);
+      background:#ffffff; backdrop-filter:blur(8px);
     }
     .tim-lista .tl-text{ width:100%; }
     .tim-lista button{ flex:1; min-height:42px; }
@@ -1294,7 +1290,211 @@
     .zak-clovek{ gap:6px; }
     .fd-meters, #firmaKpiGrid{ grid-template-columns:minmax(0,1fr) !important; }
   }
+
+  /* ===== Vzhľad Velína (zjednotenie IZOL L&M) ===== */
+  header{ background:#ffffff !important; border-bottom:1px solid var(--line) !important; }
+  header .logout{ background:#fff; border:1px solid var(--line); color:var(--zle,#b23a2e); }
+  .sidebar-icon.izol-link{ color:#ffd9a8; }
+  .sidebar-icon.izol-link:hover{ color:#fff; }
+  #loginScreen{ background:var(--bg) !important; }
+  input, select, textarea{ background:#fff !important; color:var(--ink) !important; border-color:var(--line) !important; }
+
+
+  /* ===== Domov: skupiny, text, prispôsobí sa šírke okna ===== */
+  #homeScreen > .section-label{ display:none !important; }
+  .home-grid{ display:block !important; max-width:1100px; margin:8px auto 0 !important; }
+  .home-hello{ font-size:22px; font-weight:700; color:var(--ink); margin:4px 0 18px; }
+  .home-sek{ margin-bottom:22px; }
+  .home-sek h3{ font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--muted); margin:0 0 8px; font-weight:700; }
+  .home-sek-grid{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; }
+  .home-tile{ align-items:flex-start !important; text-align:left !important; gap:4px !important; padding:16px 18px !important;
+    border-top:1px solid var(--line) !important; border-left:4px solid #2f5d7c !important; border-radius:12px !important; min-height:78px; }
+  .home-tile:hover{ transform:none !important; background:#f5f8fa !important; }
+  .home-tile.hlavna{ border-left-color:#d9822b !important; }
+  .home-tile .ht-label{ font-size:16px !important; }
+  .home-tile .ht-popis{ font-size:13px; color:var(--muted); font-weight:400; line-height:1.35; }
+  @media (max-width:900px){ .home-sek-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+  @media (max-width:420px){ .home-sek-grid{ grid-template-columns:minmax(0,1fr); gap:8px; } .home-tile{ min-height:0; padding:11px 14px !important; } .home-sek{ margin-bottom:16px; } .home-hello{ font-size:19px; } }
+  /* ===== Menu hore, len text (Peter 29.11.: žiadny bočný pás s ikonami) ===== */
+  :root{ --sidebar-w:0px !important; }
+  #app{ margin-left:0 !important; }
+  body{ padding-bottom:0 !important; }
+  .sidebar{
+    position:sticky !important; top:0 !important; bottom:auto !important; left:0 !important; right:0 !important;
+    width:100% !important; height:auto !important; flex-direction:row !important; align-items:center !important;
+    padding:0 16px !important; gap:14px !important; background:#1c2f3e !important; backdrop-filter:none !important;
+    border:0 !important; z-index:900 !important;
+  }
+  .sidebar .si-ic, .sidebar-sep, .sidebar-brand{ display:none !important; }
+  .sidebar-top{ display:flex !important; border:0 !important; padding:0 !important; }
+  .sidebar-logo{ width:auto !important; height:auto !important; background:none !important; font-size:16px !important; padding:0 !important; }
+  .sidebar-icons{ flex-direction:row !important; flex:1 !important; overflow-x:auto !important; overflow-y:hidden !important; gap:2px !important; padding:0 !important; scrollbar-width:none; }
+  .sidebar-icons::-webkit-scrollbar{ display:none; }
+  .sidebar-bottom{ display:flex !important; border:0 !important; padding:0 !important; }
+  .sidebar-icon{
+    flex-direction:row !important; justify-content:center !important; min-width:0 !important; white-space:nowrap;
+    padding:15px 12px 13px !important; border-radius:0 !important; border:0 !important; border-bottom:3px solid transparent !important;
+    color:#bfd0dc !important; font-size:14px !important; font-weight:600 !important; background:transparent !important;
+  }
+  .sidebar-icon .si-label{ display:inline !important; font-size:14px !important; max-width:none !important; overflow:visible !important; }
+  .sidebar-icon:hover{ color:#fff !important; }
+  .sidebar-icon.active{ color:#fff !important; border-bottom-color:#d9822b !important; }
+  .sidebar-icon.izol-link{ color:#ffd9a8 !important; }
+  .sidebar-icon{ flex-shrink:0 !important; }
+  .sidebar{ display:none !important; }
+  .izol-logo{display:inline-flex;align-items:center;justify-content:center;background:#2f5d7c;color:#fff !important;font-weight:800;font-size:14px;letter-spacing:.5px;padding:9px 12px;border-radius:10px;text-decoration:none;cursor:pointer;border:0;font-family:inherit;flex-shrink:0}.izol-logo:hover{background:#3a6f93}
+  #app header{ gap:14px; }
+  #pcTabTitle{ flex:1; min-width:0; }
+  .home-tile .ht-ic{ display:none !important; }
+  .home-tile .ht-label{ font-size:15px !important; }
+  @media (max-width:700px){
+    .sidebar{ padding:0 8px !important; gap:8px !important; }
+    .sidebar-logo{ font-size:14px !important; }
+    .sidebar-icon{ padding:13px 9px 11px !important; font-size:13px !important; }
+    .sidebar-icon .si-label{ font-size:13px !important; }
+  }
+
+/* ===== Vzhľad Apple – smer B (Peter 29.11.): mliečne karty na jemnom pozadí, písmo Apple ===== */
+:root{ --ap-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Inter,"Segoe UI",Arial,sans-serif;
+  --ap-bg:linear-gradient(160deg,#dfe7ee 0%,#eef1f4 45%,#f6efe7 100%); --ap-card:rgba(255,255,255,.78); --ap-line:rgba(60,60,67,.14);
+  --ap-ink:#1d1d1f; --ap-mut:#6e6e73; --ap-steel:#2f5d7c; --ap-acc:#d9822b; --ap-sh:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(28,47,62,.07); }
+html,body{ background:var(--ap-bg) fixed !important; background-color:#eef1f4 !important; font-family:var(--ap-font) !important; -webkit-font-smoothing:antialiased; color:var(--ap-ink); }
+.izol-logo{ background:var(--ap-steel) !important; border-radius:12px !important; }
+input,select,textarea{ border-radius:10px !important; border:1px solid rgba(60,60,67,.18) !important; background:#fff !important; font-family:var(--ap-font) !important; }
+
+  :root{ --bg:#eef1f4; --panel:rgba(255,255,255,.78); --radius:18px; }
+  #app header{ background:rgba(255,255,255,.72) !important; backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid var(--ap-line) !important; position:sticky; top:0; z-index:50; }
+  #pcTabTitle{ font-size:20px !important; letter-spacing:-.01em; }
+  header .logout{ border-radius:10px !important; border:0 !important; background:rgba(118,118,128,.12) !important; }
+  .home-hello{ font-size:34px !important; letter-spacing:-.025em; margin:6px 0 16px !important; }
+  .home-dnes{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:28px; }
+  .hw{ all:unset; box-sizing:border-box; cursor:pointer; background:var(--ap-card); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+    border-radius:20px; padding:16px 18px; display:flex; flex-direction:column; gap:4px; box-shadow:var(--ap-sh); min-width:0; font-family:var(--ap-font); color:var(--ap-ink); transition:transform .15s; }
+  .hw:hover{ transform:scale(1.01); } .hw:focus-visible{ outline:2px solid var(--ap-acc); outline-offset:2px; }
+  .hw.wide{ grid-column:span 2; }
+  .hw .k{ font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--ap-mut); }
+  .hw .n{ font-size:34px; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; line-height:1.1; }
+  .hw .t{ font-size:20px; font-weight:700; letter-spacing:-.01em; }
+  .hw .s{ font-size:14px; color:#3a3a3c; line-height:1.4; }
+  .hw .pill{ align-self:flex-start; background:#fff4e8; color:#a85a12; font-size:12.5px; font-weight:600; border-radius:999px; padding:3px 10px; margin-top:2px; }
+  .hw.acc{ background:var(--ap-steel); color:#fff; } .hw.acc .k{ color:#cfe0ec; } .hw.acc .s{ color:#e3edf4; }
+  .hw.go{ background:var(--ap-ink); color:#fff; align-items:center; justify-content:center; font-weight:600; font-size:16px; padding:16px; }
+  .home-vsetko{ font-size:22px; font-weight:700; letter-spacing:-.015em; margin:0 0 12px; }
+  .home-sek h3{ font-size:13px !important; letter-spacing:.02em !important; text-transform:none !important; color:var(--ap-mut) !important; font-weight:600 !important; }
+  .home-tile{ background:var(--ap-card) !important; backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:0 !important; border-radius:18px !important; box-shadow:var(--ap-sh); min-height:0 !important; }
+  .home-tile:hover{ background:#fff !important; }
+  .home-tile.hlavna{ box-shadow:inset 0 0 0 2px var(--ap-acc), var(--ap-sh) !important; }
+  .md-item, .fd-card, .proj-card{ border-radius:16px !important; }
+  .btn-save, .add-shift-btn, .trasa-new, .new-proj-btn, .new-car-btn, .btn-login{ border-radius:12px !important; background:var(--ap-ink) !important; border-color:var(--ap-ink) !important; }
+  @media (max-width:900px){ .home-dnes{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:420px){ .home-hello{ font-size:28px !important; } .hw .n{ font-size:30px; } .home-dnes{ gap:10px; } }
 </style>
+<!-- IZOL tmavý vzhľad (Peter 29.11.: „v tom čiernom sa mi to viac páči“). Prepína sa v profile, pamätá sa v zariadení. -->
+<script>(function(){var v='tmavy';try{v=localStorage.getItem('izolVzhlad')||'tmavy';}catch(e){}if(v==='tmavy')document.documentElement.classList.add('tma');
+window.IZOL_VZHLAD=function(n){try{localStorage.setItem('izolVzhlad',n);}catch(e){}document.documentElement.classList.toggle('tma',n==='tmavy');};})();</script>
+<style id="izoltma-css">
+html.tma{ color-scheme:dark;
+  --bg:#000; --bg-2:#0b0b0d; --panel:#1c1c1e; --panel-2:#1c1c1e; --panel-solid:#1c1c1e; --line:#2c2c30; --line-2:#3a3a3f;
+  --ink:#f2f2f7; --muted:#9a9aa3; --steel:#6fa3c7; --steel-dk:#8fb9d8; --ok:#4cc38a; --warn:#f0b23a; --danger:#ff6b5e;
+  --paper:#000; --card:#1c1c1e; --primary-blue:#6fa3c7;
+  --plocha:#1c1c1e; --text:#f2f2f7; --tlmeny:#9a9aa3; --ciara:#2c2c30; --ocel:#6fa3c7; --ocel-j:#1d2c38; --signal:#f0a43a; --signal-j:#33260f; --zle:#ff6b5e; --poz:#f0b23a; --hlava:#1c1c1e; --hlava2:#2c2c30;
+  --ap-bg:#000; --ap-card:#1c1c1e; --ap-line:rgba(255,255,255,.10); --ap-ink:#f2f2f7; --ap-mut:#9a9aa3; --ap-steel:#6fa3c7; --ap-sh:none; }
+html.tma, html.tma body{ background:#000 !important; background-color:#000 !important; color:#f2f2f7 !important; }
+html.tma .izol-logo{ background:#2f5d7c !important; color:#fff !important; }
+/* hlavičky a lišty */
+html.tma header, html.tma #app header, html.tma .top{ background:rgba(18,18,20,.82) !important; border-color:rgba(255,255,255,.08) !important; color:#f2f2f7 !important; }
+html.tma .inav a{ color:#f2f2f7 !important; }
+html.tma .inav a.on{ background:rgba(255,255,255,.12) !important; }
+html.tma .inav-bar{ background:rgba(18,18,20,.88) !important; border-top-color:rgba(255,255,255,.10) !important; }
+html.tma .inav-bar a{ color:#8e8e93 !important; } html.tma .inav-bar a.on{ color:#8fc1e3 !important; }
+html.tma header button, html.tma header .btn, html.tma header .logout, html.tma .top .btn{ background:rgba(255,255,255,.10) !important; color:#f2f2f7 !important; }
+/* plochy */
+html.tma .card, html.tma .zak, html.tma .zr, html.tma .hw, html.tma .sheet, html.tma .modal, html.tma .panel, html.tma .box, html.tma details.card,
+html.tma .home-tile, html.tma .tile, html.tma .proj-card, html.tma .list-item, html.tma .krok, html.tma .uloha, html.tma .suhrn > div, html.tma .kar, html.tma .st,
+html.tma [style*="background:#fff"], html.tma [style*="background: #fff"], html.tma [style*="background:#ffffff"], html.tma [style*="background:white"], html.tma [style*="background: white"], html.tma [style*="background-color:#fff"]
+  { background:#1c1c1e !important; color:#f2f2f7 !important; border-color:rgba(255,255,255,.08) !important; box-shadow:none !important; }
+html.tma .hw.acc{ background:#2f5d7c !important; }
+html.tma .krok.on{ background:#2f5d7c !important; color:#fff !important; }
+html.tma .krok.d{ color:#4cc38a !important; } html.tma .krok.n{ color:#8fc1e3 !important; border-color:#6fa3c7 !important; }
+/* tlačidlá a prepínače */
+html.tma button, html.tma .btn{ background:rgba(255,255,255,.10); color:#f2f2f7; border-color:rgba(255,255,255,.12); }
+html.tma button.pri, html.tma .btn.pri, html.tma .pri{ background:#f2f2f7 !important; color:#000 !important; border-color:#f2f2f7 !important; }
+html.tma .seg2, html.tma .tabs{ background:rgba(255,255,255,.08) !important; }
+html.tma .seg2 button, html.tma .tabs button, html.tma .tab{ color:#f2f2f7 !important; background:transparent !important; }
+html.tma .seg2 button.on, html.tma .tabs button.on, html.tma .tab.on{ background:#3a3a3f !important; color:#fff !important; box-shadow:none !important; }
+/* formuláre */
+html.tma input, html.tma select, html.tma textarea{ background:#2c2c2e !important; color:#f2f2f7 !important; border-color:rgba(255,255,255,.12) !important; }
+html.tma input::placeholder, html.tma textarea::placeholder{ color:#8e8e93 !important; }
+html.tma .hladaj{ background:#1c1c1e !important; }
+/* tabuľky */
+html.tma table{ color:#f2f2f7; } html.tma th{ background:#2c2c2e !important; color:#c7c7cc !important; } html.tma td{ border-color:rgba(255,255,255,.08) !important; }
+html.tma tr:hover td{ background:rgba(255,255,255,.04) !important; }
+/* texty */
+html.tma .note, html.tma .muted, html.tma small, html.tma .sub{ color:#9a9aa3; }
+html.tma a{ color:#8fc1e3; }
+html.tma .pil{ background:rgba(111,163,199,.18) !important; color:#8fc1e3 !important; } html.tma .pil.zle{ background:#3a1a17 !important; color:#ff8a7e !important; } html.tma .pil.ok{ background:#17291f !important; color:#5cc58a !important; }
+html.tma .fz i{ background:rgba(255,255,255,.14); } html.tma .fz i.d{ background:#4cc38a; } html.tma .fz i.n{ background:#6fa3c7; }
+html.tma ::-webkit-scrollbar{ background:#000; } html.tma ::-webkit-scrollbar-thumb{ background:#3a3a3f; border-radius:6px; }
+/* doplnky po kontrole obrazoviek */
+html.tma .worker-row, html.tma .where-box, html.tma .car-card, html.tma .zakazka-karta, html.tma .alert, html.tma .pc-table-wrap, html.tma .banner{ background:#1c1c1e !important; color:#f2f2f7 !important; border-color:rgba(255,255,255,.08) !important; box-shadow:none !important; }
+html.tma .worker-row *, html.tma .car-card b, html.tma .zakazka-karta b{ border-color:rgba(255,255,255,.08); }
+html.tma .worker-row .name, html.tma .worker-row b, html.tma .worker-row strong{ color:#f2f2f7 !important; }
+html.tma .new-car-btn, html.tma .new-proj-btn, html.tma .trasa-new, html.tma .add-shift-btn, html.tma .wc.off, html.tma .btn.sm, html.tma button.active{ background:#2c2c2e !important; color:#f2f2f7 !important; border-color:rgba(255,255,255,.12) !important; }
+html.tma .hw .s, html.tma .hw b{ color:#e5e5ea !important; } html.tma .hw .k{ color:#9a9aa3 !important; }
+html.tma .hw .pill{ background:#33260f !important; color:#f0b23a !important; }
+html.tma .hw.acc .s{ color:#dbe8f2 !important; } html.tma .hw.acc .k{ color:#bcd3e4 !important; }
+html.tma .pill{ background:#2c2c2e; color:#f2f2f7; }
+</style>
+
+<!-- IZOL spoločné menu: 5 miest (Dnes, Zákazky, Ľudia, Sklad, Firma). Na PC v hlavičke, na mobile dole. -->
+<style id="izolnav-css">
+.inav{display:flex;gap:2px;align-items:center;flex-wrap:nowrap;min-width:0}
+.inav a{color:#1c1c1e;text-decoration:none;font-weight:600;font-size:15px;padding:7px 12px;border-radius:10px;opacity:.62;white-space:nowrap;font-family:inherit}
+.inav a:hover{opacity:1;background:rgba(118,118,128,.10)}
+.inav a.on{opacity:1;background:rgba(118,118,128,.16)}
+.inav-bar{display:none}
+@media (max-width:760px){
+  .inav{display:none !important}
+  .inav-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:1200;align-items:stretch;
+    background:rgba(250,250,252,.92);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+    border-top:1px solid rgba(60,60,67,.18);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+  .inav-bar a{flex:1 1 0;display:flex;align-items:center;justify-content:center;height:46px;font-size:13.5px;font-weight:600;color:#8e8e93;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;line-height:1}
+  .inav-bar a.on{color:#2f5d7c}
+  body{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px)) !important}
+  .toast,#toast{bottom:calc(62px + env(safe-area-inset-bottom,0px)) !important}
+  /* menšia horná časť: viac miesta na prácu */
+  .izol-logo{padding:5px 9px !important;font-size:12.5px !important;border-radius:9px !important;min-height:0 !important;height:auto !important;line-height:1.2 !important}
+  #app header, header, .top .top-in:first-child{min-height:0 !important;padding-top:6px !important;padding-bottom:6px !important}
+  #app header .who, #app header .logout, .top .btn, header button{font-size:12px !important}
+  .hw{padding:12px 14px !important;gap:2px !important} .hw.acc .n,.hw .n{font-size:26px !important} .home-hello{font-size:24px !important;margin:2px 0 10px !important}
+}
+@media print{.inav,.inav-bar{display:none !important}}
+</style>
+<script>
+/* aktivne: 'dnes'|'zakazky'|'ludia'|'sklad'|'firma'; host: prvok, za ktorý sa menu vloží (logo IZOL); go(kluc): true = vybavené na tejto stránke */
+window.IZOLNAV = function (aktivne, host, go) {
+  var ved = false; try { ved = localStorage.getItem('izolVedenie') === '1'; } catch (e) {}
+  var M = [['dnes', 'Dnes', 'index.html'], ['zakazky', 'Zákazky', ved ? 'velin.html#zakazky' : 'index.html#zakazky'], ['ludia', 'Ľudia', 'planovac.html'], ['sklad', 'Sklad', 'index.html#sklad'], ['firma', 'Firma', 'velin.html#firma']]
+    .filter(function (x) { return x[0] !== 'firma' || ved; });
+  var html = M.map(function (x) { return '<a href="' + x[2] + '" data-inav="' + x[0] + '"' + (x[0] === aktivne ? ' class="on" aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('');
+  var n = document.querySelector('nav.inav');
+  if (!n && host) { n = document.createElement('nav'); n.className = 'inav'; host.insertAdjacentElement('afterend', n); }
+  if (n) n.innerHTML = html;
+  var b = document.querySelector('nav.inav-bar');
+  if (!b) { b = document.createElement('nav'); b.className = 'inav-bar'; document.body.appendChild(b); }
+  b.style.setProperty('--n', M.length); b.innerHTML = html;
+  window.__izolNavGo = go || null;
+  if (!window.__izolNavKlik) {
+    window.__izolNavKlik = true;
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[data-inav]'); if (!a) return;
+      if (window.__izolNavGo && window.__izolNavGo(a.dataset.inav)) { e.preventDefault(); window.scrollTo(0, 0); }
+    });
+  }
+};
+window.IZOLNAV_VEDENIE = function (v) { try { localStorage.setItem('izolVedenie', v ? '1' : '0'); } catch (e) {} };
+</script>
+
 </head>
 <body>
 
@@ -1303,30 +1503,32 @@
     <div class="sidebar-logo">IZOL</div>
     <div class="sidebar-brand">
       <b>Izol L&amp;M</b>
-      <span>Tímová appka — PC</span>
+      <span>Tím · stavby</span>
     </div>
   </div>
 
   <div class="sidebar-icons" id="sidebarNav">
     <div class="sidebar-icon" data-tab="home"><span class="si-ic">⌂</span><span class="si-label">Domov</span></div>
 
+        <a class="sidebar-icon izol-link" id="linkVelin" href="velin.html" style="text-decoration:none;display:none"><span class="si-ic">🖥️</span><span class="si-label">Velín</span></a>
+
     <div class="sidebar-sep">Práca</div>
     <div class="sidebar-icon" data-tab="zakazky"><span class="si-ic">🏗️</span><span class="si-label">Zákazky</span></div>
-    <div class="sidebar-icon" data-tab="kalendar"><span class="si-ic">📅</span><span class="si-label">Kalendár</span></div>
-    <div class="sidebar-icon" data-tab="rozpis"><span class="si-ic">📋</span><span class="si-label">Rozpis</span></div>
+    <a class="sidebar-icon" href="planovac.html" style="text-decoration:none"><span class="si-ic">📅</span><span class="si-label">Rozdelenie</span></a>
+    
     <div class="sidebar-icon" data-tab="zameranie"><span class="si-ic">📐</span><span class="si-label">Zameranie</span></div>
 
     <div class="sidebar-sep">Materiál</div>
-    <div class="sidebar-icon" data-tab="material"><span class="si-ic">📦</span><span class="si-label">Materiál na stavbe</span></div>
-    <div class="sidebar-icon" data-tab="sklad"><span class="si-ic">🏭</span><span class="si-label">Sklad firmy</span></div>
+    <div class="sidebar-icon" data-tab="material"><span class="si-ic">📦</span><span class="si-label">Materiál</span></div>
+    <div class="sidebar-icon" data-tab="sklad"><span class="si-ic">🏭</span><span class="si-label">Sklad</span></div>
 
     <div class="sidebar-sep">Firma</div>
     <div class="sidebar-icon" data-tab="tim"><span class="si-ic">👥</span><span class="si-label">Tím</span></div>
     <div class="sidebar-icon" data-tab="auta"><span class="si-ic">🚐</span><span class="si-label">Autá</span></div>
     <div class="sidebar-icon" data-tab="vykaz"><span class="si-ic">🧾</span><span class="si-label">Výkaz</span></div>
     <div class="sidebar-icon" data-tab="admin"><span class="si-ic">🛠️</span><span class="si-label">Admin</span></div>
-    <div class="sidebar-icon" data-tab="firma"><span class="si-ic">🏢</span><span class="si-label">Prehľad firmy</span></div>
-    <div class="sidebar-icon" data-tab="asistent"><span class="si-ic">🎙️</span><span class="si-label">AI Asistent</span></div>
+    <div class="sidebar-icon" data-tab="kalendar" data-archiv="1" id="sbArchiv" style="display:none"><span class="si-ic">🗄️</span><span class="si-label">Starý kalendár</span></div>
+    <div class="sidebar-icon" data-tab="asistent"><span class="si-ic">🎙️</span><span class="si-label">AI pomocník</span></div>
   </div>
 
   <div class="sidebar-bottom">
@@ -1713,7 +1915,7 @@
           <div class="lbl" style="margin-bottom:0;">Aktuálny priemer trasy: <b id="trasaContextText" style="color:var(--steel);"></b></div>
         </div>
         <button class="btn-cancel" id="editTrasaContextBtn" style="margin:0 16px 12px; width:calc(100% - 32px);">✎ Nastaviť/zmeniť priemer trasy</button>
-        <button class="new-car-btn" id="quickEntryBtn" style="margin:0 16px 16px; width:calc(100% - 32px); background:var(#00d4ff); color:#fff; border:none !important;">📝 Rýchly zápis (text)</button>
+        <button class="new-car-btn" id="quickEntryBtn" style="margin:0 16px 16px; width:calc(100% - 32px); background:var(#2f5d7c); color:var(--ink); border:none !important;">📝 Rýchly zápis (text)</button>
         <div style="display:flex; gap:8px; margin:0 16px 16px;">
           <button class="new-car-btn" id="sketchViewBtn" style="flex:1; background:var(--card); color:var(--steel); border:1px solid var(--line) !important;">📐 Nákres trasy</button>
           <button class="new-car-btn" id="sketchPhotoBtn" style="flex:1; background:var(--card); color:var(--steel); border:1px solid var(--line) !important;">📷 Načítať náčrt / súpis</button>
@@ -1730,7 +1932,7 @@
         <div class="footer-actions">
           <button class="btn-export" id="kontrolaBtn" style="border-color:rgba(255,193,7,.4); color:var(--warn);">🔍 Skontrolovať zameranie</button>
         <button class="btn-export" id="exportCsvBtn" style="border-color:var(--line-2); color:var(--steel);">📊 Exportovať do Excelu (CSV)</button>
-        <button class="btn-export" id="exportPdfBtn" style="border-color:var(#00d4ff); color:var(#00d4ff-dk);">📄 Exportovať PDF (celý projekt)</button>
+        <button class="btn-export" id="exportPdfBtn" style="border-color:var(#2f5d7c); color:var(#2f5d7c-dk);">📄 Exportovať PDF (celý projekt)</button>
         </div>
         <div class="footer-actions">
           <button class="btn-export" id="refreshZamerBtn">🔄 Obnoviť z ostatných zariadení</button>
@@ -1760,7 +1962,7 @@
       <div class="label" id="weekLabel"></div>
       <button id="nextWeek">›</button>
     </div>
-    <button class="new-car-btn" id="rozpisImportBtn" style="margin:0 16px 12px; width:calc(100% - 32px); background:var(#00d4ff); color:#fff; border:none !important;">📝 Rýchly import rozpisu (text)</button>
+    <button class="new-car-btn" id="rozpisImportBtn" style="margin:0 16px 12px; width:calc(100% - 32px); background:var(#2f5d7c); color:var(--ink); border:none !important;">📝 Rýchly import rozpisu (text)</button>
     <div class="rozpis-nastroje">
         <button id="rozpisPrevzatBtn">📋 Prevziať minulý týždeň</button>
         <button id="rozpisKontrolaBtn">🔍 Skontrolovať rozpis</button>
@@ -1797,6 +1999,15 @@
   <!-- ---- TAB: PROFIL ---- -->
   <div class="tab" id="tab-profil">
     <div class="section-label">Môj profil</div>
+    <div class="proj-card" style="margin:0 16px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div><div class="pname">Vzhľad</div><div class="pmeta">Platí pre tento telefón alebo počítač</div></div>
+      <div class="seg2" id="vzhladSeg" style="display:inline-flex;background:rgba(118,118,128,.14);border-radius:11px;padding:2px;gap:2px">
+        <button type="button" data-vz="tmavy" style="border:0;padding:7px 14px;border-radius:9px;font-weight:600">Tmavý</button>
+        <button type="button" data-vz="svetly" style="border:0;padding:7px 14px;border-radius:9px;font-weight:600">Svetlý</button>
+      </div>
+    </div>
+    <script>(function(){var s=document.getElementById('vzhladSeg');function k(){var t=document.documentElement.classList.contains('tma');s.querySelectorAll('button').forEach(function(b){var on=(b.dataset.vz==='tmavy')===t;b.className=on?'on':'';b.style.background=on?(t?'#3a3a3f':'#fff'):'transparent';b.style.color=t?'#f2f2f7':'#1d1d1f';});}
+s.querySelectorAll('button').forEach(function(b){b.onclick=function(){IZOL_VZHLAD(b.dataset.vz);k();};});k();})();</script>
     <div class="proj-card" style="margin:0 16px 12px;">
       <div class="pname" id="pName">—</div>
       <div class="pmeta" id="pRole">—</div>
@@ -1889,7 +2100,7 @@
     </div>
 
     <div class="footer-actions" id="pSaveWrap">
-      <button class="btn-export" id="pSaveBtn" style="border-color:var(#00d4ff); color:var(#00d4ff-dk);">Uložiť profil</button>
+      <button class="btn-export" id="pSaveBtn" style="border-color:var(#2f5d7c); color:var(#2f5d7c-dk);">Uložiť profil</button>
     </div>
   </div>
 
@@ -2076,7 +2287,7 @@
           <label class="new-car-btn" for="dodaciPhotoInput" style="display:block; text-align:center; cursor:pointer;">📷 Odfotiť / vybrať fotku alebo PDF</label>
           <input type="file" accept="image/*,application/pdf" id="dodaciPhotoInput" style="display:none;">
           <div id="dodaciPreview" style="display:none; margin:10px 0;"><img id="dodaciPreviewImg" style="max-width:100%; border-radius:10px;"></div>
-          <div id="dodaciPreviewPdf" style="display:none; margin:10px 0; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:rgba(0,212,255,.05); font-size:13px; color:var(--ink);">📄 <span id="dodaciPreviewPdfName"></span></div>
+          <div id="dodaciPreviewPdf" style="display:none; margin:10px 0; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:rgba(47,93,124,.05); font-size:13px; color:var(--ink);">📄 <span id="dodaciPreviewPdfName"></span></div>
           <button class="new-car-btn" id="dodaciProcessBtn" style="display:none;">Spracovať</button>
           <div class="section-label">História dodávok</div>
           <div id="dodaciList"></div>
@@ -3296,8 +3507,44 @@ async function saveShifts(){
   try{ await window.storage.set('shifts', JSON.stringify(shifts), true); }catch(e){ chybaUkladania('rozpis a kalendár', e); }
 }
 
+// ---------- BEZPEČNOSŤ: kto patrí do firmy (planovac_roly) ----------
+// Pravidlá databázy pustia k dátam len ľudí, ktorí majú záznam v planovac_roly.
+// Zapisuje ho len vedenie (Matúš) – pri pridaní človeka, zmene roly a pri prvom prihlásení po zamknutí.
+const jeVedenieW = w => !!w && (w.role==='Majiteľ' || w.role==='Majster' || !!(w.permissions && w.permissions.admin));
+async function zapisRolu(w){
+  if(!w || !w.uid) return;
+  try{ await firebase.firestore().collection('planovac_roly').doc(w.uid).set({ workerId: w.id, vedenie: jeVedenieW(w), meno: w.name }); }
+  catch(e){ console.warn('rola sa nezapísala', w.name, e && e.code); }
+}
+async function zmazRolu(w){
+  if(!w || !w.uid) return;
+  try{ await firebase.firestore().collection('planovac_roly').doc(w.uid).delete(); }catch(e){ console.warn('rola sa nezmazala', e && e.code); }
+}
+// Prvé prihlásenie Majiteľa po nasadení zamknutých pravidiel: zapíše všetkých ľudí a zamkne databázu.
+async function zabezpecRoly(){
+  try{
+    const db = firebase.firestore();
+    const z = await db.collection('planovac').doc('zalozene').get();
+    if(z.exists) return;
+    const myUid = window.fbAuth.getCurrentUid();
+    const ja = workers.find(w=>w.uid === myUid);
+    if(!ja || ja.role !== 'Majiteľ') return;
+    await zapisRolu(ja);                                   // najprv seba (vedenie)
+    for(const w of workers){ if(w.uid && w.uid !== myUid) await zapisRolu(w); }
+    await db.collection('planovac').doc('zalozene').set({ kedy: new Date().toISOString(), kto: ja.name });
+    if(typeof showToast === 'function') showToast('Databáza je zamknutá: prístup majú len ľudia z firmy', { ms: 6000 });
+  }catch(e){ console.warn('zabezpecRoly', e && e.code); }
+}
+// Hlavička pre AI pomocníka: bez prihlásenia ho nikto nepoužije.
+async function aiHlavicky(){
+  const h = { 'Content-Type': 'application/json' };
+  try{ const u = firebase.auth().currentUser; if(u) h.Authorization = 'Bearer ' + await u.getIdToken(); }catch(e){}
+  return h;
+}
+
 // ---------- APP START ----------
 async function startApp(){
+  if(me && me.role === 'Majiteľ') await zabezpecRoly();
   document.getElementById('loginScreen').style.display = 'none';
   document.getElementById('app').style.display = 'block';
   $('whoName').textContent = me.name;
@@ -3364,8 +3611,10 @@ async function startApp(){
     currentMatProject = projects[0].id;
     loadMatData().catch(()=>{});
   }
+  try{ const ja0 = (workers||[]).find(w=>w.uid === window.fbAuth.getCurrentUid()) || {};
+    window.IZOLNAV_VEDENIE && IZOLNAV_VEDENIE(me.role==='Majiteľ' || me.role==='Majster' || !!(ja0.permissions && ja0.permissions.admin)); }catch(e){}
   renderHomeGrid();
-  goHome();
+  { const hv=(location.hash||'').slice(1); if(hv && document.getElementById('tab-'+hv)) openTab(hv); else goHome(); }
   showAppLoading(false);
 }
 
@@ -3375,7 +3624,7 @@ function showAppLoading(on){
     if(!el){
       el = document.createElement('div');
       el.id = 'appLoadingOverlay';
-      el.style.cssText = 'position:fixed; inset:0; z-index:1200; background:rgba(13,10,8,.75); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:14px;';
+      el.style.cssText = 'position:fixed; inset:0; z-index:1200; background:rgba(13,10,8,.75); display:flex; align-items:center; justify-content:center; color:var(--ink); font-weight:700; font-size:14px;';
       el.textContent = 'Načítavam…';
       document.body.appendChild(el);
     }
@@ -3395,15 +3644,14 @@ $('logoutBtn').onclick = async ()=>{
 
 // ---------- NAVIGÁCIA: plocha s dlaždicami + quick bar (namiesto starej spodnej lišty) ----------
 const HOME_TILES = [
-  {tab:'firma', ic:'🏢', label:'Prehľad firmy', ownerOnly:true},
-  {tab:'asistent', ic:'🎙️', label:'AI Asistent', ownerOnly:true},
+  {tab:'firma', ic:'🖥️', label:'Velín', ownerOnly:true},
+  {tab:'asistent', ic:'🎙️', label:'AI pomocník', ownerOnly:true},
   {tab:'zakazky', ic:'🏗️', label:'Zákazky', permKeys:null},
-  {tab:'kalendar', ic:'📅', label:'Kalendár', permKeys:null},
-  {tab:'rozpis', ic:'📋', label:'Rozpis', permKeys:null},
+  {tab:'kalendar', ic:'📅', label:'Rozdelenie', permKeys:null},
   {tab:'zameranie', ic:'📐', label:'Zameranie', permKeys:['zameranie']},
   {tab:'auta', ic:'🚐', label:'Autá', permKeys:null},
   {tab:'admin', ic:'🛠️', label:'Admin', permKeys:['admin']},
-  {tab:'material', ic:'📦', label:'Material na stavbe', permKeys:['material_odhad','material_dodaci','material_odber','material_spotreba','material_prehlad']},
+  {tab:'material', ic:'📦', label:'Materiál', permKeys:['material_odhad','material_dodaci','material_odber','material_spotreba','material_prehlad']},
   {tab:'sklad', ic:'🏭', label:'Sklad', permKeys:['sklad_view','sklad_naskladnit','sklad_odobrat']},
   {tab:'vykaz', ic:'🧾', label:'Výkaz', permKeys:null},
   {tab:'tim', ic:'👥', label:'Tím', permKeys:null},
@@ -3411,20 +3659,98 @@ const HOME_TILES = [
 ];
 const QUICK_TABS = ['kalendar', 'zameranie', 'tim'];
 
+// Domov: skupiny podľa toho, čo človek robí; čo nesmie, to nevidí. Len text, bez ikon.
+const HOME_GROUPS = [
+  ['Každý deň', [['kalendar','Kto kde robí, môj deň, dochádzka'],['zakazky','Stavby, odberatelia, kontakty'],['zameranie','Trasy a položky izolácie']]],
+  ['Materiál', [['material','Odhad, dodacie listy, spotreba'],['sklad','Čo máme na sklade']]],
+  ['Firma', [['firma','Peniaze, ponuky, objednávky'],['tim','Ľudia a kontakty'],['auta','STK, poistky, kto má auto'],['vykaz','Mesačný výkaz hodín']]],
+  ['Ďalšie', [['asistent','Spýtaj sa alebo zapíš hlasom'],['admin','Firma, stroje, nastavenia'],['profil','Moje údaje a heslo']]],
+];
 function renderHomeGrid(){
   const grid = $('homeGrid');
   grid.innerHTML = '';
-  HOME_TILES.forEach(t=>{
-    const isLocked = t.ownerOnly ? me.role !== 'Majiteľ' : (t.permKeys && !hasAnyPermission(t.permKeys));
-    const tile = document.createElement('button');
-    tile.className = 'home-tile' + (isLocked ? ' locked' : '');
-    tile.innerHTML = `<div class="ht-ic">${t.ic}</div><div class="ht-label">${t.label}</div>${isLocked ? '<div class="ht-lock">🔒 nemáš prístup</div>' : ''}`;
-    tile.onclick = ()=> openTab(t.tab);
-    grid.appendChild(tile);
+  const krstne = String((me && me.name) || '').split(' ')[0].replace(/[()]/g,'');
+  const pozdrav = document.createElement('div'); pozdrav.className = 'home-hello';
+  pozdrav.textContent = 'Dobrý deň' + (krstne ? ', ' + krstne : '');
+  grid.appendChild(pozdrav);
+  const dnes = document.createElement('div'); dnes.className = 'home-dnes'; dnes.id = 'homeDnes';
+  grid.appendChild(dnes);
+  nacitajDnes().catch(e=>console.warn('Dnes', e));
+  const vsetko = document.createElement('div'); vsetko.className = 'home-vsetko'; vsetko.textContent = 'Všetko';
+  grid.appendChild(vsetko);
+  HOME_GROUPS.forEach(([nadpis, polozky])=>{
+    const viditelne = polozky.map(([tab, popis])=>{ const t = HOME_TILES.find(x=>x.tab===tab); return t ? Object.assign({ popis }, t) : null; })
+      .filter(t=> t && !(t.ownerOnly ? me.role !== 'Majiteľ' : (t.permKeys && !hasAnyPermission(t.permKeys))));
+    if(!viditelne.length) return;
+    const sek = document.createElement('section'); sek.className = 'home-sek';
+    sek.innerHTML = '<h3>' + nadpis + '</h3>';
+    const g = document.createElement('div'); g.className = 'home-sek-grid';
+    viditelne.forEach((t, i)=>{
+      const tile = document.createElement('button');
+      tile.className = 'home-tile' + (nadpis === 'Každý deň' && i === 0 ? ' hlavna' : '');
+      tile.innerHTML = '<div class="ht-label">' + t.label + '</div><div class="ht-popis">' + t.popis + '</div>';
+      tile.onclick = ()=> openTab(t.tab);
+      g.appendChild(tile);
+    });
+    sek.appendChild(g); grid.appendChild(sek);
   });
 }
 
-function openTab(tabName){
+// Domov – živé karty (štýl Apple Domácnosť): čo sa deje dnes, bez klikania.
+async function nacitajDnes(){
+  const box = $('homeDnes'); if(!box) return;
+  const fs = firebase.firestore();
+  const d = new Date(), ds = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const myUid = window.fbAuth.getCurrentUid();
+  const ja = (workers||[]).find(w=>w.uid === myUid) || {};
+  const vedenie = me.role==='Majiteľ' || me.role==='Majster' || !!(ja.permissions && ja.permissions.admin);
+  let den = { groups: [] }; try{ const sn = await fs.collection('planovac_dni').doc(ds).get(); if(sn.exists) den = sn.data(); }catch(e){}
+  let zak = []; try{ const r = await window.storage.get('zakazky', true); zak = r ? JSON.parse(r.value) : []; }catch(e){}
+  let aut = []; try{ const r = await window.storage.get('cars', true); aut = r ? JSON.parse(r.value) : []; }catch(e){}
+  const meno = id => { const z = zak.find(x=>x.id===id); return z ? (z.nazov || 'zákazka') : 'zákazka'; };
+  const clovek = id => (workers.find(w=>w.id===id) || {}).name || '?';
+  const esc2 = t => String(t == null ? '' : t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const skupiny = (den.groups || []).filter(g=> (g.people||[]).length);
+  const ludiaDnes = new Set(); skupiny.forEach(g=> g.people.forEach(p=> ludiaDnes.add(p)));
+  const karta = (cls, obsah, kam) => '<button class="hw ' + cls + '" data-kam="' + kam + '">' + obsah + '</button>';
+  let h = '';
+  if(vedenie){
+    h += karta('acc wide', '<span class="k">Na stavbách dnes</span><span class="n">' + ludiaDnes.size + ' / ' + workers.length + '</span><span class="s">' +
+      (skupiny.length ? esc2(skupiny.map(g=>meno(g.zakazkaId)).join(' · ')) : 'Dnes nie je nikto rozdelený') + '</span>', 'planovac.html#den');
+    let cakaVp = 0, cakaZ = 0;
+    try{ (await fs.collection('planovac_viceprace').get()).forEach(x=>{ const v = x.data(); if(v.stav==='podpisane' && !v.cena) cakaVp++; }); }catch(e){}
+    try{ (await fs.collection('planovac_ziadosti').get()).forEach(x=>{ if(x.data().stav==='caka') cakaZ++; }); }catch(e){}
+    const caka = cakaVp + cakaZ;
+    h += karta('', '<span class="k">Čaká na teba</span><span class="n">' + caka + '</span>' +
+      (cakaVp ? '<span class="pill">' + cakaVp + ' víceprace bez ceny</span>' : '') + (cakaZ ? '<span class="pill">' + cakaZ + ' žiadosť o voľno</span>' : '') +
+      (!caka ? '<span class="s">Všetko vybavené</span>' : ''), cakaVp ? 'planovac.html#vicep' : 'planovac.html#doch');
+    const aktivne = zak.filter(z=> z.stav !== 'dokoncena').length;
+    h += karta('', '<span class="k">Rozbehnuté zákazky</span><span class="n">' + aktivne + '</span><span class="s">z ' + zak.length + ' celkom</span>', 'zakazky');
+    const konci = [], dnesT = new Date(ds).getTime();
+    const pridaj = (co, datum)=>{ if(!datum) return; const dni = Math.round((new Date(datum).getTime() - dnesT)/864e5); if(dni <= 30) konci.push({ co, dni }); };
+    workers.forEach(w=>{ if(w.bozp) pridaj('BOZP ' + w.name, w.bozp.platnostDo); });
+    aut.forEach(c=>{ const n = c.popis || c.spz || 'auto'; pridaj('STK ' + n, c.stk); pridaj('Poistka ' + n, c.poistka); });
+    konci.sort((a,b)=> a.dni - b.dni);
+    h += karta('wide', '<span class="k">Končí čoskoro</span>' + (konci.length ? konci.slice(0,4).map(x=>'<span class="s"><b>' + esc2(x.co) + '</b> · ' + (x.dni < 0 ? 'po termíne' : x.dni === 0 ? 'dnes' : 'o ' + x.dni + ' d') + '</span>').join('') : '<span class="s">Nič nekončí v najbližších 30 dňoch</span>'), 'planovac.html#ludia');
+  } else {
+    const moja = skupiny.find(g=> g.people.includes(ja.id));
+    if(moja){
+      const kolegovia = moja.people.filter(p=> p !== ja.id).map(clovek);
+      const auto = (moja.cars||[]).map(id=>{ const c = aut.find(x=>x.id===id); return c ? (c.popis || c.spz) : ''; }).filter(Boolean).join(', ');
+      h += karta('acc wide', '<span class="k">Dnes</span><span class="t">' + esc2(meno(moja.zakazkaId)) + '</span><span class="s">' + esc2([auto, kolegovia.length ? 's ' + kolegovia.join(', ') : ''].filter(Boolean).join(' · ')) + '</span>', 'planovac.html#moj');
+    } else {
+      h += karta('wide', '<span class="k">Dnes</span><span class="t">Nie si v rozdelení</span><span class="s">Ak ideš na stavbu, ťukni príchod v Môj deň.</span>', 'planovac.html#moj');
+    }
+    h += '<button class="hw go wide" data-kam="planovac.html#moj">Otvoriť môj deň</button>';
+  }
+  box.innerHTML = h;
+  box.querySelectorAll('[data-kam]').forEach(b=> b.onclick = ()=>{ const k = b.dataset.kam; if(k.indexOf('.html') > 0) location.href = k; else openTab(k); });
+}
+
+function openTab(tabName, archiv){
+  // Kalendár a rozpis nahradil plánovač (planovac.html). Starý kalendár ostáva len ako archív pre majiteľa.
+  if(!archiv && (tabName === 'kalendar' || tabName === 'rozpis')){ location.href = 'planovac.html'; return; }
+  if(tabName === 'firma'){ location.href = 'velin.html'; return; }
   $('homeScreen').style.display = 'none';
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   $('tab-'+tabName).classList.add('active');
@@ -4336,6 +4662,7 @@ $('cardSave').onclick = async ()=>{
   };
   try{ await window.storage.set('workers', JSON.stringify(workers), true); }
   catch(e){ chybaUkladania('karta zamestnanca (povolenia, BOZP, zručnosti)', e); return; }
+  if(me.role === 'Majiteľ') await zapisRolu(workers.find(x=>x.name === cardWorkerName));
   $('cardOverlay').classList.remove('show');
   renderWorkerList();
   showToast('Karta uložená');
@@ -4347,8 +4674,10 @@ $('cardDeleteWorker').onclick = async ()=>{
   if(me.role !== 'Majiteľ'){ showToast('Len majiteľ môže mazať zamestnancov'); return; }
   const confirmed = await customPrompt(`Napíš "zmazat" pre potvrdenie vymazania zamestnanca "${cardWorkerName}" (jeho prihlasovací účet zostane existovať, ale stratí prístup do appky)`, '');
   if(!confirmed || confirmed.trim().toLowerCase() !== 'zmazat'){ showToast('Zrušené'); return; }
+  const odchadza = workers.find(w=>w.name === cardWorkerName);
   workers = workers.filter(w=>w.name !== cardWorkerName);
   try{ await window.storage.set('workers', JSON.stringify(workers), true); }catch(e){ chybaUkladania('vymazanie zamestnanca', e); return; }
+  await zmazRolu(odchadza);   // stratí prístup k dátam firmy
   $('cardOverlay').classList.remove('show');
   renderWorkerList();
   showToast('Zamestnanec vymazaný zo zoznamu');
@@ -4887,7 +5216,7 @@ function expiryBadge(label, dateStr){
   const days = daysUntil(dateStr);
   let color = '#34C759';
   if(days < 0) color = '#FF3B30';
-  else if(days <= 30) color = '#00d4ff0';
+  else if(days <= 30) color = '#2f5d7c0';
   const txt = days < 0 ? `${label}: EXPIROVALO (${dateStr})` : `${label}: ${dateStr} (o ${days} dní)`;
   return `<div class="kto" style="color:${color}; font-weight:700;">${txt}</div>`;
 }
@@ -8287,7 +8616,7 @@ function renderStdValList(){
   const kolizie = Object.keys(podlaPriemeru).filter(k=> podlaPriemeru[k].length > 1);
   if(kolizie.length){
     const v = document.createElement('div');
-    v.style.cssText = 'margin:0 0 10px; padding:11px 13px; border-radius:9px; background:rgba(255,87,34,.10); border:1px solid var(--danger); color:#ffb59f; font-size:12.5px; line-height:1.5;';
+    v.style.cssText = 'margin:0 0 10px; padding:11px 13px; border-radius:9px; background:rgba(255,87,34,.10); border:1px solid var(--danger); color:#b23a2e; font-size:12.5px; line-height:1.5;';
     v.textContent = '⚠️ Tú istú rúru máš zadanú viackrát: ' +
       kolizie.map(k=> 'Ø ' + k.replace('.', ',') + ' cm (' +
         podlaPriemeru[k].map(x=> 'zápis „' + x.priemer + '" → vata ' + (x.hrubka||'?') + ' cm').join(', ') + ')').join('; ') +
@@ -8404,7 +8733,7 @@ Odpovedz IBA JSON poľom objektov, žiadny iný text, žiadne markdown bločky. 
 
     const response = await fetch(CLAUDE_PROXY_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: await aiHlavicky(),
       body: JSON.stringify({
         model: "claude-sonnet-4-6",
         max_tokens: 1000,
@@ -8780,6 +9109,7 @@ async function openFirmaTab(){
   if(projects.length === 0) await loadProjects();
   await loadShifts();
   await loadCars();
+  await loadPlanDni();
   await loadLiveStatus();
   if(!skladLoaded) await loadSkladData();
   renderFirmaKpis();
@@ -8827,7 +9157,7 @@ function fdMeter(title, done, total, opts){
   el.className = 'fd-meter';
   el.innerHTML =
     '<svg viewBox="0 0 130 130" role="img" aria-label="'+escapeHtml(title+': '+done+' z '+total)+'">' +
-      '<circle cx="65" cy="65" r="'+R+'" fill="none" stroke="rgba(0,212,255,.12)" stroke-width="9"/>' +
+      '<circle cx="65" cy="65" r="'+R+'" fill="none" stroke="rgba(47,93,124,.12)" stroke-width="9"/>' +
       '<circle cx="65" cy="65" r="'+R+'" fill="none" stroke="'+color+'" stroke-width="9" stroke-linecap="round" ' +
         'stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 65 65)"/>' +
       '<text class="fm-val" x="65" y="63" text-anchor="middle">'+pct+'%</text>' +
@@ -8917,13 +9247,40 @@ let fdTipCas = null;
 function fdDayLabel(d){ return ['Ne','Po','Ut','St','Št','Pi','So'][d.getDay()]; }
 function fdLudia(n){ return n === 1 ? 'človek' : (n >= 2 && n <= 4 ? 'ľudia' : 'ľudí'); }
 
+// ---------- Plánovač (planovac_dni) pre Prehľad firmy a asistenta ----------
+// Deň zapísaný v plánovači má prednosť pred starým rozpisom (shifts) z toho istého dňa.
+let planDni = {};
+async function loadPlanDni(){
+  try{
+    if(!zakazkyLoaded && typeof loadZakazky === 'function') await loadZakazky();
+    const od = new Date(); od.setDate(od.getDate() - 21);
+    const po = new Date(); po.setDate(po.getDate() + 14);
+    const snap = await firebase.firestore().collection('planovac_dni')
+      .where(firebase.firestore.FieldPath.documentId(), '>=', fmtDate(od))
+      .where(firebase.firestore.FieldPath.documentId(), '<=', fmtDate(po)).get();
+    planDni = {}; snap.docs.forEach(d=>{ planDni[d.id] = d.data(); });
+  }catch(e){ console.warn('plánovač sa nenačítal', e); }
+}
+function fdSh(){
+  const out = shifts.filter(s=> !(planDni[s.date] && (planDni[s.date].groups||[]).length));
+  Object.keys(planDni).forEach(ds=>{
+    const P = planDni[ds]; if(!(P.groups||[]).length) return;
+    P.groups.forEach(g=>{
+      const z = (zakazky||[]).find(x=> x.id === g.zakazkaId);
+      (g.people||[]).forEach(pid=>{ const w = workers.find(x=> x.id === pid); if(w) out.push({date: ds, worker: w.name, zakazka: z ? z.nazov : '', typ: 'praca'}); });
+    });
+    Object.keys(P.absent||{}).forEach(pid=>{ const w = workers.find(x=> x.id === pid); if(w) out.push({date: ds, worker: w.name, zakazka: '', typ: P.absent[pid]}); });
+  });
+  return out;
+}
+
 function renderFirmaKpis(){
   fdInitTooltip();
   const today = fmtDate(new Date());
   const now = new Date();
 
   // ---------- hlavička ----------
-  const dnesVPraci = new Set(shifts.filter(s=>s.date===today && s.worker).map(s=>s.worker));
+  const dnesVPraci = new Set(fdSh().filter(s=>s.date===today && s.worker).map(s=>s.worker));
   $('fdHero').textContent = dnesVPraci.size;
   $('fdHeroLabel').textContent = fdLudia(dnesVPraci.size) + ' dnes v práci';
   $('fdDate').innerHTML = '<b>' + now.toLocaleDateString('sk-SK', { weekday:'long', day:'numeric', month:'long' }) + '</b>' +
@@ -8935,7 +9292,7 @@ function renderFirmaKpis(){
   const monday = mondayOf(new Date());
   const weekDates = [];
   for(let i=0;i<7;i++){ const d = new Date(monday); d.setDate(d.getDate()+i); weekDates.push(fmtDate(d)); }
-  const weekShifts = shifts.filter(s=> weekDates.includes(s.date));
+  const weekShifts = fdSh().filter(s=> weekDates.includes(s.date));
   const zakazkyTyzden = new Set(weekShifts.filter(s=>s.zakazka && s.zakazka.trim()).map(s=>s.zakazka.trim()));
 
   const { allKeys } = aggregateMaterialLedger([
@@ -9016,7 +9373,7 @@ function renderFirmaKpis(){
   for(let i=13;i>=0;i--){ const d = new Date(); d.setDate(d.getDate()-i); days.push(d); }
   const counts = days.map(d=>{
     const ds = fmtDate(d);
-    return new Set(shifts.filter(s=>s.date===ds && s.worker).map(s=>s.worker)).size;
+    return new Set(fdSh().filter(s=>s.date===ds && s.worker).map(s=>s.worker)).size;
   });
   const maxC = Math.max(1, Math.max.apply(null, counts));
   days.forEach((d, i)=>{
@@ -9105,7 +9462,7 @@ function renderFirmaKpis(){
   // ---------- dnes na stavbách ----------
   const dnesWrap = $('fdDnes');
   dnesWrap.innerHTML = '';
-  const dnesShifts = shifts.filter(s=>s.date===today && (s.zakazka||'').trim());
+  const dnesShifts = fdSh().filter(s=>s.date===today && (s.zakazka||'').trim());
   const perSite = {};
   dnesShifts.forEach(s=>{ (perSite[s.zakazka.trim()] = perSite[s.zakazka.trim()] || []).push(s); });
   const siteNames = Object.keys(perSite);
@@ -9117,7 +9474,7 @@ function renderFirmaKpis(){
       const cas = list[0].from && list[0].to ? (list[0].from + '–' + list[0].to) : '';
       const el = document.createElement('div');
       el.className = 'fd-site klik';
-      el.innerHTML = '<b>' + escapeHtml(z) + '</b>' + (cas ? ' <span style="color:#6d7ea6">' + cas + '</span>' : '') +
+      el.innerHTML = '<b>' + escapeHtml(z) + '</b>' + (cas ? ' <span style="color:#586774">' + cas + '</span>' : '') +
         '<div>' + escapeHtml(list.map(s=>s.worker).join(', ')) + '</div>';
       el.setAttribute('role', 'button');
       el.tabIndex = 0;
@@ -9423,7 +9780,7 @@ function addChatBubble(role, html){
   const log = $('asistentChatLog');
   const div = document.createElement('div');
   const isUser = role === 'user';
-  div.style.cssText = `align-self:${isUser?'flex-end':'flex-start'}; max-width:85%; padding:10px 13px; border-radius:14px; font-size:14px; line-height:1.4; ${isUser ? 'background:var(--steel); color:#fff;' : 'background:var(--card); border:1px solid var(--line);'}`;
+  div.style.cssText = `align-self:${isUser?'flex-end':'flex-start'}; max-width:85%; padding:10px 13px; border-radius:14px; font-size:14px; line-height:1.4; ${isUser ? 'background:var(--steel); color:var(--ink);' : 'background:var(--card); border:1px solid var(--line);'}`;
   div.innerHTML = html;
   log.appendChild(div);
   log.scrollTop = log.scrollHeight;
@@ -9466,7 +9823,7 @@ Odpovedaj stručne a vecne po slovensky, bez markdown formátovania a odrážok 
     try{
       const response = await fetch(CLAUDE_PROXY_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: await aiHlavicky(),
         body: JSON.stringify({
           model: "claude-sonnet-4-6",
           max_tokens: 1536,
@@ -10105,7 +10462,7 @@ async function callClaudeProxy(payload, popisSuboru){
     try{
       const r = await fetch(CLAUDE_PROXY_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: await aiHlavicky(),
         body,
         signal: ctrl.signal,
       });
@@ -10582,7 +10939,7 @@ function openSketchReview(){
   const oznam = (text, farba, ramik)=>{
     const v = document.createElement('div');
     v.style.cssText = 'margin:0 0 12px; padding:11px 13px; border-radius:9px; background:' + farba +
-      '; border:1px solid ' + ramik + '; color:' + (ramik === 'var(--danger)' ? '#ffb59f' : 'var(--warn)') +
+      '; border:1px solid ' + ramik + '; color:' + (ramik === 'var(--danger)' ? '#b23a2e' : 'var(--warn)') +
       '; font-size:12.5px; line-height:1.5;';
     v.textContent = text;
     wrap.appendChild(v);
@@ -10746,7 +11103,7 @@ Odpovedz IBA JSON poľom objektov, žiadny iný text, žiadne markdown bločky.`
 
     const response = await fetch(CLAUDE_PROXY_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: await aiHlavicky(),
       body: JSON.stringify({
         model: "claude-sonnet-4-6",
         max_tokens: 2000,
@@ -11072,8 +11429,9 @@ $('matExportPdfBtn').onclick = ()=>{
     th, td { border: 1px solid #333; padding: 10px; text-align: left; }
     th { background-color: #f0f0f0; font-weight: bold; }
     tr:nth-child(even) { background-color: #fafafa; }
-    .warn { color: #00d4ff; font-weight: bold; }
+    .warn { color: #2f5d7c; font-weight: bold; }
   </style>
+<style>@media (min-width:761px){#pcTabTitle{visibility:hidden}}</style>
 </head>
 <body>
   <h1>Prehľad Material na stavbe</h1>
@@ -11146,16 +11504,17 @@ $('addEmployeeBtn').onclick = async ()=>{
   $('addEmployeeBtn').disabled = true; $('addEmployeeBtn').textContent = 'Vytváram…';
   try{
     const newUser = await window.fbAuth.createEmployeeAccount(email, tempPassword);
-    // Sme teraz DOČASNE prihlásení ako nový zamestnanec (Firebase to tak vyžaduje) - pridaj ho do tímu hneď.
-    await loadWorkers();
-    const existing = workers.find(w=>w.name.toLowerCase()===name.toLowerCase());
-    if(existing){ existing.uid = newUser.uid; existing.role = role; }
-    else{ workers.push({ id:'w-'+Date.now(), uid:newUser.uid, name, role, skills:{} }); }
-    await window.storage.set('workers', JSON.stringify(workers), true);
-
-    // Prihlás sa späť ako majiteľ.
+    // Sme teraz DOČASNE prihlásení ako nový zamestnanec (Firebase to tak vyžaduje).
+    // Nový účet ešte nepatrí do firmy, preto sa hneď prihlás späť ako majiteľ a až potom ho zapíš.
     await window.fbAuth.signOut();
     await window.fbAuth.signIn(ownerEmail, ownerPassword);
+    await loadWorkers();
+    const existing = workers.find(w=>w.name.toLowerCase()===name.toLowerCase());
+    let novy;
+    if(existing){ existing.uid = newUser.uid; existing.role = role; novy = existing; }
+    else{ novy = { id:'w-'+Date.now(), uid:newUser.uid, name, role, skills:{} }; workers.push(novy); }
+    await window.storage.set('workers', JSON.stringify(workers), true);
+    await zapisRolu(novy);
 
     showToast(`Zamestnanec ${name} vytvorený. Daj mu email a heslo, nech sa prihlási a zmení si ho v Profile.`);
     $('newEmpName').value=''; $('newEmpEmail').value=''; $('newEmpPassword').value=''; $('ownerPasswordConfirm').value='';
@@ -11539,7 +11898,7 @@ function zalohaOznam(ok, nadpis, detail){
   box.style.display = 'block';
   box.style.background = ok ? 'rgba(0,217,142,.08)' : 'rgba(255,87,34,.08)';
   box.style.border = '1px solid ' + (ok ? 'var(--ok)' : 'var(--danger)');
-  box.style.color = ok ? 'var(--ok)' : '#ffb59f';
+  box.style.color = ok ? 'var(--ok)' : '#b23a2e';
   box.textContent = (ok ? '✓ ' : '✕ ') + nadpis + (detail ? '\n\n' + detail : '');
 }
 
@@ -11556,15 +11915,29 @@ async function zozbierajDataFirmy(){
   return data;
 }
 
+// Plánovač (rozdelenie, dochádzka, výplaty, víceprace, správy…) je v samostatných zbierkach.
+const ZALOHA_KOLEKCIE = ['planovac','planovac_dni','planovac_dochadzka','planovac_upravy','planovac_ziadosti','planovac_dennik',
+  'planovac_ludia','planovac_naradie','planovac_viceprace','planovac_spravy','planovac_odovzdanie','planovac_roly'];
+async function zozbierajKolekcie(){
+  const out = {};
+  for(const k of ZALOHA_KOLEKCIE){
+    try{ const snap = await firebase.firestore().collection(k).get(); out[k] = {}; snap.forEach(d=>{ out[k][d.id] = d.data(); }); }
+    catch(e){ /* bez práva (robotník) – preskoč */ }
+  }
+  return out;
+}
 async function vyrobZalohu(){
   const data = await zozbierajDataFirmy();
+  const kolekcie = await zozbierajKolekcie();
+  const pocetK = Object.values(kolekcie).reduce((n,o)=>n+Object.keys(o).length, 0);
   return {
     format: 'izol-lm-zaloha',
-    verzia: 1,
+    verzia: 2,
     vytvorene: new Date().toISOString(),
     vytvoril: (me && me.name) || '?',
-    pocetZaznamov: Object.keys(data).length,
+    pocetZaznamov: Object.keys(data).length + pocetK,
     data,
+    kolekcie,
   };
 }
 
@@ -11635,8 +12008,18 @@ $('zalohaSubor').addEventListener('change', async (e)=>{
       try{ await window.storage.set(kluc, zaloha.data[kluc], true); ok++; }
       catch(err){ zlyhalo.push(kluc); }
     }
+    let spolu = kluce.length;
+    // planovac_roly sa neobnovuje – kto patrí do firmy, nech sa nedá podstrčiť súborom.
+    for(const [k, docs] of Object.entries(zaloha.kolekcie || {})){
+      if(!ZALOHA_KOLEKCIE.includes(k) || k === 'planovac_roly') continue;
+      for(const [id, d] of Object.entries(docs || {})){
+        spolu++;
+        try{ await firebase.firestore().collection(k).doc(id).set(d); ok++; }
+        catch(err){ zlyhalo.push(k + '/' + id); }
+      }
+    }
     zalohaOznam(zlyhalo.length === 0,
-      'Obnovených ' + ok + ' z ' + kluce.length + ' záznamov.',
+      'Obnovených ' + ok + ' z ' + spolu + ' záznamov.',
       (zlyhalo.length ? 'Nepodarilo sa: ' + zlyhalo.join(', ') + '\n\n' : '') +
       'Obnov stránku (Ctrl+F5), nech sa načítajú nové dáta.');
   }catch(err){
@@ -11651,14 +12034,14 @@ $('testAiBtn').onclick = async ()=>{
   const pôvodne = btn.textContent;
   btn.disabled = true; btn.textContent = 'Testujem…';
   box.style.display = 'block';
-  box.style.cssText += 'background:rgba(0,212,255,.06); border:1px solid var(--line); color:var(--muted);';
+  box.style.cssText += 'background:rgba(47,93,124,.06); border:1px solid var(--line); color:var(--muted);';
   box.textContent = 'Posielam skúšobnú požiadavku na ' + CLAUDE_PROXY_URL + ' …';
 
   const ukaz = (ok, nadpis, detail)=>{
     box.style.cssText = box.style.cssText.replace(/background:[^;]*;|border:[^;]*;|color:[^;]*;/g, '');
     box.style.background = ok ? 'rgba(0,217,142,.08)' : 'rgba(255,87,34,.08)';
     box.style.border = '1px solid ' + (ok ? 'var(--ok)' : 'var(--danger)');
-    box.style.color = ok ? 'var(--ok)' : '#ffb59f';
+    box.style.color = ok ? 'var(--ok)' : '#b23a2e';
     box.textContent = (ok ? '✓ ' : '✕ ') + nadpis + (detail ? '\n\n' + detail : '');
   };
 
@@ -11677,7 +12060,7 @@ $('testAiBtn').onclick = async ()=>{
   try{
     const r = await fetch(CLAUDE_PROXY_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: await aiHlavicky(),
       body: JSON.stringify({ model:'claude-sonnet-4-6', max_tokens: 16, messages:[{ role:'user', content:'ping' }] }),
     });
     const s = ((Date.now()-t0)/1000).toFixed(1);
@@ -11872,7 +12255,7 @@ $('clearTestDataBtn').onclick = async ()=>{
   #asistentContent > .pc-panel{ display:flex; flex-direction:column; flex:1; min-height:0; }
   .admin-section{ display:none; }
   .admin-section.active{ display:block; }
-  .pc-inline-title{ font-size:11px; letter-spacing:.7px; text-transform:uppercase; color:#6d7ea6; font-weight:700; margin-bottom:12px; }
+  .pc-inline-title{ font-size:11px; letter-spacing:.7px; text-transform:uppercase; color:#586774; font-weight:700; margin-bottom:12px; }
 </style>
 <script>
 (function pcDesktopLayer(){
@@ -11967,11 +12350,13 @@ $('clearTestDataBtn').onclick = async ()=>{
   headRight.appendChild(header.querySelector('.who'));
   headRight.appendChild(header.querySelector('.logout'));
   header.innerHTML = '';
+  const izolLogo = D.createElement('button'); izolLogo.className = 'izol-logo'; izolLogo.textContent = 'IZOL'; izolLogo.title = 'Domov'; izolLogo.onclick = ()=> goHome();
+  header.appendChild(izolLogo);
   header.appendChild(pcTitle);
   header.appendChild(headRight);
 
   const TAB_META = {
-    home:      ['⌂',  'Plocha',              'Prehľad všetkých sekcií appky'],
+    home:      ['',  'Domov',              'Kam chceš ísť'],
     zakazky:   ['🏗️', 'Zákazky',             'Stavby, odberatelia a kontakty'],
     kalendar:  ['📅', 'Kalendár',            'Mesačný rozpis zmien podľa človeka'],
     rozpis:    ['📋', 'Rozpis',              'Týždenný rozpis podľa zákazky a mesta'],
@@ -11989,15 +12374,20 @@ $('clearTestDataBtn').onclick = async ()=>{
   function markNav(tab){
     D.querySelectorAll('#sidebar .sidebar-icon').forEach(b=> b.classList.toggle('active', b.dataset.tab === tab));
     const m = TAB_META[tab] || ['', tab, ''];
-    pcTitle.innerHTML = m[0] + ' ' + m[1] + '<small>' + m[2] + '</small>';
+    pcTitle.innerHTML = m[1] + '<small>' + m[2] + '</small>';
   }
 
   /* ================= SIDEBAR ================= */
-  D.querySelectorAll('#sidebar .sidebar-icon').forEach(btn=>{
-    btn.onclick = ()=>{ const t = btn.dataset.tab; if(t === 'home') goHome(); else openTab(t); };
+  D.querySelectorAll('#sidebar .sidebar-icon[data-tab]').forEach(btn=>{
+    btn.onclick = ()=>{ const t = btn.dataset.tab; if(t === 'home') goHome(); else openTab(t, btn.dataset.archiv === '1'); };
   });
   function syncSidebarPermissions(){
     if(typeof me === 'undefined' || !me) return;
+    // Velín: rovnaké pravidlo ako vo Velíne (smieVelin) - Majiteľ, Majster alebo povolenie admin
+    const sa = D.getElementById('sbArchiv'); if(sa) sa.style.display = me.role === 'Majiteľ' ? '' : 'none';
+    const lv = D.getElementById('linkVelin');
+    if(lv){ const w = (workers||[]).find(x=>x.name===me.name) || {};
+      lv.style.display = (me.role==='Majiteľ' || me.role==='Majster' || (w.permissions && w.permissions.admin)) ? '' : 'none'; }
     HOME_TILES.forEach(t=>{
       const btn = D.querySelector('#sidebar .sidebar-icon[data-tab="'+t.tab+'"]');
       if(!btn) return;
@@ -12015,10 +12405,9 @@ $('clearTestDataBtn').onclick = async ()=>{
     if(!top) return;
     const isOwner = me.role === 'Majiteľ';
     const groupFirma = items.filter(b=> b !== top && b.dataset.tab === 'firma')[0];
-    top.dataset.tab = isOwner ? 'firma' : 'home';
-    top.querySelector('.si-ic').textContent = isOwner ? '🏢' : '⌂';
-    top.querySelector('.si-label').textContent = isOwner ? 'Prehľad firmy' : 'Domov';
-    if(groupFirma) groupFirma.classList.toggle('hidden', isOwner);
+    // Prehľad firmy sa presunul do Velína (DNES) – v appke ostáva Domov pre všetkých.
+    top.dataset.tab = 'home'; top.querySelector('.si-ic').textContent = '⌂'; top.querySelector('.si-label').textContent = 'Domov';
+    if(groupFirma) groupFirma.classList.add('hidden');
   }
 
   /* ================= ZAMERANIE (master → detail) ================= */
@@ -12385,6 +12774,20 @@ $('clearTestDataBtn').onclick = async ()=>{
       rows);
   };
 
+  /* ================= SPOLOČNÉ MENU (5 miest) ================= */
+  const NAV_KLUC = {home:'dnes',zakazky:'zakazky',zameranie:'zakazky',tim:'ludia',vykaz:'ludia',kalendar:'ludia',rozpis:'ludia',material:'sklad',sklad:'sklad',auta:'sklad',firma:'firma',admin:'firma'};
+  function izolNav(tab){
+    if(!window.IZOLNAV || typeof me === 'undefined' || !me) return;
+    window.IZOLNAV(NAV_KLUC[tab] || '', D.querySelector('#app header .izol-logo'), function(k){
+      let ved=false; try{ ved = localStorage.getItem('izolVedenie')==='1'; }catch(e){}
+      if(k==='dnes'){ window.goHome(); return true; }
+      if(k==='sklad'){ window.openTab('sklad'); return true; }
+      if(k==='zakazky' && !ved){ window.openTab('zakazky'); return true; }
+      return false;
+    });
+  }
+  window.addEventListener('hashchange', ()=>{ if(typeof me==='undefined' || !me) return; const h=location.hash.slice(1); if(h && D.getElementById('tab-'+h)) window.openTab(h); });
+
   /* ================= OBALENIE PÔVODNÝCH FUNKCIÍ ================= */
   const _openTab = window.openTab;
   const _goHome = window.goHome;
@@ -12396,17 +12799,19 @@ $('clearTestDataBtn').onclick = async ()=>{
   const _openCard = window.openCard;
   const _addChatBubble = window.addChatBubble;
 
-  window.openTab = function(tab){
+  window.openTab = function(tab, archiv){
+    if(!archiv && (tab === 'kalendar' || tab === 'rozpis')){ location.href = 'planovac.html'; return; }
+    if(tab === 'firma'){ location.href = 'velin.html#firma'; return; }   // prehľad firmy je jeden – vo Velíne
     // Nová sekcia sa na telefóne otvára zoznamom, nie starým detailom.
     if(JE_TELEFON()) D.querySelectorAll('.md-split.detail-otvoreny').forEach(sp=> sp.classList.remove('detail-otvoreny'));
-    _openTab(tab);
-    markNav(tab);
+    _openTab(tab, archiv);
+    markNav(tab); izolNav(tab);
     if(tab === 'admin') setTimeout(syncAdminNav, 0);
     window.scrollTo(0, 0);
   };
   window.goHome = function(){
-    if(typeof me !== 'undefined' && me && me.role === 'Majiteľ'){ openTab('firma'); return; }
-    _goHome(); markNav('home');
+    _goHome(); markNav('home'); izolNav('home');
+    try{ if(location.hash) history.replaceState(null,'',location.pathname+location.search); }catch(e){}
   };
   window.renderHomeGrid = function(){ _renderHomeGrid(); syncSidebarPermissions(); applyOwnerLanding(); };
   window.renderProjList = function(){
@@ -12427,7 +12832,7 @@ $('clearTestDataBtn').onclick = async ()=>{
   window.openCard = function(name){ _openCard(name); markWorkerActive(name); };
   window.addChatBubble = function(role, html){
     const d = _addChatBubble(role, html);
-    if(role === 'user') d.style.color = '#04122b';
+    if(role === 'user') d.style.color = '#fff';
     return d;
   };
 

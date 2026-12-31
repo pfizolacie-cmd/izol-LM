@@ -1,0 +1,105 @@
+rules_version = '2';
+// Pravidlá databázy izol-lm (appka + plánovač + Velín).
+// BEZPEČNOSŤ (29.11.2026):
+//  - Do programu smú len ľudia z firmy = majú záznam v planovac_roly (zapisuje ho Matúš pri pridaní človeka).
+//    Cudzí účet (aj keď si ho niekto založí) nevidí nič.
+//  - Prechod: kým neexistuje planovac/zalozene, správa sa to ako doteraz. Pri prvom prihlásení Majiteľa
+//    appka zapíše všetkých ľudí do planovac_roly a vytvorí planovac/zalozene – od vtedy je zamknuté.
+//  - Velín (velin-*, sklad-min, sklad-objednavky) vidí a mení len vedenie.
+//  - Kto je vedenie, mení len vedenie. Zoznam ľudí (shared/workers) ani zákazky nesmie zmazať robotník.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function prihlaseny() { return request.auth != null; }
+    function rolaDoc() { return /databases/$(database)/documents/planovac_roly/$(request.auth.uid); }
+    function zalozene() { return exists(/databases/$(database)/documents/planovac/zalozene); }
+    function clen() { return prihlaseny() && (exists(rolaDoc()) || !zalozene()); }
+    function vedenie() { return prihlaseny() && exists(rolaDoc()) && get(rolaDoc()).data.vedenie == true; }
+    function moje(d) { return clen() && d.uid == request.auth.uid; }
+    function jeVelin(doc) { return doc.matches('velin-.*') || doc in ['sklad-min', 'sklad-objednavky']; }
+    function chranene(doc) { return doc in ['workers', 'zakazky', 'cars', 'company', 'owner-bootstrap-done', 'projekty', 'shifts']; }
+
+    // appka a Velín: ľudia z firmy; Velín len vedenie; dôležité zoznamy maže len vedenie
+    match /shared/{doc} {
+      allow read: if doc == 'owner-bootstrap-done' || (clen() && !jeVelin(doc)) || vedenie();
+      allow create, update: if (clen() && !jeVelin(doc)) || vedenie();
+      allow delete: if vedenie() || (clen() && !jeVelin(doc) && !chranene(doc));
+    }
+
+    // osobné poznámky appky: každý len svoje
+    match /{kol}/{doc} {
+      allow read, write: if prihlaseny() && kol == 'personal_' + request.auth.uid;
+    }
+
+    // rozdelenie: vidia všetci, mení vedenie
+    match /planovac_dni/{den} { allow read: if clen(); allow write: if vedenie(); }
+
+    // nastavenia a zákazky plánovača vidia všetci, sadzby len vedenie
+    match /planovac/{doc} {
+      allow read: if (clen() && doc != 'sadzby') || vedenie();
+      allow write: if vedenie();
+    }
+
+    // úpravy výplat: vedenie všetko, zamestnanec len svoje a smie iba potvrdiť
+    match /planovac_upravy/{id} {
+      allow read: if vedenie() || (clen() && resource.data.personUid == request.auth.uid);
+      allow create, delete: if vedenie();
+      allow update: if vedenie() || (clen() && resource.data.personUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['potvrdil']));
+    }
+
+    // dochádzka: každý zapisuje a číta len svoju, vedenie všetko
+    match /planovac_dochadzka/{id} {
+      allow read: if vedenie() || moje(resource.data);
+      allow create, update: if vedenie() || moje(request.resource.data);
+      allow delete: if vedenie();
+    }
+
+    // žiadosti o voľno: každý vytvorí svoju, vybavuje vedenie
+    match /planovac_ziadosti/{id} {
+      allow read: if vedenie() || moje(resource.data);
+      allow create: if moje(request.resource.data) && request.resource.data.stav == 'caka';
+      allow update, delete: if vedenie();
+    }
+
+    // denník stavby: číta a píše každý prihlásený, mení autor alebo vedenie
+    match /planovac_dennik/{id} {
+      allow read: if clen();
+      allow create: if moje(request.resource.data);
+      allow update, delete: if vedenie() || moje(resource.data);
+    }
+
+    // karta človeka (zmluva, lekárska, povolenie, OOPP): len vedenie
+    match /planovac_ludia/{id} { allow read, write: if vedenie(); }
+
+    // náradie a stroje: vidia všetci (kto má čo), mení vedenie
+    match /planovac_naradie/{id} { allow read: if clen(); allow write: if vedenie(); }
+
+    // víceprace: každý zapíše svoju (aj s podpisom), dopodpísať smie autor, cenu a stav mení vedenie
+    match /planovac_viceprace/{id} {
+      allow read: if vedenie() || moje(resource.data);
+      allow create: if moje(request.resource.data) && !('cena' in request.resource.data);
+      allow update: if vedenie() || (moje(resource.data) && resource.data.stav == 'bez_podpisu'
+        && request.resource.data.stav == 'podpisane'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['podpis','podpisal','podpisKedy','stav']));
+      allow delete: if vedenie();
+    }
+
+    // správy od Matúša: posiela vedenie; číta ten, komu je určená (alebo všetci); príjemca smie len označiť prečítané
+    match /planovac_spravy/{id} {
+      function preMna() { return clen() && (resource.data.vsetci == true || request.auth.uid in resource.data.komuUids); }
+      allow read: if vedenie() || preMna();
+      allow create, delete: if vedenie();
+      allow update: if vedenie() || (preMna() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['precitali']));
+    }
+
+    // odovzdávací protokol, záruky a servis: len vedenie
+    match /planovac_odovzdanie/{id} { allow read, write: if vedenie(); }
+
+    // kto je vedenie: mení len vedenie; pred založením (prvé prihlásenie Majiteľa) sa smú zapísať všetci ľudia
+    match /planovac_roly/{uid} {
+      allow read: if prihlaseny() && (uid == request.auth.uid || vedenie());
+      allow create: if vedenie() || (prihlaseny() && !zalozene());
+      allow update, delete: if vedenie();
+    }
+  }
+}
